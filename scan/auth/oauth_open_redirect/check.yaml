@@ -1,0 +1,13 @@
+id: "firebase.auth.oauth_open_redirect"
+name: "OAuth Open Redirect / Unvalidated continueUri"
+description: "accounts:createAuthUri accepts an off-allowlist continueUri/redirect to an attacker-controlled host instead of rejecting it with UNAUTHORIZED_DOMAIN, enabling an OAuth open-redirect."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/auth-oauth-open-redirect"
+tags:
+  - AUTH-008
+  - auth
+  - aggressive
+depends_on: []
+cvss_score: 8.2
+cwe_id: "CWE-601"
+capec_id: "CAPEC-194"
+owasp: "API2:2023"

@@ -1,0 +1,14 @@
+id: "firebase.rtdb.no_read_rate_limit"
+name: "RTDB Single-Request Full Dump"
+description: "An unauthenticated root read with no scoping means a single unscoped GET /.json would return the entire tree. BaaSGuard confirms the risk via a shallow read and never fetches the full tree."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/rtdb-no-read-rate-limit"
+tags:
+  - RTDB-007
+  - rtdb
+  - dump
+depends_on:
+  - firebase.rtdb.root_public_read
+cvss_score: 8.2
+cwe_id: "CWE-770"
+capec_id: "CAPEC-116"
+owasp: "API4:2023"

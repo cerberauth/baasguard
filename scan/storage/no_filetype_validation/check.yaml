@@ -1,0 +1,13 @@
+id: "firebase.storage.no_filetype_validation"
+name: "Cloud Storage No File-Type Validation"
+description: "Uploading an inert canary with a dangerous extension (.html, .svg) into the caller's own path is accepted, indicating Storage rules do not validate file type. Aggressive-only, kept inert and under 1 KB."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/storage-no-filetype-validation"
+tags:
+  - STOR-004
+  - storage
+  - aggressive
+depends_on: []
+cvss_score: 6.5
+cwe_id: "CWE-434"
+capec_id: "CAPEC-17"
+owasp: "API8:2023"

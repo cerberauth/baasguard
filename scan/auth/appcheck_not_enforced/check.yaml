@@ -1,0 +1,13 @@
+id: "firebase.auth.appcheck_not_enforced"
+name: "App Check Not Enforced on Auth Endpoints"
+description: "Identity Toolkit REST calls succeed from a non-app client with no X-Firebase-AppCheck token, so App Check is not enforced on authentication. Cross-references the App Check rollup."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/auth-appcheck-not-enforced"
+tags:
+  - AUTH-014
+  - auth
+  - appcheck
+depends_on: []
+cvss_score: 6.5
+cwe_id: "CWE-284"
+capec_id: "CAPEC-115"
+owasp: "API8:2023"

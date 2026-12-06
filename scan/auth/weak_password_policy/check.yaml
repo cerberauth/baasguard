@@ -1,0 +1,12 @@
+id: "firebase.auth.weak_password_policy"
+name: "Weak Password Policy"
+description: "accounts:signUp accepts a trivially weak password (123456, password, aaaaaa) instead of returning WEAK_PASSWORD, so no password-strength policy is enforced."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/auth-weak-password-policy"
+tags:
+  - AUTH-004
+  - auth
+depends_on: []
+cvss_score: 3.7
+cwe_id: "CWE-521"
+capec_id: "CAPEC-16"
+owasp: "API2:2023"

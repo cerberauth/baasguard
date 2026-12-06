@@ -1,0 +1,13 @@
+id: "firebase.functions.trigger_loop"
+name: "Trigger-Chaining Infinite Loop"
+description: "Write-triggered functions that fan out can loop and incur runaway billing. Not safely testable black-box; manual-review item to review write-trigger fan-out."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-trigger-loop"
+tags:
+  - FUNC-009
+  - functions
+  - info
+depends_on: []
+cvss_score: 0
+cwe_id: "CWE-834"
+capec_id: "CAPEC-125"
+owasp: "API4:2023"

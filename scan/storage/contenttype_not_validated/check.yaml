@@ -1,0 +1,13 @@
+id: "firebase.storage.contenttype_not_validated"
+name: "Cloud Storage contentType Not Validated (MIME Spoofing)"
+description: "An upload whose declared Content-Type (image/png) mismatches its payload (plain text) is accepted, indicating no server-side content-type validation — MIME spoofing. Aggressive-only, inert canary, deleted."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/storage-contenttype-not-validated"
+tags:
+  - STOR-006
+  - storage
+  - aggressive
+depends_on: []
+cvss_score: 3.7
+cwe_id: "CWE-646"
+capec_id: "CAPEC-209"
+owasp: "API8:2023"

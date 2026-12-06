@@ -1,0 +1,12 @@
+id: "firebase.storage.public_read_write"
+name: "Cloud Storage Public Read/Write"
+description: "Tests whether a Cloud Storage bucket is listable or writable without authentication (allow read, write: if true), exposing or accepting stored files from anyone."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/storage-public-read-write"
+tags:
+  - STOR-001
+  - storage
+depends_on: []
+cvss_score: 9.3
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

@@ -1,0 +1,14 @@
+id: "firebase.storage.test_mode_rules"
+name: "Cloud Storage Test-Mode Rules Still Active"
+description: "Unauthenticated list/upload succeeding is the practical signature of leftover test-mode Storage rules (if request.time < ...). Tentative on the rule-text claim; derived from STOR-001."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/storage-test-mode-rules"
+tags:
+  - STOR-002
+  - storage
+  - tentative
+depends_on:
+  - firebase.storage.public_read_write
+cvss_score: 8.2
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

@@ -1,0 +1,13 @@
+id: "firebase.hosting.init_json_leak"
+name: "/__/firebase/init.json Config"
+description: "GET /__/firebase/init.json returns the Firebase web config. This is standard and useful for recon/auto-config; it is flagged only when it exposes more than the standard public web config (e.g. service-account fields)."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/hosting-init-json-leak"
+tags:
+  - HOST-003
+  - hosting
+  - info
+depends_on: []
+cvss_score: 3.7
+cwe_id: "CWE-200"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"

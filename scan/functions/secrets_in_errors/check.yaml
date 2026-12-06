@@ -1,0 +1,13 @@
+id: "firebase.functions.secrets_in_errors"
+name: "Secrets Leaked in Function Error Output"
+description: "Triggering an error path with malformed input returns a response body containing secret-shaped tokens (API keys, private keys, connection strings). Values are masked before reporting."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-secrets-in-errors"
+tags:
+  - FUNC-007
+  - functions
+depends_on:
+  - firebase.functions.discover
+cvss_score: 6.5
+cwe_id: "CWE-209"
+capec_id: "CAPEC-54"
+owasp: "API8:2023"

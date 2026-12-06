@@ -1,0 +1,12 @@
+id: "firebase.auth.overprivileged_custom_token"
+name: "Over-Privileged signInWithCustomToken"
+description: "Exchanging an operator-supplied custom token yields an ID token carrying broad claims (admin:true, wildcard scopes), so the custom-token minting flow hands elevated privilege to a low-trust caller."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/auth-overprivileged-custom-token"
+tags:
+  - AUTH-007
+  - auth
+depends_on: []
+cvss_score: 8.2
+cwe_id: "CWE-269"
+capec_id: "CAPEC-122"
+owasp: "API5:2023"

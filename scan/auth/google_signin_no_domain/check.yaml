@@ -1,0 +1,13 @@
+id: "firebase.auth.google_signin_no_domain"
+name: "Google Sign-In Without Domain Restriction"
+description: "Google Sign-In is enabled; if a hosted-domain restriction was expected (--expected-domain), any Google account may be able to register. Tentative without the domain hint."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/auth-google-signin-no-domain"
+tags:
+  - AUTH-011
+  - auth
+  - tentative
+depends_on: []
+cvss_score: 6.5
+cwe_id: "CWE-284"
+capec_id: "CAPEC-16"
+owasp: "API2:2023"

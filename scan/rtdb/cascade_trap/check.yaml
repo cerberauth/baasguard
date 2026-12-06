@@ -1,0 +1,13 @@
+id: "firebase.rtdb.cascade_trap"
+name: "RTDB Cascade Trap"
+description: "A deep child node is readable identically to its parent, indicating no child rule overrides a permissive parent — the RTDB rule-cascade trap."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/rtdb-cascade-trap"
+tags:
+  - RTDB-004
+  - rtdb
+  - cascade
+depends_on: []
+cvss_score: 8.2
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

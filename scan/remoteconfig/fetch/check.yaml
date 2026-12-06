@@ -1,0 +1,7 @@
+id: "firebase.remoteconfig.fetch"
+internal: true
+name: "Remote Config Fetch"
+description: "Fetches Remote Config once as a generic, audience-less client with no App Check token, for the Remote Config checks to read from the result store."
+link: ""
+tags: []
+depends_on: []

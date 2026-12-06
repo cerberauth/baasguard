@@ -1,0 +1,14 @@
+id: "firebase.functions.cors_misconfig"
+name: "CORS Misconfiguration on HTTP Functions"
+description: "An HTTP function's CORS response reflects an arbitrary origin or combines Access-Control-Allow-Origin: * with Access-Control-Allow-Credentials: true, letting a malicious site make credentialed cross-origin calls."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-cors-misconfig"
+tags:
+  - FUNC-012
+  - functions
+  - cors
+depends_on:
+  - firebase.functions.discover
+cvss_score: 6.5
+cwe_id: "CWE-942"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"

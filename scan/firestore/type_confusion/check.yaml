@@ -1,0 +1,15 @@
+id: "firebase.firestore.type_confusion"
+name: "Firestore Existence-Only Validation (Type Confusion)"
+description: "Writes documents whose fields carry unexpected types (a map/array where a scalar is expected, owner as an array containing the uid). Rules that only check a field exists, not its type, accept writes that should fail validation."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-type-confusion"
+tags:
+  - FS-007
+  - firestore
+  - aggressive
+  - tentative
+depends_on:
+  - firebase.firestore.global_public_write
+cvss_score: 6.5
+cwe_id: "CWE-843"
+capec_id: "CAPEC-586"
+owasp: "API8:2023"

@@ -1,0 +1,14 @@
+id: "firebase.rtdb.shallow_enumeration"
+name: "RTDB Structure Enumeration via shallow=true"
+description: "An unauthenticated GET with ?shallow=true returns top-level key names, disclosing the database structure even when values are protected."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/rtdb-shallow-enumeration"
+tags:
+  - RTDB-008
+  - rtdb
+  - disclosure
+depends_on:
+  - firebase.rtdb.root_public_read
+cvss_score: 6.5
+cwe_id: "CWE-200"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

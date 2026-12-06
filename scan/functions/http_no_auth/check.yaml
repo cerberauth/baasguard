@@ -1,0 +1,13 @@
+id: "firebase.functions.http_no_auth"
+name: "HTTP Function With No Auth"
+description: "An onRequest HTTP function executes application logic for an unauthenticated caller (200, not 401/403/404), so it is reachable by anyone."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-http-no-auth"
+tags:
+  - FUNC-001
+  - functions
+depends_on:
+  - firebase.functions.discover
+cvss_score: 8.2
+cwe_id: "CWE-306"
+capec_id: "CAPEC-12"
+owasp: "API5:2023"

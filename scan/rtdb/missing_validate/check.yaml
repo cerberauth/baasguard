@@ -1,0 +1,14 @@
+id: "firebase.rtdb.missing_validate"
+name: "RTDB Missing .validate"
+description: "When writes are open, structurally unexpected data (an array where an object is expected, an oversized string, wrong types) is accepted, indicating missing .validate rules."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/rtdb-missing-validate"
+tags:
+  - RTDB-006
+  - rtdb
+  - aggressive
+depends_on:
+  - firebase.rtdb.root_public_write
+cvss_score: 6.5
+cwe_id: "CWE-20"
+capec_id: "CAPEC-153"
+owasp: "API8:2023"

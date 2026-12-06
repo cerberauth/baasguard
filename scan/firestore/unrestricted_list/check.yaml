@@ -1,0 +1,14 @@
+id: "firebase.firestore.unrestricted_list"
+name: "Firestore Unrestricted List"
+description: "Tests whether a Firestore collection is bulk-listable without authentication, enabling full-dataset harvest."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-unrestricted-list"
+tags:
+  - FS-012
+  - firestore
+  - list
+depends_on:
+  - firebase.firestore.global_public_read
+cvss_score: 8.2
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

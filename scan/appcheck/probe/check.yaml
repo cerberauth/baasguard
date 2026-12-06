@@ -1,0 +1,7 @@
+id: "firebase.appcheck.probe"
+internal: true
+name: "App Check Enforcement Probe"
+description: "Sends one request without an X-Firebase-AppCheck token to each configured service and records whether it enforces App Check, for the App Check checks to read from the result store."
+link: ""
+tags: []
+depends_on: []
