@@ -1,0 +1,76 @@
+---
+title: Installation
+description: Install BaaSGuard as a CLI tool.
+sidebar:
+  order: 2
+---
+
+import { Steps, Tabs, TabItem, Aside } from '@/components/docs';
+
+## CLI
+
+<Tabs>
+  <TabItem label="go install">
+
+```sh
+go install github.com/cerberauth/baasguard@latest
+```
+
+  </TabItem>
+  <TabItem label="Homebrew">
+
+```sh
+brew install cerberauth/tap/baasguard
+```
+
+  </TabItem>
+  <TabItem label="Docker">
+
+```sh
+docker run --rm ghcr.io/cerberauth/baasguard <command>
+```
+
+See the [Docker guide](./docker/) for CI usage.
+
+  </TabItem>
+  <TabItem label="From source">
+
+<Steps>
+
+1. Clone the repository:
+
+   ```sh
+   git clone https://github.com/cerberauth/baasguard.git
+   cd baasguard
+   ```
+
+2. Build the binary:
+
+   ```sh
+   go build -o baasguard .
+   ```
+
+3. Move it to your `PATH`:
+
+   ```sh
+   mv baasguard /usr/local/bin/
+   ```
+
+</Steps>
+
+  </TabItem>
+</Tabs>
+
+Verify the installation:
+
+```sh
+baasguard --version
+```
+
+## GitHub Actions
+
+To use `baasguard` in a GitHub Actions workflow, see the [GitHub Actions guide](./github-actions/).
+
+<Aside type="tip">
+  The [`cerberauth/baasguard-action`](https://github.com/cerberauth/baasguard-action) action installs and runs `baasguard` with no extra setup.
+</Aside>

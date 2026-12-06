@@ -1,0 +1,54 @@
+---
+title: Check pack
+description: Embed the BaaSGuard Firebase checks in another harnessx-based scanner.
+sidebar:
+  order: 2
+---
+
+BaaSGuard's checks are a [harnessx](https://github.com/cerberauth/harnessx) check pack: another harnessx scanner (vulnapi, ...) can register them in its own engine with `harnessx/embed`, writing nothing but the code that builds the pack context.
+
+- **IDs** are namespaced `firebase.<service>.<check>`, e.g. `firebase.firestore.global_public_read`.
+- **Findings** are reported as `Result.Observations`; `Result.Data` only feeds dependent checks.
+- **Plumbing** checks (`firebase.functions.discover`, `firebase.remoteconfig.fetch`, `firebase.appcheck.probe`) are internal: their results are read through the `ResultStore` and never reported.
+- **Context**: `scan.NewScanContext` builds the `*firebase.ScanContext` every check reads from `Target.Data`. Set `firebase.Options.Probe` to control transport, timeout, user agent and rate limit.
+- **Metadata**: `scan.CheckDefs()` returns each reportable check's name, description, link, CVSS, CWE, CAPEC and OWASP category.
+
+## Run the pack
+
+```go
+import (
+	"github.com/cerberauth/baasguard/firebase"
+	"github.com/cerberauth/baasguard/scan"
+	"github.com/cerberauth/harnessx"
+)
+
+sc := scan.NewScanContext(firebase.Target{ProjectID: "my-app", APIKey: "AIza..."}, firebase.Options{})
+engine := harnessx.New(harnessx.WithChecks(scan.Checks()...))
+summary, err := engine.Run(ctx, harnessx.Target{Data: sc})
+```
+
+## Embed the pack
+
+```go
+import "github.com/cerberauth/harnessx/embed"
+
+pack, err := embed.Select(scan.Checks(), "firebase.firestore.global_public_read", "firebase.rtdb.root_public_read")
+if err != nil {
+	return err
+}
+checks, err := embed.Checks(pack, embed.Options{
+	Scope:     harnessx.ScopePerResource,
+	DependsOn: []harnessx.CheckID{"host.discover"},
+	Context: func(ctx context.Context, target harnessx.Target, resource *harnessx.Resource) (any, error) {
+		return scan.NewScanContext(firebaseTargetOf(resource), firebase.Options{Probe: hostProbe}), nil
+	},
+})
+if err != nil {
+	return err
+}
+engine.Register(checks...)
+```
+
+`embed.Select` keeps the selected checks together with everything they depend on, internal plumbing checks included. Each check package also exports its `Def` and `Check`, so a host can override a check's metadata (for example its `Link`) before embedding it.
+
+To run the checks yourself with a reporter that reads result data (such as the CLI's reportx reporter), use `scan.BuildChecks()`: the same checks without the Observations, which would otherwise list every finding twice.
