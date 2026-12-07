@@ -1,0 +1,51 @@
+---
+title: "Pas de validation du type de fichier Cloud Storage"
+description: "L'envoi d'un canari inerte avec une extension dangereuse (.html, .svg) dans le propre chemin de l'appelant est accepté, signe que les règles Storage ne valident pas le type de fichier. Mode agressif uniquement, inerte et de moins de 1 Ko."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Moyenne</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/434.html">CWE-434: Unrestricted Upload of File with Dangerous Type</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/17.html">CAPEC-17: Using Malicious Files</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/">OWASP API8:2023 Security Misconfiguration</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.storage.no_filetype_validation</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>STOR-004</code></td>
+  </tr>
+</table>
+
+L'envoi d'un canari inerte avec une extension dangereuse (.html, .svg) dans le propre chemin de l'appelant est accepté, signe que les règles Storage ne valident pas le type de fichier. Mode agressif uniquement, inerte et de moins de 1 Ko.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Cloud Storage for Firebase :
+
+```bash
+baasguard scan --storage-bucket <project-id>.appspot.com --api-key <api-key> --aggressive
+```
+
+Ce contrôle envoie des charges intrusives et plafonnées et ne s'exécute qu'avec `--aggressive`. Les données canari qu'il écrit sont supprimées ensuite, sauf avec `--no-cleanup`.
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

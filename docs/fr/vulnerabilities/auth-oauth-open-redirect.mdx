@@ -1,0 +1,51 @@
+---
+title: "Redirection ouverte OAuth / continueUri non validé"
+description: "accounts:createAuthUri accepte un continueUri ou une redirection vers un hôte contrôlé par l'attaquant hors de la liste autorisée au lieu de répondre UNAUTHORIZED_DOMAIN, ce qui permet une redirection ouverte OAuth."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Élevée</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/601.html">CWE-601: URL Redirection to Untrusted Site ('Open Redirect')</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/194.html">CAPEC-194: Fake the Source of Data</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/">OWASP API2:2023 Broken Authentication</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.auth.oauth_open_redirect</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>AUTH-008</code></td>
+  </tr>
+</table>
+
+accounts:createAuthUri accepte un continueUri ou une redirection vers un hôte contrôlé par l'attaquant hors de la liste autorisée au lieu de répondre UNAUTHORIZED_DOMAIN, ce qui permet une redirection ouverte OAuth.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Firebase Authentication :
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key> --aggressive
+```
+
+Ce contrôle envoie des charges intrusives et plafonnées et ne s'exécute qu'avec `--aggressive`. Les données canari qu'il écrit sont supprimées ensuite, sauf avec `--no-cleanup`.
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

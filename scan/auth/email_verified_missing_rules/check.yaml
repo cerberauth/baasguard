@@ -1,0 +1,13 @@
+id: "firebase.auth.email_verified_missing_rules"
+name: "email_verified Missing in Rules"
+description: "The rules-angle duplicate of AUTH-002: rules that do not check request.auth.token.email_verified. De-duplicated against the per-datastore unverified-token probes."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/auth-email-verified-missing-rules"
+tags:
+  - AUTH-010
+  - auth
+  - info
+depends_on: []
+cvss_score: 8.2
+cwe_id: "CWE-285"
+capec_id: "CAPEC-122"
+owasp: "API1:2023"

@@ -1,0 +1,49 @@
+---
+title: "Règle Firestore auth != null trop large"
+description: "Firestore accepte un jeton qui ne prouve aucune propriété (jeton d'un autre projet, ou tout utilisateur authentifié ou anonyme), signe de règles trop larges qui ne vérifient que auth != null au lieu de la propriété."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Élevée</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/284.html">CWE-284: Improper Access Control</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/122.html">CAPEC-122: Privilege Abuse</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API1:2023 Broken Object Level Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.firestore.cross_project_token</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>FS-009</code></td>
+  </tr>
+</table>
+
+Firestore accepte un jeton qui ne prouve aucune propriété (jeton d'un autre projet, ou tout utilisateur authentifié ou anonyme), signe de règles trop larges qui ne vérifient que auth != null au lieu de la propriété.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Cloud Firestore :
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key>
+```
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

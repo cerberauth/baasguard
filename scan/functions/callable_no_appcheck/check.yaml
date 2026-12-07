@@ -1,0 +1,14 @@
+id: "firebase.functions.callable_no_appcheck"
+name: "App Check Not Enforced on Callables"
+description: "A callable that succeeds without an X-Firebase-AppCheck token (as shown by FUNC-002, which sends none) can be invoked by bots and scripts outside the app."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-callable-no-appcheck"
+tags:
+  - FUNC-003
+  - functions
+  - appcheck
+depends_on:
+  - firebase.functions.callable_no_auth
+cvss_score: 6.5
+cwe_id: "CWE-284"
+capec_id: "CAPEC-115"
+owasp: "API8:2023"

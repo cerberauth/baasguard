@@ -1,0 +1,15 @@
+id: "firebase.firestore.expired_test_mode"
+name: "Firestore Expired Test-Mode Rules"
+description: "Open unauthenticated read/write is the practical signature of leftover test-mode rules (if request.time < timestamp.date(...)) that have expired or been left in place."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-expired-test-mode"
+tags:
+  - FS-003
+  - firestore
+  - tentative
+depends_on:
+  - firebase.firestore.global_public_read
+  - firebase.firestore.global_public_write
+cvss_score: 8.2
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

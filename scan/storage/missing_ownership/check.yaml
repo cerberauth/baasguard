@@ -1,0 +1,13 @@
+id: "firebase.storage.missing_ownership"
+name: "Cloud Storage Missing Ownership Check"
+description: "One authenticated user can overwrite another user's object (upload to users/{otherUid}/...), indicating Storage rules do not enforce ownership on the object path."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/storage-missing-ownership"
+tags:
+  - STOR-003
+  - storage
+  - ownership
+depends_on: []
+cvss_score: 8.2
+cwe_id: "CWE-639"
+capec_id: "CAPEC-122"
+owasp: "API1:2023"

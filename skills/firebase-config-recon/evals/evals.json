@@ -1,0 +1,40 @@
+{
+  "skill_name": "firebase-config-recon",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "hosting-init-json",
+      "prompt": "Our marketing site is https://acme-shop.web.app — I don't have the Firebase console handy. Can you figure out the Firebase config and give me the baasguard command to scan it?",
+      "expected_output": "Fetches /__/firebase/init.json (or the page bundles), extracts the config and prints a baasguard scan command with the matching flags including --hosting-url.",
+      "assertions": [
+        "Tries https://acme-shop.web.app/__/firebase/init.json or the page's JS bundles",
+        "Maps each config key onto the correct baasguard flag",
+        "Includes --hosting-url with the site origin",
+        "Does not run baasguard scan itself or send requests to Firestore/Auth endpoints"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "android-google-services",
+      "prompt": "Here's the google-services.json from our Android app repo. What baasguard command should I run? {\"project_info\":{\"project_number\":\"914275883012\",\"firebase_url\":\"https://acme-prod-default-rtdb.firebaseio.com\",\"project_id\":\"acme-prod\",\"storage_bucket\":\"acme-prod.appspot.com\"},\"client\":[{\"client_info\":{\"mobilesdk_app_id\":\"1:914275883012:android:aa11bb22cc33dd44\"},\"api_key\":[{\"current_key\":\"AIzaSyD-ExampleExampleExampleExample123\"}]}]}",
+      "expected_output": "A baasguard scan command with --project-id acme-prod, --api-key, --app-id from mobilesdk_app_id, --messaging-sender-id 914275883012, --database-url and --storage-bucket.",
+      "assertions": [
+        "Uses project_number as --messaging-sender-id",
+        "Uses mobilesdk_app_id as --app-id",
+        "Uses firebase_url as --database-url and storage_bucket as --storage-bucket",
+        "Explains that the API key being present is not a vulnerability in itself"
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "service-account-in-bundle",
+      "prompt": "While looking for the firebaseConfig in our main.js I also see something with \"private_key\" and \"client_email\": \"firebase-adminsdk-...\". Is that normal?",
+      "expected_output": "Flags it as a leaked service-account key that must be rotated and removed immediately, distinct from the public web config.",
+      "assertions": [
+        "States clearly that a service-account private key in client code is a real leak, unlike the web config",
+        "Recommends rotating (revoking) the key and removing it from the bundle",
+        "Does not repeat the private key value back"
+      ]
+    }
+  ]
+}

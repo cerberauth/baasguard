@@ -1,0 +1,13 @@
+id: "firebase.firestore.path_traversal"
+name: "Firestore Document-Path Traversal"
+description: "Reads with encoded traversal (%2e%2e%2f) in the document id segment reach data in an adjacent collection that is otherwise denied, indicating path handling can be abused to escape a rule's scope."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-path-traversal"
+tags:
+  - FS-011
+  - firestore
+  - aggressive
+depends_on: []
+cvss_score: 6.5
+cwe_id: "CWE-22"
+capec_id: "CAPEC-126"
+owasp: "API1:2023"

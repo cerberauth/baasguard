@@ -1,0 +1,13 @@
+id: "firebase.functions.function_enumeration"
+name: "Cloud Function Name Enumeration"
+description: "Function existence is distinguishable by response (200/401/403 = exists, 404 = absent), letting an attacker map the function surface. Reports the count and a redacted sample."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-name-enumeration"
+tags:
+  - FUNC-004
+  - functions
+depends_on:
+  - firebase.functions.discover
+cvss_score: 3.7
+cwe_id: "CWE-200"
+capec_id: "CAPEC-118"
+owasp: "API9:2023"

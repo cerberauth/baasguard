@@ -1,0 +1,13 @@
+id: "firebase.apikeys.service_account_in_repo"
+name: "google-services.json / GoogleService-Info.plist in Public Repo"
+description: "Finding committed google-services.json / GoogleService-Info.plist is secret-scanning (SAST), out of DAST scope. Manual-review item recommending a secret scan; see APIK-005 for the live-serving variant."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/apikeys-service-account-in-repo"
+tags:
+  - APIK-002
+  - apikeys
+  - info
+depends_on: []
+cvss_score: 0
+cwe_id: "CWE-540"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"

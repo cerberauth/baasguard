@@ -1,0 +1,13 @@
+id: "firebase.auth.no_bruteforce_ratelimit"
+name: "No Brute-Force Rate Limiting on Sign-In"
+description: "Repeated wrong-password sign-ins for a known account are not throttled (no TOO_MANY_ATTEMPTS_TRY_LATER / captcha) after the capped attempts, enabling credential brute-forcing."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/auth-no-bruteforce-ratelimit"
+tags:
+  - AUTH-006
+  - auth
+  - aggressive
+depends_on: []
+cvss_score: 6.5
+cwe_id: "CWE-307"
+capec_id: "CAPEC-49"
+owasp: "API2:2023"

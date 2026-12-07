@@ -1,0 +1,13 @@
+id: "firebase.remoteconfig.sensitive_parameters"
+name: "Sensitive Parameters in Remote Config"
+description: "A fetched Remote Config parameter looks like a credential or kill-switch (api key, secret, token, bearer/AIza patterns, URL with creds) that should not reach clients. Values are masked in evidence."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/remoteconfig-sensitive-parameters"
+tags:
+  - RC-002
+  - remoteconfig
+depends_on:
+  - firebase.remoteconfig.fetch
+cvss_score: 8.2
+cwe_id: "CWE-312"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"

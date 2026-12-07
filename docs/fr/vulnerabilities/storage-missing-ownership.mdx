@@ -1,0 +1,49 @@
+---
+title: "Contrôle de propriété Cloud Storage manquant"
+description: "Un utilisateur authentifié peut écraser l'objet d'un autre utilisateur (envoi vers users/{autreUid}/...), signe que les règles Storage n'imposent pas la propriété sur le chemin de l'objet."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Élevée</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/639.html">CWE-639: Authorization Bypass Through User-Controlled Key</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/122.html">CAPEC-122: Privilege Abuse</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API1:2023 Broken Object Level Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.storage.missing_ownership</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>STOR-003</code></td>
+  </tr>
+</table>
+
+Un utilisateur authentifié peut écraser l'objet d'un autre utilisateur (envoi vers users/{autreUid}/...), signe que les règles Storage n'imposent pas la propriété sur le chemin de l'objet.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Cloud Storage for Firebase :
+
+```bash
+baasguard scan --storage-bucket <project-id>.appspot.com --api-key <api-key>
+```
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

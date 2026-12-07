@@ -1,0 +1,66 @@
+// Package cascadetrap implements RTDB-004: a deep child readable identically to
+// its parent (no overriding child rule). Uses the lowest-privilege identity and
+// reads shallow at every level.
+package cascadetrap
+
+import (
+	"context"
+	_ "embed"
+	"fmt"
+
+	"github.com/cerberauth/baasguard/firebase"
+	"github.com/cerberauth/baasguard/scan/checkbase"
+	"github.com/cerberauth/harnessx"
+	"github.com/cerberauth/harnessx/checkdef"
+)
+
+//go:embed check.yaml
+var checkYAML []byte
+
+var Def = checkdef.MustParseCheckDefYAML("rtdb_cascade_trap", checkYAML)
+
+var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipAll(checkbase.SkipUnlessDatabaseURL(), checkbase.SkipUnlessIdentities(1))))
+
+func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (harnessx.Result, error) {
+	sc := checkbase.Ctx(target)
+	if sc == nil {
+		return checkbase.Skipped(checkbase.ReasonOffline), nil
+	}
+	id, ok := sc.LowestPrivIdentity()
+	if !ok {
+		return checkbase.Skipped("no low-privilege identity available"), nil
+	}
+	token := id.IDToken
+
+	// Level 0: top-level keys visible to the identity.
+	path := ""
+	var trail []string
+	for depth := 0; depth < 3; depth++ {
+		resp, err := sc.RTDBGet(ctx, path, token, true)
+		if err != nil {
+			return checkbase.Errored(err), nil
+		}
+		if !firebase.StatusOK(resp.StatusCode) {
+			if depth == 0 {
+				return checkbase.NotVulnerable(resp.StatusCode, "identity cannot read the root — no cascade to test"), nil
+			}
+			return checkbase.NotVulnerable(resp.StatusCode, fmt.Sprintf("a child rule overrides the parent at depth %d — no cascade", depth)), nil
+		}
+		keys := firebase.RTDBTopLevelKeys(resp.Body)
+		if len(keys) == 0 {
+			break // reached a leaf; stop descending
+		}
+		next := keys[0]
+		if path == "" {
+			path = next
+		} else {
+			path = path + "/" + next
+		}
+		trail = append(trail, next)
+	}
+	if len(trail) < 2 {
+		return checkbase.NotVulnerable(0, "could not descend two levels — insufficient depth to prove a cascade"), nil
+	}
+	return checkbase.Vulnerable(200, path,
+		fmt.Sprintf("deep child %q readable identically to its parent as %s — no overriding child rule (cascade trap)", path, id.Name)), nil
+}

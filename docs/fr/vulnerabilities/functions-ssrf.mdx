@@ -1,0 +1,51 @@
+---
+title: "SSRF via la récupération d'une URL fournie par l'utilisateur"
+description: "Une fonction récupère une URL fournie par l'utilisateur pointant vers un collaborateur contrôlé par l'attaquant (ou les métadonnées du cloud), provoquant des requêtes côté serveur. Mode agressif uniquement ; seul l'hôte hors bande fourni par l'opérateur est sondé."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Élevée</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/918.html">CWE-918: Server-Side Request Forgery (SSRF)</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/664.html">CAPEC-664: Server Side Request Forgery</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/">OWASP API7:2023 Server Side Request Forgery</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.functions.ssrf</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>FUNC-005</code></td>
+  </tr>
+</table>
+
+Une fonction récupère une URL fournie par l'utilisateur pointant vers un collaborateur contrôlé par l'attaquant (ou les métadonnées du cloud), provoquant des requêtes côté serveur. Mode agressif uniquement ; seul l'hôte hors bande fourni par l'opérateur est sondé.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Cloud Functions for Firebase :
+
+```bash
+baasguard scan --project-id <project-id> --messaging-sender-id <project-number> --region us-central1 --aggressive
+```
+
+Ce contrôle envoie des charges intrusives et plafonnées et ne s'exécute qu'avec `--aggressive`. Les données canari qu'il écrit sont supprimées ensuite, sauf avec `--no-cleanup`.
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

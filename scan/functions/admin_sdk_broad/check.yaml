@@ -1,0 +1,13 @@
+id: "firebase.functions.admin_sdk_broad"
+name: "Admin SDK With Over-Broad Service Account"
+description: "A function running the Admin SDK with a default over-broad service account can act across tenants. This is an IAM/source concern; reported as manual-review unless another check demonstrated broad privilege in practice."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-admin-sdk-broad"
+tags:
+  - FUNC-010
+  - functions
+  - info
+depends_on: []
+cvss_score: 0
+cwe_id: "CWE-250"
+capec_id: "CAPEC-122"
+owasp: "API5:2023"

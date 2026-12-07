@@ -1,0 +1,51 @@
+---
+title: "RTDB Missing .validate"
+description: "When writes are open, structurally unexpected data (an array where an object is expected, an oversized string, wrong types) is accepted, indicating missing .validate rules."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>Medium</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/20.html">CWE-20: Improper Input Validation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/153.html">CAPEC-153: Input Data Manipulation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/">OWASP API8:2023 Security Misconfiguration</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.rtdb.missing_validate</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>RTDB-006</code></td>
+  </tr>
+</table>
+
+When writes are open, structurally unexpected data (an array where an object is expected, an oversized string, wrong types) is accepted, indicating missing .validate rules.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Realtime Database backend:
+
+```bash
+baasguard scan --database-url https://<project-id>-default-rtdb.firebaseio.com --aggressive
+```
+
+This check sends intrusive, capped payloads and only runs with `--aggressive`. Any canary data it writes is deleted afterwards unless `--no-cleanup` is set.
+
+Only scan projects you own or are explicitly authorised to test.

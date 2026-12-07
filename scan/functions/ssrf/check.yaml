@@ -1,0 +1,14 @@
+id: "firebase.functions.ssrf"
+name: "SSRF via User-Supplied URL Fetch"
+description: "A function that fetches a user-supplied URL can be pointed at an attacker-controlled collaborator (or cloud metadata), causing server-side requests. Aggressive-only; probes only an operator-supplied out-of-band host."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-ssrf"
+tags:
+  - FUNC-005
+  - functions
+  - aggressive
+depends_on:
+  - firebase.functions.discover
+cvss_score: 8.2
+cwe_id: "CWE-918"
+capec_id: "CAPEC-664"
+owasp: "API7:2023"

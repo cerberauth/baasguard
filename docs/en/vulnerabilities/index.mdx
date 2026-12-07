@@ -1,0 +1,137 @@
+---
+title: "Firebase Vulnerabilities"
+description: "The Firebase security misconfigurations BaaSGuard detects, with their severity, classification and how to test for them."
+sidebar:
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@/components/docs';
+
+BaaSGuard runs 74 checks across 9 Firebase services. Each one probes the live backend over HTTPS, the way an attacker holding the public web config would.
+
+## Cloud Firestore
+
+<CardGrid>
+  <LinkCard title="Firestore Global Public Read" description="Critical · FS-001" href="./firestore-global-public-read/" />
+  <LinkCard title="Firestore Global Public Write" description="Critical · FS-002" href="./firestore-global-public-write/" />
+  <LinkCard title="Firestore Expired Test-Mode Rules" description="High · FS-003" href="./firestore-expired-test-mode/" />
+  <LinkCard title="Firestore Missing Ownership Check" description="High · FS-004" href="./firestore-cross-user-overwrite/" />
+  <LinkCard title="Firestore Field-Level Exposure" description="Medium · FS-005" href="./firestore-field-exposure/" />
+  <LinkCard title="Firestore Recursive Wildcard Over-Grant" description="High · FS-006" href="./firestore-recursive-wildcard/" />
+  <LinkCard title="Firestore Existence-Only Validation (Type Confusion)" description="Medium · FS-007" href="./firestore-type-confusion/" />
+  <LinkCard title="Firestore email_verified Not Enforced" description="High · FS-008" href="./firestore-email-verified/" />
+  <LinkCard title="Firestore Over-Broad auth != null" description="High · FS-009" href="./firestore-cross-project-token/" />
+  <LinkCard title="Firestore get()-based TOCTOU Race" description="Low · FS-010" href="./firestore-toctou-race/" />
+  <LinkCard title="Firestore Document-Path Traversal" description="Medium · FS-011" href="./firestore-path-traversal/" />
+  <LinkCard title="Firestore Unrestricted List" description="High · FS-012" href="./firestore-unrestricted-list/" />
+</CardGrid>
+
+## Realtime Database
+
+<CardGrid>
+  <LinkCard title="RTDB Root Public Read" description="Critical · RTDB-001" href="./rtdb-root-public-read/" />
+  <LinkCard title="RTDB Root Public Write" description="Critical · RTDB-002" href="./rtdb-root-public-write/" />
+  <LinkCard title="RTDB Unauthenticated REST Endpoint" description="High · RTDB-003" href="./rtdb-unauth-rest-endpoint/" />
+  <LinkCard title="RTDB Cascade Trap" description="High · RTDB-004" href="./rtdb-cascade-trap/" />
+  <LinkCard title="RTDB Over-Broad $variable Wildcard" description="Medium · RTDB-005" href="./rtdb-wildcard-overbroad/" />
+  <LinkCard title="RTDB Missing .validate" description="Medium · RTDB-006" href="./rtdb-missing-validate/" />
+  <LinkCard title="RTDB Single-Request Full Dump" description="High · RTDB-007" href="./rtdb-no-read-rate-limit/" />
+  <LinkCard title="RTDB Structure Enumeration via shallow=true" description="Medium · RTDB-008" href="./rtdb-shallow-enumeration/" />
+  <LinkCard title="RTDB .indexOn Reveals Sensitive Queryable Fields" description="Low · RTDB-009" href="./rtdb-indexon-sensitive/" />
+</CardGrid>
+
+## Firebase Authentication
+
+<CardGrid>
+  <LinkCard title="Anonymous Authentication Enabled" description="Medium · AUTH-001" href="./auth-anonymous-enabled/" />
+  <LinkCard title="Email Verification Not Enforced Before Data Access" description="High · AUTH-002" href="./auth-email-verification-not-enforced/" />
+  <LinkCard title="Open Self-Registration" description="Medium · AUTH-003" href="./auth-self-registration-open/" />
+  <LinkCard title="Weak Password Policy" description="Low · AUTH-004" href="./auth-weak-password-policy/" />
+  <LinkCard title="Account Enumeration via Distinct Errors" description="Medium · AUTH-005" href="./auth-account-enumeration/" />
+  <LinkCard title="No Brute-Force Rate Limiting on Sign-In" description="Medium · AUTH-006" href="./auth-no-bruteforce-ratelimit/" />
+  <LinkCard title="Over-Privileged signInWithCustomToken" description="High · AUTH-007" href="./auth-overprivileged-custom-token/" />
+  <LinkCard title="OAuth Open Redirect / Unvalidated continueUri" description="High · AUTH-008" href="./auth-oauth-open-redirect/" />
+  <LinkCard title="Phone-Auth SMS Pumping" description="High · AUTH-009" href="./auth-sms-pumping/" />
+  <LinkCard title="email_verified Missing in Rules" description="High · AUTH-010" href="./auth-email-verified-missing-rules/" />
+  <LinkCard title="Google Sign-In Without Domain Restriction" description="Medium · AUTH-011" href="./auth-google-signin-no-domain/" />
+  <LinkCard title="Session Not Invalidated After Password Change" description="Medium · AUTH-012" href="./auth-session-not-invalidated/" />
+  <LinkCard title="Refresh Token Not Revoked on Credential Change" description="Medium · AUTH-013" href="./auth-refresh-not-revoked/" />
+  <LinkCard title="App Check Not Enforced on Auth Endpoints" description="Medium · AUTH-014" href="./auth-appcheck-not-enforced/" />
+  <LinkCard title="Deprecated Firebase Dynamic Links in Auth" description="Low · AUTH-015" href="./auth-dynamic-links-deprecated/" />
+</CardGrid>
+
+## Cloud Storage for Firebase
+
+<CardGrid>
+  <LinkCard title="Cloud Storage Public Read/Write" description="Critical · STOR-001" href="./storage-public-read-write/" />
+  <LinkCard title="Cloud Storage Test-Mode Rules Still Active" description="High · STOR-002" href="./storage-test-mode-rules/" />
+  <LinkCard title="Cloud Storage Missing Ownership Check" description="High · STOR-003" href="./storage-missing-ownership/" />
+  <LinkCard title="Cloud Storage No File-Type Validation" description="Medium · STOR-004" href="./storage-no-filetype-validation/" />
+  <LinkCard title="Cloud Storage No File-Size Limit" description="Medium · STOR-005" href="./storage-no-filesize-limit/" />
+  <LinkCard title="Cloud Storage contentType Not Validated (MIME Spoofing)" description="Low · STOR-006" href="./storage-contenttype-not-validated/" />
+  <LinkCard title="Cloud Storage Predictable Path Enumeration" description="Medium · STOR-007" href="./storage-predictable-path-enum/" />
+  <LinkCard title="Cloud Storage Long-Lived Download URLs" description="Medium · STOR-008" href="./storage-insecure-download-urls/" />
+  <LinkCard title="Cloud Storage No CORS Restriction" description="Low · STOR-009" href="./storage-no-cors-restriction/" />
+  <LinkCard title="Cloud Storage Default Bucket Reachable" description="Info · STOR-010" href="./storage-default-bucket-exposed/" />
+</CardGrid>
+
+## Cloud Functions for Firebase
+
+<CardGrid>
+  <LinkCard title="HTTP Function With No Auth" description="High · FUNC-001" href="./functions-http-no-auth/" />
+  <LinkCard title="Callable Function Not Enforcing context.auth" description="High · FUNC-002" href="./functions-callable-no-auth/" />
+  <LinkCard title="App Check Not Enforced on Callables" description="Medium · FUNC-003" href="./functions-callable-no-appcheck/" />
+  <LinkCard title="Cloud Function Name Enumeration" description="Low · FUNC-004" href="./functions-name-enumeration/" />
+  <LinkCard title="SSRF via User-Supplied URL Fetch" description="High · FUNC-005" href="./functions-ssrf/" />
+  <LinkCard title="Injection into Firestore Queries from Unsanitised Input" description="Medium · FUNC-006" href="./functions-query-injection/" />
+  <LinkCard title="Secrets Leaked in Function Error Output" description="Medium · FUNC-007" href="./functions-secrets-in-errors/" />
+  <LinkCard title="Auto-Scaling / Concurrency Cost Amplification" description="Info · FUNC-008" href="./functions-autoscaling-dos/" />
+  <LinkCard title="Trigger-Chaining Infinite Loop" description="Info · FUNC-009" href="./functions-trigger-loop/" />
+  <LinkCard title="Admin SDK With Over-Broad Service Account" description="Info · FUNC-010" href="./functions-admin-sdk-broad/" />
+  <LinkCard title="Prototype Pollution / Node Injection" description="Medium · FUNC-011" href="./functions-prototype-pollution/" />
+  <LinkCard title="CORS Misconfiguration on HTTP Functions" description="Medium · FUNC-012" href="./functions-cors-misconfig/" />
+</CardGrid>
+
+## Remote Config
+
+<CardGrid>
+  <LinkCard title="Remote Config Fetch Without App Check" description="Medium · RC-001" href="./remoteconfig-fetch-no-appcheck/" />
+  <LinkCard title="Sensitive Parameters in Remote Config" description="High · RC-002" href="./remoteconfig-sensitive-parameters/" />
+  <LinkCard title="Conditional Values Exposed to Anonymous Clients" description="Medium · RC-003" href="./remoteconfig-conditional-values-exposed/" />
+  <LinkCard title="Remote Config Values Are Client-Overridable" description="Info · RC-004" href="./remoteconfig-no-parameter-validation/" />
+</CardGrid>
+
+## API Keys & Project Configuration
+
+<CardGrid>
+  <LinkCard title="Unrestricted API Key" description="Medium · APIK-001" href="./apikeys-unrestricted/" />
+  <LinkCard title="google-services.json / GoogleService-Info.plist in Public Repo" description="Info · APIK-002" href="./apikeys-service-account-in-repo/" />
+  <LinkCard title="Web Config Embedded in Client JS" description="Info · APIK-003" href="./apikeys-web-config-in-js/" />
+  <LinkCard title="GCP Project Over-Exposure (Broad IAM)" description="Info · APIK-004" href="./apikeys-gcp-overexposure/" />
+  <LinkCard title="Admin SDK Service-Account Key Publicly Served" description="Critical · APIK-005" href="./apikeys-service-account-key-exposed/" />
+</CardGrid>
+
+## Firebase Hosting
+
+<CardGrid>
+  <LinkCard title="Missing Security Headers" description="Low · HOST-001" href="./hosting-missing-security-headers/" />
+  <LinkCard title="firebase.json Rewrite Bypassing Auth" description="Medium · HOST-002" href="./hosting-rewrite-auth-bypass/" />
+  <LinkCard title="/__/firebase/init.json Config" description="Low · HOST-003" href="./hosting-init-json-leak/" />
+  <LinkCard title="No Rate Limiting on CDN" description="Info · HOST-004" href="./hosting-no-cdn-rate-limit/" />
+</CardGrid>
+
+## Firebase App Check
+
+<CardGrid>
+  <LinkCard title="App Check Not Enabled on Any Service" description="Medium · APPCHECK-001" href="./appcheck-not-enabled-any/" />
+  <LinkCard title="App Check Debug Token Left in Production" description="Info · APPCHECK-002" href="./appcheck-debug-token-in-prod/" />
+  <LinkCard title="App Check Partial Enforcement Gap" description="Medium · APPCHECK-003" href="./appcheck-partial-enforcement-gap/" />
+</CardGrid>
+
+## How to test
+
+Run every check against a project at once with the `scan` command:
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key> --app-id <app-id>
+```

@@ -1,0 +1,14 @@
+id: "firebase.storage.insecure_download_urls"
+name: "Cloud Storage Long-Lived Download URLs"
+description: "Firebase downloadTokens URLs grant open, durable access that does not expire. When a bucket is publicly listable, those tokenised URLs are discoverable and persistent. Tentative; reports the pattern, not file contents."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/storage-insecure-download-urls"
+tags:
+  - STOR-008
+  - storage
+  - tentative
+depends_on:
+  - firebase.storage.public_read_write
+cvss_score: 6.5
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

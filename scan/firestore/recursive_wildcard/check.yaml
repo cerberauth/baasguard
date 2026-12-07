@@ -1,0 +1,14 @@
+id: "firebase.firestore.recursive_wildcard"
+name: "Firestore Recursive Wildcard Over-Grant"
+description: "Access to a parent collection cascades into nested sub-collections, the signature of an over-broad match /{document=**} recursive wildcard rule."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-recursive-wildcard"
+tags:
+  - FS-006
+  - firestore
+  - wildcard
+depends_on:
+  - firebase.firestore.global_public_read
+cvss_score: 8.2
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

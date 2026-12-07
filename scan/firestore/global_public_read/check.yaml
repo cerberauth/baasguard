@@ -1,0 +1,13 @@
+id: "firebase.firestore.global_public_read"
+name: "Firestore Global Public Read"
+description: "Tests whether Cloud Firestore collections are readable without authentication, exposing stored data to anyone."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-global-public-read"
+tags:
+  - FS-001
+  - firestore
+  - read
+depends_on: []
+cvss_score: 9.3
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

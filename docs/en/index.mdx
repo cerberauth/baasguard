@@ -1,0 +1,59 @@
+---
+title: Get Started
+description: Black-box DAST scanner for Firebase — find Firestore, Realtime Database, Auth, Storage, Functions, Remote Config, Hosting and App Check misconfigurations from the CLI.
+template: splash
+hero:
+  tagline: Black-box security scanner for Firebase backends. Probe a project the way an attacker holding its public web config would.
+  actions:
+    - text: Get started
+      link: ./installation/
+      icon: right-arrow
+      variant: primary
+    - text: CLI reference
+      link: ./reference/cli/
+      icon: open-book
+sidebar:
+  order: 1
+---
+
+import { Card, CardGrid, LinkCard } from '@/components/docs';
+
+<CardGrid stagger>
+  <Card title="Data stores" icon="magnifier">
+    Detect Firestore and Realtime Database rules that allow public reads, writes, cross-user overwrites or bulk listing.
+  </Card>
+  <Card title="Authentication" icon="approve-check">
+    Check self-registration, anonymous auth, password policy, account enumeration, brute-force limits and token revocation.
+  </Card>
+  <Card title="Storage & Functions" icon="setting">
+    Find public buckets, missing upload validation, unauthenticated functions, CORS and injection issues.
+  </Card>
+  <Card title="Configuration" icon="warning">
+    Spot exposed Remote Config secrets, unrestricted API keys, leaked service accounts, Hosting headers and missing App Check.
+  </Card>
+</CardGrid>
+
+## Quick start
+
+```sh
+# Install
+go install github.com/cerberauth/baasguard@latest
+
+# Scan a project from its public web config
+baasguard scan --project-id my-app --api-key AIza... --app-id 1:123:web:abc
+
+# Scan a Realtime Database only
+baasguard scan --database-url https://my-app-default-rtdb.firebaseio.com
+```
+
+## Explore the docs
+
+<CardGrid>
+  <LinkCard title="Installation" description="Install via go install, Homebrew, or Docker." href="./installation/" />
+  <LinkCard title="CLI reference" description="The scan command, its flags and exit codes." href="./reference/cli/" />
+  <LinkCard title="Vulnerabilities" description="Every Firebase misconfiguration BaaSGuard detects." href="./vulnerabilities/" />
+  <LinkCard title="Check pack" description="Embed the BaaSGuard checks in another harnessx scanner." href="./reference/check-pack/" />
+  <LinkCard title="GitHub Actions" description="Scan in CI with cerberauth/baasguard-action." href="./github-actions/" />
+  <LinkCard title="Docker" description="Run baasguard from a container — no local Go toolchain required." href="./docker/" />
+  <LinkCard title="Agent Skills" description="Drive baasguard from a coding agent with plain-language requests." href="./agent-skills/" />
+</CardGrid>

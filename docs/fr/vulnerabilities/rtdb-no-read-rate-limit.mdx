@@ -1,0 +1,49 @@
+---
+title: "Export complet RTDB en une seule requête"
+description: "Une lecture de la racine sans authentification ni restriction signifie qu'un seul GET /.json renverrait l'arbre entier. BaaSGuard confirme le risque par une lecture superficielle et ne récupère jamais l'arbre complet."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Élevée</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/770.html">CWE-770: Allocation of Resources Without Limits or Throttling</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/116.html">CAPEC-116: Excavation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/">OWASP API4:2023 Unrestricted Resource Consumption</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.rtdb.no_read_rate_limit</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>RTDB-007</code></td>
+  </tr>
+</table>
+
+Une lecture de la racine sans authentification ni restriction signifie qu'un seul GET /.json renverrait l'arbre entier. BaaSGuard confirme le risque par une lecture superficielle et ne récupère jamais l'arbre complet.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Realtime Database :
+
+```bash
+baasguard scan --database-url https://<project-id>-default-rtdb.firebaseio.com
+```
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

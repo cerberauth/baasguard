@@ -1,0 +1,12 @@
+id: "firebase.apikeys.service_account_key_exposed"
+name: "Admin SDK Service-Account Key Publicly Served"
+description: "A well-known path on Hosting (/serviceAccountKey.json, /firebase-adminsdk*.json, /.env, /config.json) returns a GCP service-account key (private_key / client_email / type: service_account). Critical; the key body is fully masked."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/apikeys-service-account-key-exposed"
+tags:
+  - APIK-005
+  - apikeys
+depends_on: []
+cvss_score: 9.3
+cwe_id: "CWE-798"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"

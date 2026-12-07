@@ -1,0 +1,51 @@
+---
+title: "Bucket Cloud Storage par défaut accessible"
+description: "Le nom du bucket par défaut est public par conception, donc son exposition seule n'est pas une vulnérabilité. Confirme que le bucket de la configuration client est réellement accessible et listable (lié à STOR-001) ; à titre informatif seulement si le listage ou la lecture sont ouverts."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Info</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/200.html">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/116.html">CAPEC-116: Excavation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API1:2023 Broken Object Level Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.storage.default_bucket_exposed</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>STOR-010</code></td>
+  </tr>
+</table>
+
+Le nom du bucket par défaut est public par conception, donc son exposition seule n'est pas une vulnérabilité. Confirme que le bucket de la configuration client est réellement accessible et listable (lié à STOR-001) ; à titre informatif seulement si le listage ou la lecture sont ouverts.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Cloud Storage for Firebase :
+
+```bash
+baasguard scan --storage-bucket <project-id>.appspot.com --api-key <api-key>
+```
+
+Ce point est informatif et à vérifier manuellement : il ne peut pas être prouvé depuis l'extérieur du projet, BaaSGuard le signale donc pour la couverture, sans gravité.
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

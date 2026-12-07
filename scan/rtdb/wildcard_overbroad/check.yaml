@@ -1,0 +1,14 @@
+id: "firebase.rtdb.wildcard_overbroad"
+name: "RTDB Over-Broad $variable Wildcard"
+description: "An authenticated user can read sibling nodes it does not own under a $-wildcarded path (e.g. users/$uid), the signature of an over-broad $uid rule that fails to constrain $uid == auth.uid."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/rtdb-wildcard-overbroad"
+tags:
+  - RTDB-005
+  - rtdb
+  - wildcard
+depends_on:
+  - firebase.rtdb.root_public_read
+cvss_score: 6.5
+cwe_id: "CWE-639"
+capec_id: "CAPEC-122"
+owasp: "API1:2023"

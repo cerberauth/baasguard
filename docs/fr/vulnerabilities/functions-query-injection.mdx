@@ -1,0 +1,53 @@
+---
+title: "Injection dans des requêtes Firestore à partir d'entrées non assainies"
+description: "Des marqueurs d'injection dans des paramètres utilisés par des requêtes provoquent des fuites d'erreurs ou des changements de comportement, signe d'une construction de requêtes non assainie. Mode agressif uniquement, charges inoffensives, aucune extraction de données."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Moyenne</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/943.html">CWE-943: Improper Neutralization of Special Elements in Data Query Logic</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/248.html">CAPEC-248: Command Injection</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/">OWASP API8:2023 Security Misconfiguration</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.functions.query_injection</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>FUNC-006</code></td>
+  </tr>
+</table>
+
+Des marqueurs d'injection dans des paramètres utilisés par des requêtes provoquent des fuites d'erreurs ou des changements de comportement, signe d'une construction de requêtes non assainie. Mode agressif uniquement, charges inoffensives, aucune extraction de données.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Cloud Functions for Firebase :
+
+```bash
+baasguard scan --project-id <project-id> --messaging-sender-id <project-number> --region us-central1 --aggressive
+```
+
+Ce contrôle envoie des charges intrusives et plafonnées et ne s'exécute qu'avec `--aggressive`. Les données canari qu'il écrit sont supprimées ensuite, sauf avec `--no-cleanup`.
+
+Ce résultat est déduit d'un comportement observé en boîte noire : confirmez-le dans les règles de sécurité ou la configuration du projet.
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

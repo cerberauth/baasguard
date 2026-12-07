@@ -1,0 +1,13 @@
+id: "firebase.rtdb.root_public_read"
+name: "RTDB Root Public Read"
+description: "Tests whether the Realtime Database root is readable without authentication. RTDB rules cascade, so a permissive root (.read: true) exposes the entire tree."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/rtdb-root-public-read"
+tags:
+  - RTDB-001
+  - rtdb
+  - read
+depends_on: []
+cvss_score: 9.3
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

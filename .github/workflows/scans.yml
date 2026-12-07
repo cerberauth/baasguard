@@ -1,0 +1,145 @@
+name: Scans
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+env:
+  GO_VERSION: "1.27"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build:
+    name: Build baasguard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Go environment
+        uses: actions/setup-go@v7
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Build
+        run: go build -o baasguard main.go
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v7
+        with:
+          name: baasguard
+          path: baasguard
+          retention-days: 1
+
+  run-firebase-scans:
+    name: Firebase - ${{ matrix.challenge }} (${{ matrix.vulnerable && 'vulnerable' || 'not vulnerable' }})
+    runs-on: ubuntu-latest
+    needs: build
+
+    strategy:
+      fail-fast: false
+      matrix:
+        challenge:
+          - firebase-firestore-rules
+          - firebase-rtdb-rules
+          - firebase-storage-rules
+          - firebase-auth-config
+          - firebase-functions-exposure
+          - firebase-remote-config-exposure
+          - firebase-hosting-misconfiguration
+        vulnerable: [true, false]
+        # expected: the spec codes the scan must report in vulnerable mode and
+        # must not report in fixed mode.
+        include:
+          - challenge: firebase-firestore-rules
+            args: "--project-id demo-project"
+            expected: "FS-001 FS-002 FS-003 FS-005 FS-006 FS-012"
+          - challenge: firebase-rtdb-rules
+            args: "--database-url http://localhost:8080 --aggressive"
+            expected: "RTDB-001 RTDB-002 RTDB-003 RTDB-006 RTDB-007 RTDB-008"
+          - challenge: firebase-storage-rules
+            args: "--storage-bucket demo-project.appspot.com --aggressive"
+            expected: "STOR-001 STOR-002 STOR-004 STOR-005 STOR-006 STOR-008 STOR-009"
+          - challenge: firebase-auth-config
+            args: "--api-key AIzaChallenge --allow-account-creation --aggressive --account alice@example.com:Correct-Horse-Battery-9"
+            expected: "AUTH-001 AUTH-004 AUTH-005 AUTH-006 AUTH-008 AUTH-012 AUTH-013"
+          - challenge: firebase-functions-exposure
+            args: "--project-id demo-project --aggressive"
+            expected: "FUNC-001 FUNC-002 FUNC-003 FUNC-006 FUNC-007 FUNC-011 FUNC-012"
+          - challenge: firebase-remote-config-exposure
+            args: "--messaging-sender-id 123456789012 --api-key AIzaChallenge --app-id 1:123456789012:web:abc"
+            expected: "RC-001 RC-002 RC-003"
+          - challenge: firebase-hosting-misconfiguration
+            args: "--api-key AIzaSyChallengeChallengeChallenge0000000 --hosting-url http://localhost:8080"
+            expected: "APIK-001 APIK-003 APIK-005 HOST-001 HOST-002"
+
+    steps:
+      - name: Download binary
+        uses: actions/download-artifact@v8
+        with:
+          name: baasguard
+
+      - name: Prepare binary
+        run: chmod +x baasguard
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run Server
+        run: |
+          docker run -d --name challenge -p 8080:8080 ghcr.io/cerberauth/api-vulns-challenges/${{ matrix.challenge }}:latest serve --vulnerable=${{ matrix.vulnerable }}
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://localhost:8080/ && exit 0
+            sleep 1
+          done
+          echo "::error::challenge server did not start"
+          docker logs challenge
+          exit 1
+
+      # Every Firebase backend points at the challenge, so the scan never
+      # reaches Google even for the backends a challenge doesn't serve.
+      - name: baasguard scan
+        run: |
+          ./baasguard scan ${{ matrix.args }} \
+            --firestore-host http://localhost:8080 \
+            --auth-host http://localhost:8080 \
+            --securetoken-host http://localhost:8080 \
+            --storage-host http://localhost:8080 \
+            --remoteconfig-host http://localhost:8080 \
+            --functions-host http://localhost:8080/functions \
+            --output report.json --output-format json --sqa-opt-out \
+            || [ $? -eq 1 ] # 1: vulnerabilities at or above --severity-threshold
+
+      - name: Check scan result
+        run: |
+          active=$(jq -r '.findings[] | select(.status == "active") | .tags[0]' report.json | sort -u)
+          echo "Reported: $(echo $active)"
+          failed=0
+          for code in ${{ matrix.expected }}; do
+            if echo "$active" | grep -qx "$code"; then
+              if [ "${{ matrix.vulnerable }}" = "false" ]; then
+                echo "::error::$code unexpectedly reported on ${{ matrix.challenge }} in fixed (non-vulnerable) mode"
+                failed=1
+              fi
+            elif [ "${{ matrix.vulnerable }}" = "true" ]; then
+              echo "::error::$code not reported on ${{ matrix.challenge }} in vulnerable mode"
+              failed=1
+            fi
+          done
+          exit $failed
+
+      - name: Stop Server
+        if: ${{ always() }}
+        run: docker rm -f challenge

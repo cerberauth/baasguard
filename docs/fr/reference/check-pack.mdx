@@ -1,0 +1,54 @@
+---
+title: Pack de contrôles
+description: Intégrer les contrôles Firebase de BaaSGuard dans un autre scanner basé sur harnessx.
+sidebar:
+  order: 2
+---
+
+Les contrôles de BaaSGuard forment un pack de contrôles [harnessx](https://github.com/cerberauth/harnessx) : un autre scanner harnessx (vulnapi, ...) peut les enregistrer dans son propre moteur avec `harnessx/embed`, en n'écrivant que le code qui construit le contexte du pack.
+
+- **Identifiants** : préfixés `firebase.<service>.<contrôle>`, par exemple `firebase.firestore.global_public_read`.
+- **Résultats** : rapportés sous forme de `Result.Observations` ; `Result.Data` ne sert qu'aux contrôles dépendants.
+- **Plomberie** : les contrôles internes (`firebase.functions.discover`, `firebase.remoteconfig.fetch`, `firebase.appcheck.probe`) sont lus via le `ResultStore` et ne sont jamais rapportés.
+- **Contexte** : `scan.NewScanContext` construit le `*firebase.ScanContext` que chaque contrôle lit dans `Target.Data`. Renseignez `firebase.Options.Probe` pour contrôler le transport, le délai, l'user agent et la limitation de débit.
+- **Métadonnées** : `scan.CheckDefs()` renvoie le nom, la description, le lien, le CVSS, le CWE, le CAPEC et la catégorie OWASP de chaque contrôle rapporté.
+
+## Exécuter le pack
+
+```go
+import (
+	"github.com/cerberauth/baasguard/firebase"
+	"github.com/cerberauth/baasguard/scan"
+	"github.com/cerberauth/harnessx"
+)
+
+sc := scan.NewScanContext(firebase.Target{ProjectID: "my-app", APIKey: "AIza..."}, firebase.Options{})
+engine := harnessx.New(harnessx.WithChecks(scan.Checks()...))
+summary, err := engine.Run(ctx, harnessx.Target{Data: sc})
+```
+
+## Intégrer le pack
+
+```go
+import "github.com/cerberauth/harnessx/embed"
+
+pack, err := embed.Select(scan.Checks(), "firebase.firestore.global_public_read", "firebase.rtdb.root_public_read")
+if err != nil {
+	return err
+}
+checks, err := embed.Checks(pack, embed.Options{
+	Scope:     harnessx.ScopePerResource,
+	DependsOn: []harnessx.CheckID{"host.discover"},
+	Context: func(ctx context.Context, target harnessx.Target, resource *harnessx.Resource) (any, error) {
+		return scan.NewScanContext(firebaseTargetOf(resource), firebase.Options{Probe: hostProbe}), nil
+	},
+})
+if err != nil {
+	return err
+}
+engine.Register(checks...)
+```
+
+`embed.Select` conserve les contrôles sélectionnés et tout ce dont ils dépendent, y compris les contrôles internes. Chaque paquet de contrôle exporte aussi son `Def` et son `Check`, ce qui permet à un hôte de modifier les métadonnées d'un contrôle (par exemple son `Link`) avant de l'intégrer.
+
+Pour lancer les contrôles soi-même avec un reporter qui lit les données des résultats (comme le reporter reportx de la CLI), utilisez `scan.BuildChecks()` : ce sont les mêmes contrôles sans les Observations, qui feraient sinon apparaître chaque résultat deux fois.

@@ -1,0 +1,14 @@
+id: "firebase.firestore.email_verified_not_enforced"
+name: "Firestore email_verified Not Enforced"
+description: "A freshly created, unverified account can read or write data that should require a verified email, indicating rules do not check request.auth.token.email_verified."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-email-verified"
+tags:
+  - FS-008
+  - firestore
+  - email-verification
+depends_on:
+  - firebase.firestore.global_public_write
+cvss_score: 8.2
+cwe_id: "CWE-285"
+capec_id: "CAPEC-122"
+owasp: "API1:2023"

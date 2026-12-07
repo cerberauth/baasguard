@@ -1,0 +1,14 @@
+id: "firebase.firestore.cross_project_token"
+name: "Firestore Over-Broad auth != null"
+description: "Firestore accepts a token not issued for ownership (a foreign-project token, or any authenticated/anonymous user), the signature of over-broad rules that only check auth != null instead of ownership."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-cross-project-token"
+tags:
+  - FS-009
+  - firestore
+  - auth
+depends_on:
+  - firebase.firestore.global_public_read
+cvss_score: 8.2
+cwe_id: "CWE-284"
+capec_id: "CAPEC-122"
+owasp: "API1:2023"

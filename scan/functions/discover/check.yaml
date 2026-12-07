@@ -1,0 +1,7 @@
+id: "firebase.functions.discover"
+internal: true
+name: "Cloud Functions Discovery"
+description: "Enumerates Cloud Functions (gen1 and gen2) from the function-name wordlist across the target regions, for the other function checks to read from the result store."
+link: ""
+tags: []
+depends_on: []

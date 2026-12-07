@@ -1,0 +1,13 @@
+id: "firebase.auth.dynamic_links_deprecated"
+name: "Deprecated Firebase Dynamic Links in Auth"
+description: "Firebase Dynamic Links is sunset. If auth email-action/redirect URLs use page.link or *.app.goo.gl, migrate them. Reported as a manual-review item."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/auth-dynamic-links-deprecated"
+tags:
+  - AUTH-015
+  - auth
+  - info
+depends_on: []
+cvss_score: 3.7
+cwe_id: "CWE-1104"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"

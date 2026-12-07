@@ -1,0 +1,51 @@
+---
+title: "Google Sign-In Without Domain Restriction"
+description: "Google Sign-In is enabled; if a hosted-domain restriction was expected (--expected-domain), any Google account may be able to register. Tentative without the domain hint."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>Medium</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/284.html">CWE-284: Improper Access Control</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/16.html">CAPEC-16: Dictionary-based Password Attack</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/">OWASP API2:2023 Broken Authentication</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.auth.google_signin_no_domain</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>AUTH-011</code></td>
+  </tr>
+</table>
+
+Google Sign-In is enabled; if a hosted-domain restriction was expected (--expected-domain), any Google account may be able to register. Tentative without the domain hint.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Firebase Authentication backend:
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key>
+```
+
+This finding is inferred from black-box behaviour: confirm it against the project's security rules or configuration.
+
+Only scan projects you own or are explicitly authorised to test.

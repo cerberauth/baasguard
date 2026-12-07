@@ -1,0 +1,51 @@
+---
+title: "Session Not Invalidated After Password Change"
+description: "After an account's password is changed via accounts:update, a refresh token minted before the change still exchanges for new ID tokens at the Secure Token service, so existing sessions are not invalidated."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>Medium</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/613.html">CWE-613: Insufficient Session Expiration</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/60.html">CAPEC-60: Reusing Session IDs (aka Session Replay)</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/">OWASP API2:2023 Broken Authentication</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.auth.session_not_invalidated</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>AUTH-012</code></td>
+  </tr>
+</table>
+
+After an account's password is changed via accounts:update, a refresh token minted before the change still exchanges for new ID tokens at the Secure Token service, so existing sessions are not invalidated.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Firebase Authentication backend:
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key> --aggressive
+```
+
+This check sends intrusive, capped payloads and only runs with `--aggressive`. Any canary data it writes is deleted afterwards unless `--no-cleanup` is set.
+
+Only scan projects you own or are explicitly authorised to test.

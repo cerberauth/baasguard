@@ -1,0 +1,51 @@
+---
+title: "Connexion Google sans restriction de domaine"
+description: "La connexion Google est activée ; si une restriction de domaine hébergé est attendue (--expected-domain), n'importe quel compte Google peut s'inscrire. Résultat incertain sans indication de domaine."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Moyenne</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/284.html">CWE-284: Improper Access Control</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/16.html">CAPEC-16: Dictionary-based Password Attack</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/">OWASP API2:2023 Broken Authentication</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.auth.google_signin_no_domain</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>AUTH-011</code></td>
+  </tr>
+</table>
+
+La connexion Google est activée ; si une restriction de domaine hébergé est attendue (--expected-domain), n'importe quel compte Google peut s'inscrire. Résultat incertain sans indication de domaine.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Firebase Authentication :
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key>
+```
+
+Ce résultat est déduit d'un comportement observé en boîte noire : confirmez-le dans les règles de sécurité ou la configuration du projet.
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

@@ -1,0 +1,51 @@
+---
+title: "Cloud Storage Default Bucket Reachable"
+description: "The default bucket name is public by design, so its exposure alone is not a finding. This confirms whether the bucket from the client config is actually reachable and listable (links STOR-001); INFO only when listing/read is open."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>Info</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/200.html">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/116.html">CAPEC-116: Excavation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API1:2023 Broken Object Level Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.storage.default_bucket_exposed</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>STOR-010</code></td>
+  </tr>
+</table>
+
+The default bucket name is public by design, so its exposure alone is not a finding. This confirms whether the bucket from the client config is actually reachable and listable (links STOR-001); INFO only when listing/read is open.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Cloud Storage for Firebase backend:
+
+```bash
+baasguard scan --storage-bucket <project-id>.appspot.com --api-key <api-key>
+```
+
+This is an informational, manual-review item: it cannot be proven from outside the project, so BaaSGuard reports it for coverage without a severity.
+
+Only scan projects you own or are explicitly authorised to test.

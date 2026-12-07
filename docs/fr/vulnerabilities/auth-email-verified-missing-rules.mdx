@@ -1,0 +1,51 @@
+---
+title: "email_verified absent des règles"
+description: "Variante côté règles d'AUTH-002 : les règles ne vérifient pas request.auth.token.email_verified. Dédupliquée à partir des tests de jetons non vérifiés de chaque magasin de données."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Élevée</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/285.html">CWE-285: Improper Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/122.html">CAPEC-122: Privilege Abuse</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API1:2023 Broken Object Level Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.auth.email_verified_missing_rules</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>AUTH-010</code></td>
+  </tr>
+</table>
+
+Variante côté règles d'AUTH-002 : les règles ne vérifient pas request.auth.token.email_verified. Dédupliquée à partir des tests de jetons non vérifiés de chaque magasin de données.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Firebase Authentication :
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key>
+```
+
+Ce point est informatif et à vérifier manuellement : il ne peut pas être prouvé depuis l'extérieur du projet, BaaSGuard le signale donc pour la couverture, sans gravité.
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

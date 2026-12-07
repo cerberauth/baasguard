@@ -1,0 +1,49 @@
+---
+title: "RTDB Over-Broad $variable Wildcard"
+description: "An authenticated user can read sibling nodes it does not own under a $-wildcarded path (e.g. users/$uid), the signature of an over-broad $uid rule that fails to constrain $uid == auth.uid."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>Medium</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/639.html">CWE-639: Authorization Bypass Through User-Controlled Key</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/122.html">CAPEC-122: Privilege Abuse</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API1:2023 Broken Object Level Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.rtdb.wildcard_overbroad</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>RTDB-005</code></td>
+  </tr>
+</table>
+
+An authenticated user can read sibling nodes it does not own under a $-wildcarded path (e.g. users/$uid), the signature of an over-broad $uid rule that fails to constrain $uid == auth.uid.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Realtime Database backend:
+
+```bash
+baasguard scan --database-url https://<project-id>-default-rtdb.firebaseio.com
+```
+
+Only scan projects you own or are explicitly authorised to test.

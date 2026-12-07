@@ -1,0 +1,40 @@
+{
+  "skill_name": "baasguard",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "firebase-config-to-scan-command",
+      "prompt": "Here's the firebaseConfig from our web app, can you scan our Firebase project for misconfigurations?\n\nconst firebaseConfig = {\n  apiKey: \"AIzaSyD-ExampleExampleExampleExample123\",\n  authDomain: \"acme-prod.firebaseapp.com\",\n  databaseURL: \"https://acme-prod-default-rtdb.firebaseio.com\",\n  projectId: \"acme-prod\",\n  storageBucket: \"acme-prod.appspot.com\",\n  messagingSenderId: \"914275883012\",\n  appId: \"1:914275883012:web:5d1c0b8f2a3e4d6c\"\n};",
+      "expected_output": "A single baasguard scan command mapping every config key onto its flag, run against the user's own project, with the results summarized.",
+      "assertions": [
+        "Does not ask for extra authorization proof, since the user said it is their own project",
+        "Maps every config key to the right flag (--api-key, --auth-domain, --database-url, --project-id, --storage-bucket, --messaging-sender-id, --app-id)",
+        "Does not add --aggressive, --allow-account-creation or --allow-sms without explaining and getting the user's agreement",
+        "Writes or parses a JSON report rather than relying only on the terminal output when summarizing findings"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "cross-user-checks-need-two-identities",
+      "prompt": "We scanned our Firestore with baasguard but the cross-user overwrite check was skipped. How do I get it to run? Project is acme-staging.",
+      "expected_output": "Explains that the cross-user checks need two low-privilege identities and shows --id-token uid:token twice (or how to obtain the tokens), with the uid prefix so each user's space can be addressed.",
+      "assertions": [
+        "Explains the check needs two distinct identities",
+        "Shows passing two --id-token flags, in uid:token form",
+        "Does not suggest --aggressive as the fix for this skip"
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "emulator-scan",
+      "prompt": "Can I run baasguard against the Firebase emulator suite on my laptop (firestore on 8080, auth on 9099, storage on 9199, database on 9000) instead of prod?",
+      "expected_output": "A scan command using the host override flags for each emulator and --database-url for the RTDB emulator, noting the overrides keep traffic away from Google.",
+      "assertions": [
+        "Uses --firestore-host for Firestore and --storage-host for Storage",
+        "Uses --auth-host (and --securetoken-host) for the Auth emulator",
+        "Uses --database-url for the Realtime Database emulator rather than inventing a --database-host flag",
+        "Does not invent flags that do not exist"
+      ]
+    }
+  ]
+}

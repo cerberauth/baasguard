@@ -1,0 +1,51 @@
+---
+title: "Deprecated Firebase Dynamic Links in Auth"
+description: "Firebase Dynamic Links is sunset. If auth email-action/redirect URLs use page.link or *.app.goo.gl, migrate them. Reported as a manual-review item."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>Low</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104: Use of Unmaintained Third Party Components</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/116.html">CAPEC-116: Excavation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/">OWASP API8:2023 Security Misconfiguration</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.auth.dynamic_links_deprecated</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>AUTH-015</code></td>
+  </tr>
+</table>
+
+Firebase Dynamic Links is sunset. If auth email-action/redirect URLs use page.link or *.app.goo.gl, migrate them. Reported as a manual-review item.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Firebase Authentication backend:
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key>
+```
+
+This is an informational, manual-review item: it cannot be proven from outside the project, so BaaSGuard reports it for coverage without a severity.
+
+Only scan projects you own or are explicitly authorised to test.

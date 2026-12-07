@@ -1,0 +1,51 @@
+---
+title: "No Rate Limiting on CDN"
+description: "CDN-fronted Hosting can be a DDoS-amplification target, but BaaSGuard never stress-tests. Manual-review item only."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>Info</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/770.html">CWE-770: Allocation of Resources Without Limits or Throttling</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/125.html">CAPEC-125: Flooding</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/">OWASP API4:2023 Unrestricted Resource Consumption</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.hosting.no_cdn_rate_limit</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>HOST-004</code></td>
+  </tr>
+</table>
+
+CDN-fronted Hosting can be a DDoS-amplification target, but BaaSGuard never stress-tests. Manual-review item only.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Firebase Hosting backend:
+
+```bash
+baasguard scan --hosting-url https://<project-id>.web.app
+```
+
+This is an informational, manual-review item: it cannot be proven from outside the project, so BaaSGuard reports it for coverage without a severity.
+
+Only scan projects you own or are explicitly authorised to test.

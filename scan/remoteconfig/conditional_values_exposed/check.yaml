@@ -1,0 +1,13 @@
+id: "firebase.remoteconfig.conditional_values_exposed"
+name: "Conditional Values Exposed to Anonymous Clients"
+description: "A Remote Config fetch with minimal/empty client context returns parameters, so values intended for specific audiences/conditions leak to an unconditioned caller."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/remoteconfig-conditional-values-exposed"
+tags:
+  - RC-003
+  - remoteconfig
+depends_on:
+  - firebase.remoteconfig.fetch
+cvss_score: 6.5
+cwe_id: "CWE-213"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"

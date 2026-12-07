@@ -1,0 +1,13 @@
+id: "firebase.appcheck.not_enabled_any"
+name: "App Check Not Enabled on Any Service"
+description: "Every tested backend (Firestore, RTDB, Storage, Remote Config) answered a non-app client that sent no X-Firebase-AppCheck token, so App Check is enforced nowhere and any script/bot can reach these services."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/appcheck-not-enabled-any"
+tags:
+  - APPCHECK-001
+  - appcheck
+depends_on:
+  - firebase.appcheck.probe
+cvss_score: 6.5
+cwe_id: "CWE-284"
+capec_id: "CAPEC-115"
+owasp: "API8:2023"

@@ -1,0 +1,49 @@
+---
+title: "Account Enumeration via Distinct Errors"
+description: "Authentication endpoints distinguish registered from unregistered emails (EMAIL_NOT_FOUND vs INVALID_PASSWORD, or a createAuthUri 'registered' flag), letting an attacker enumerate accounts. Probed only with random/throwaway identifiers."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>Medium</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/204.html">CWE-204: Observable Response Discrepancy</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/580.html">CAPEC-580: System Footprinting</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/">OWASP API2:2023 Broken Authentication</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.auth.account_enumeration</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>AUTH-005</code></td>
+  </tr>
+</table>
+
+Authentication endpoints distinguish registered from unregistered emails (EMAIL_NOT_FOUND vs INVALID_PASSWORD, or a createAuthUri 'registered' flag), letting an attacker enumerate accounts. Probed only with random/throwaway identifiers.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Firebase Authentication backend:
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key>
+```
+
+Only scan projects you own or are explicitly authorised to test.

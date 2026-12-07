@@ -1,0 +1,51 @@
+---
+title: "Réécriture firebase.json contournant l'authentification"
+description: "Une route qui devrait exiger une authentification est servie (200) sans authentification, ce que peut provoquer une réécriture générique ou SPA dans firebase.json. La configuration n'est pas lisible directement, donc le résultat est incertain."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Moyenne</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/284.html">CWE-284: Improper Access Control</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/116.html">CAPEC-116: Excavation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API1:2023 Broken Object Level Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.hosting.rewrite_auth_bypass</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>HOST-002</code></td>
+  </tr>
+</table>
+
+Une route qui devrait exiger une authentification est servie (200) sans authentification, ce que peut provoquer une réécriture générique ou SPA dans firebase.json. La configuration n'est pas lisible directement, donc le résultat est incertain.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Firebase Hosting :
+
+```bash
+baasguard scan --hosting-url https://<project-id>.web.app
+```
+
+Ce résultat est déduit d'un comportement observé en boîte noire : confirmez-le dans les règles de sécurité ou la configuration du projet.
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

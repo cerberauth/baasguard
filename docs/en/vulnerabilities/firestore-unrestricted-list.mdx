@@ -1,0 +1,49 @@
+---
+title: "Firestore Unrestricted List"
+description: "Tests whether a Firestore collection is bulk-listable without authentication, enabling full-dataset harvest."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>High</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/284.html">CWE-284: Improper Access Control</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/116.html">CAPEC-116: Excavation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API1:2023 Broken Object Level Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.firestore.unrestricted_list</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>FS-012</code></td>
+  </tr>
+</table>
+
+Tests whether a Firestore collection is bulk-listable without authentication, enabling full-dataset harvest.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Cloud Firestore backend:
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key>
+```
+
+Only scan projects you own or are explicitly authorised to test.

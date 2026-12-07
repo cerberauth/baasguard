@@ -1,0 +1,13 @@
+id: "firebase.firestore.global_public_write"
+name: "Firestore Global Public Write"
+description: "Tests whether Cloud Firestore accepts document writes without authentication, letting anyone create or modify stored data."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-global-public-write"
+tags:
+  - FS-002
+  - firestore
+  - write
+depends_on: []
+cvss_score: 9.3
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"

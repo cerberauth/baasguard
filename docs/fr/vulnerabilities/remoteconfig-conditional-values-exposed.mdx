@@ -1,0 +1,49 @@
+---
+title: "Valeurs conditionnelles exposées aux clients anonymes"
+description: "Une récupération Remote Config avec un contexte client minimal ou vide renvoie des paramètres : des valeurs destinées à des audiences ou conditions précises fuient vers un appelant sans condition."
+---
+
+<table>
+  <tr>
+    <th>Gravité</th>
+    <td>Moyenne</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/213.html">CWE-213: Exposure of Sensitive Information Due to Incompatible Policies</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Schéma d'attaque</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/116.html">CAPEC-116: Excavation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Catégorie OWASP</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/">OWASP API8:2023 Security Misconfiguration</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Identifiant du contrôle</th>
+    <td><code>firebase.remoteconfig.conditional_values_exposed</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>RC-003</code></td>
+  </tr>
+</table>
+
+Une récupération Remote Config avec un contexte client minimal ou vide renvoie des paramètres : des valeurs destinées à des audiences ou conditions précises fuient vers un appelant sans condition.
+
+## Comment tester ?
+
+BaaSGuard exécute ce contrôle lors d'un scan du backend Remote Config :
+
+```bash
+baasguard scan --project-id <project-id> --api-key <api-key> --app-id <app-id>
+```
+
+Ne scannez que des projets qui vous appartiennent ou que vous êtes explicitement autorisé à tester.

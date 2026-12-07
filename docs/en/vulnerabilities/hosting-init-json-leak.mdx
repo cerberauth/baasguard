@@ -1,0 +1,51 @@
+---
+title: "/__/firebase/init.json Config"
+description: "GET /__/firebase/init.json returns the Firebase web config. This is standard and useful for recon/auto-config; it is flagged only when it exposes more than the standard public web config (e.g. service-account fields)."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>Low</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/200.html">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/116.html">CAPEC-116: Excavation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/">OWASP API8:2023 Security Misconfiguration</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.hosting.init_json_leak</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>HOST-003</code></td>
+  </tr>
+</table>
+
+GET /__/firebase/init.json returns the Firebase web config. This is standard and useful for recon/auto-config; it is flagged only when it exposes more than the standard public web config (e.g. service-account fields).
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Firebase Hosting backend:
+
+```bash
+baasguard scan --hosting-url https://<project-id>.web.app
+```
+
+This is an informational, manual-review item: it cannot be proven from outside the project, so BaaSGuard reports it for coverage without a severity.
+
+Only scan projects you own or are explicitly authorised to test.

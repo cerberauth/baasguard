@@ -1,0 +1,51 @@
+---
+title: "RTDB .indexOn Reveals Sensitive Queryable Fields"
+description: "An orderBy query on a sensitive-looking field returns 200 instead of 400 'Index not defined', implying that field is indexed and queryable. Tentative surrogate for a revealing .indexOn."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>Low</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/200.html">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/116.html">CAPEC-116: Excavation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API1:2023 Broken Object Level Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.rtdb.indexon_sensitive</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>RTDB-009</code></td>
+  </tr>
+</table>
+
+An orderBy query on a sensitive-looking field returns 200 instead of 400 'Index not defined', implying that field is indexed and queryable. Tentative surrogate for a revealing .indexOn.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Realtime Database backend:
+
+```bash
+baasguard scan --database-url https://<project-id>-default-rtdb.firebaseio.com
+```
+
+This finding is inferred from black-box behaviour: confirm it against the project's security rules or configuration.
+
+Only scan projects you own or are explicitly authorised to test.

@@ -1,0 +1,51 @@
+---
+title: "Cloud Storage Test-Mode Rules Still Active"
+description: "Unauthenticated list/upload succeeding is the practical signature of leftover test-mode Storage rules (if request.time < ...). Tentative on the rule-text claim; derived from STOR-001."
+---
+
+<table>
+  <tr>
+    <th>Severity</th>
+    <td>High</td>
+  </tr>
+  <tr>
+    <th>Classifications</th>
+    <td>
+      <a href="https://cwe.mitre.org/data/definitions/284.html">CWE-284: Improper Access Control</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Attack Pattern</th>
+    <td>
+      <a href="https://capec.mitre.org/data/definitions/116.html">CAPEC-116: Excavation</a>
+    </td>
+  </tr>
+  <tr>
+    <th>OWASP Category</th>
+    <td>
+      <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API1:2023 Broken Object Level Authorization</a>
+    </td>
+  </tr>
+  <tr>
+    <th>Check ID</th>
+    <td><code>firebase.storage.test_mode_rules</code></td>
+  </tr>
+  <tr>
+    <th>Code</th>
+    <td><code>STOR-002</code></td>
+  </tr>
+</table>
+
+Unauthenticated list/upload succeeding is the practical signature of leftover test-mode Storage rules (if request.time < ...). Tentative on the rule-text claim; derived from STOR-001.
+
+## How to test?
+
+BaaSGuard runs this check as part of a scan of the Cloud Storage for Firebase backend:
+
+```bash
+baasguard scan --storage-bucket <project-id>.appspot.com --api-key <api-key>
+```
+
+This finding is inferred from black-box behaviour: confirm it against the project's security rules or configuration.
+
+Only scan projects you own or are explicitly authorised to test.

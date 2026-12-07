@@ -1,0 +1,13 @@
+id: "firebase.firestore.cross_user_overwrite"
+name: "Firestore Missing Ownership Check"
+description: "Tests whether one authenticated user can overwrite another user's document, indicating rules do not enforce ownership (request.auth.uid == resource owner)."
+link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-cross-user-overwrite"
+tags:
+  - FS-004
+  - firestore
+  - ownership
+depends_on: []
+cvss_score: 8.2
+cwe_id: "CWE-639"
+capec_id: "CAPEC-122"
+owasp: "API1:2023"
