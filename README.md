@@ -23,7 +23,7 @@ BaaSGuard probes a Firebase project's *live* services over HTTPS — Firestore, 
 
 ## Features
 
-**74 checks across 9 services.** Full per-check reference: [`docs/en/vulnerabilities/`](docs/en/vulnerabilities/index.mdx).
+**74 checks across 9 services.** Full per-check reference: [`docs/en/vulnerabilities/`](https://www.cerberauth.com/docs/security-testing/baasguard/).
 
 | Service | Checks | Highlights |
 |---|---|---|
@@ -78,7 +78,7 @@ docker run --rm -v "$(pwd)":/data ghcr.io/cerberauth/baasguard \
   scan --project-id my-app-1234 --api-key AIza... --output /data/report.json
 ```
 
-See the [Docker guide](./docs/en/docker.mdx) for more.
+See the [Docker guide](https://www.cerberauth.com/docs/security-testing/baasguard/docker/) for more.
 
 ---
 
@@ -177,7 +177,7 @@ Formats: `terminal` (default), `json`, `yaml`, `jsonl`, `sarif`, `markdown`, `ht
     args: --project-id ${{ vars.FIREBASE_PROJECT_ID }} --api-key ${{ vars.FIREBASE_API_KEY }}
 ```
 
-See the [GitHub Actions guide](./docs/en/github-actions.mdx) for SARIF upload and emulator scans.
+See the [GitHub Actions guide](https://www.cerberauth.com/docs/security-testing/baasguard/github-actions/) for SARIF upload and emulator scans.
 
 ---
 
@@ -197,7 +197,7 @@ npx skills add cerberauth/baasguard --skill firebase-security-audit
 npx skills add cerberauth/baasguard --skill firebase-config-recon
 ```
 
-See [Agent Skills](./docs/en/agent-skills.mdx) for manual installation.
+See [Agent Skills](https://www.cerberauth.com/docs/security-testing/baasguard/agent-skills/) for manual installation.
 
 ---
 
@@ -246,7 +246,7 @@ Each service also exposes its own pack — `firestore.Checks()`, `rtdb.Checks()`
 
 #### Embedding the checks
 
-`scan.Checks()` is BaaSGuard's [harnessx check pack](https://github.com/cerberauth/harnessx/blob/main/docs/guides/check-packs.mdx): `firebase.*` IDs, internal plumbing checks (`firebase.functions.discover`, `firebase.remoteconfig.fetch`, `firebase.appcheck.probe`) whose results are read through the `ResultStore`, findings reported as observations. Register it in another harnessx engine with `harnessx/embed`, building the pack context with `scan.NewScanContext` (pass your own `*probe.Probe` in `firebase.Options.Probe` to control transport, user agent and rate limit):
+`scan.Checks()` is BaaSGuard's [harnessx check pack](https://www.cerberauth.com/docs/libraries/harnessx/guides/check-packs/): `firebase.*` IDs, internal plumbing checks (`firebase.functions.discover`, `firebase.remoteconfig.fetch`, `firebase.appcheck.probe`) whose results are read through the `ResultStore`, findings reported as observations. Register it in another harnessx engine with `harnessx/embed`, building the pack context with `scan.NewScanContext` (pass your own `*probe.Probe` in `firebase.Options.Probe` to control transport, user agent and rate limit):
 
 ```go
 pack, err := embed.Select(scan.Checks(), "firebase.firestore.global_public_read", "firebase.storage.public_read_write")
