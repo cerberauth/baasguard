@@ -25,7 +25,7 @@ BaaSGuard probes a Firebase project's *live* services over HTTPS — Firestore, 
 
 ## Features
 
-**74 checks across 9 services.** Full per-check reference: [`docs/en/vulnerabilities/`](docs/en/vulnerabilities/index.mdx).
+**74 checks across 9 services.** Full per-check reference: [BaaSGuard vulnerabilities](https://www.cerberauth.com/docs/baasguard/vulnerabilities/).
 
 | Service | Checks | Highlights |
 |---|---|---|
@@ -80,7 +80,7 @@ docker run --rm -v "$(pwd)":/data ghcr.io/cerberauth/baasguard \
   scan --project-id my-app-1234 --api-key AIza... --output /data/report.json
 ```
 
-See the [Docker guide](./docs/en/docker.mdx) for more.
+See the [Docker guide](https://www.cerberauth.com/docs/baasguard/docker/) for more.
 
 ---
 
@@ -181,7 +181,7 @@ Formats: `terminal` (default), `json`, `yaml`, `jsonl`, `sarif`, `markdown`, `ht
     args: --project-id ${{ vars.FIREBASE_PROJECT_ID }} --api-key ${{ vars.FIREBASE_API_KEY }}
 ```
 
-See the [GitHub Actions guide](./docs/en/github-actions.mdx) for SARIF upload and emulator scans.
+See the [GitHub Actions guide](https://www.cerberauth.com/docs/baasguard/github-actions/) for SARIF upload and emulator scans.
 
 ---
 
@@ -201,7 +201,7 @@ npx skills add cerberauth/baasguard --skill firebase-security-audit
 npx skills add cerberauth/baasguard --skill firebase-config-recon
 ```
 
-See [Agent Skills](./docs/en/agent-skills.mdx) for manual installation.
+See [Agent Skills](https://www.cerberauth.com/docs/baasguard/agent-skills/) for manual installation.
 
 ---
 
