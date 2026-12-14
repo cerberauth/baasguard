@@ -1,0 +1,10 @@
+id: "storage-no-cors-restriction"
+name: "Cloud Storage No CORS Restriction"
+description: "A cross-origin preflight to a Storage object/list URL is answered with Access-Control-Allow-Origin: * (or the arbitrary origin reflected), so any site can read Storage responses from a victim's browser."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-693-protection-mechanism-failure/storage-no-cors-restriction/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.3
+cwe_id: "CWE-942"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"
+tags: ["firebase", "cloud-storage", "cors"]

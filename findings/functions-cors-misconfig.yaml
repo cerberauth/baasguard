@@ -1,0 +1,10 @@
+id: "functions-cors-misconfig"
+name: "CORS Misconfiguration on HTTP Functions"
+description: "An HTTP function's CORS response reflects an arbitrary origin or combines Access-Control-Allow-Origin: * with Access-Control-Allow-Credentials: true, letting a malicious site make credentialed cross-origin calls."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-693-protection-mechanism-failure/functions-cors-misconfig/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 5.1
+cwe_id: "CWE-942"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"
+tags: ["firebase", "cloud-functions", "cors"]

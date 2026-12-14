@@ -1,0 +1,10 @@
+id: "rtdb-unauth-rest-endpoint"
+name: "RTDB Unauthenticated REST Endpoint"
+description: "The firebaseio.com/.json REST surface answers without a token, mirroring SDK access. Teams often forget REST mirrors the SDK, so an open .json endpoint is called out distinctly."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/rtdb-unauth-rest-endpoint/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 8.7
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"
+tags: ["firebase", "realtime-database", "public-access"]

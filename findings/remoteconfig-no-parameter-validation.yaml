@@ -1,0 +1,8 @@
+id: "remoteconfig-no-parameter-validation"
+name: "Remote Config Values Are Client-Overridable"
+description: "Remote Config values are client-overridable by design, so any security decision based on them is unsafe. A manual-review item recommending server-side enforcement; no active probe."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/remoteconfig-no-parameter-validation/"
+cwe_id: "CWE-602"
+capec_id: "CAPEC-207"
+owasp: "API8:2023"
+tags: ["firebase", "remote-config", "input-validation"]

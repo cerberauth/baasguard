@@ -1,0 +1,10 @@
+id: "rtdb-indexon-sensitive"
+name: "RTDB .indexOn Reveals Sensitive Queryable Fields"
+description: "An orderBy query on a sensitive-looking field returns 200 instead of 400 'Index not defined', implying that field is indexed and queryable. Tentative surrogate for a revealing .indexOn."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-200-exposure-of-sensitive-information/rtdb-indexon-sensitive/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.3
+cwe_id: "CWE-200"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"
+tags: ["firebase", "realtime-database", "information-disclosure"]

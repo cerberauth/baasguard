@@ -1,0 +1,10 @@
+id: "firestore-field-exposure"
+name: "Firestore Field-Level Exposure"
+description: "A readable document returns fields whose names look sensitive (email, phone, token, isAdmin, stripe*), suggesting field-level access control is missing where only a subset should be visible."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-200-exposure-of-sensitive-information/firestore-field-exposure/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.9
+cwe_id: "CWE-213"
+capec_id: "CAPEC-116"
+owasp: "API3:2023"
+tags: ["firebase", "firestore", "information-disclosure"]

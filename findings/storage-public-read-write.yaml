@@ -1,0 +1,10 @@
+id: "storage-public-read-write"
+name: "Cloud Storage Public Read/Write"
+description: "Tests whether a Cloud Storage bucket is listable or writable without authentication (allow read, write: if true), exposing or accepting stored files from anyone."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/storage-public-read-write/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 9.3
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"
+tags: ["firebase", "cloud-storage", "public-access"]

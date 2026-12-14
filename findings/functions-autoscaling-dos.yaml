@@ -1,0 +1,8 @@
+id: "functions-autoscaling-dos"
+name: "Auto-Scaling / Concurrency Cost Amplification"
+description: "Unbounded concurrency/maxInstances can be abused for cost-amplification DoS. BaaSGuard never load-tests the target; this is a manual-review item to verify maxInstances and rate limits."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-400-uncontrolled-resource-consumption/functions-autoscaling-dos/"
+cwe_id: "CWE-770"
+capec_id: "CAPEC-125"
+owasp: "API4:2023"
+tags: ["firebase", "cloud-functions", "denial-of-service"]

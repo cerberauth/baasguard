@@ -1,0 +1,10 @@
+id: "auth-email-verification-not-enforced"
+name: "Email Verification Not Enforced Before Data Access"
+description: "A freshly created, unverified account obtains an ID token that can write to a configured datastore, so email verification is not enforced before data access."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/auth-email-verification-not-enforced/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 7.1
+cwe_id: "CWE-285"
+capec_id: "CAPEC-122"
+owasp: "API1:2023"
+tags: ["firebase", "authentication"]

@@ -6,6 +6,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
@@ -14,7 +15,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("hosting_no_cdn_rate_limit", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("hosting_no_cdn_rate_limit", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run)
 

@@ -1,0 +1,10 @@
+id: "hosting-missing-security-headers"
+name: "Missing Security Headers"
+description: "A Hosting response is missing one or more baseline security headers (Content-Security-Policy, X-Frame-Options/frame-ancestors, Strict-Transport-Security, X-Content-Type-Options)."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-693-protection-mechanism-failure/hosting-missing-security-headers/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 2.3
+cwe_id: "CWE-693"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"
+tags: ["firebase", "hosting", "security-headers"]

@@ -1,0 +1,8 @@
+id: "storage-default-bucket-exposed"
+name: "Cloud Storage Default Bucket Reachable"
+description: "The default bucket name is public by design, so its exposure alone is not a finding. This confirms whether the bucket from the client config is actually reachable and listable (see public read and write on Storage); INFO only when listing/read is open."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-200-exposure-of-sensitive-information/storage-default-bucket-exposed/"
+cwe_id: "CWE-200"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"
+tags: ["firebase", "cloud-storage", "public-access", "information-disclosure"]

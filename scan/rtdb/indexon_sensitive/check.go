@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -18,7 +19,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("rtdb_indexon_sensitive", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("rtdb_indexon_sensitive", checkYAML)
 
 // sensitiveFields is the capped set of field names probed for indexing.
 var sensitiveFields = []string{"email", "phone", "token", "ssn", "role"}

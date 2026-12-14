@@ -1,0 +1,10 @@
+id: "rtdb-missing-validate"
+name: "RTDB Missing .validate"
+description: "When writes are open, structurally unexpected data (an array where an object is expected, an oversized string, wrong types) is accepted, indicating missing .validate rules."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-20-improper-input-validation/rtdb-missing-validate/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.9
+cwe_id: "CWE-20"
+capec_id: "CAPEC-153"
+owasp: "API8:2023"
+tags: ["firebase", "realtime-database", "input-validation"]

@@ -1,0 +1,10 @@
+id: "appcheck-partial-enforcement-gap"
+name: "App Check Partial Enforcement Gap"
+description: "App Check is enforced on some services but not others (e.g. on Firestore but absent on Storage and Remote Config). The inconsistency leaves the unenforced services reachable by non-app clients."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/appcheck-partial-enforcement-gap/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.9
+cwe_id: "CWE-284"
+capec_id: "CAPEC-115"
+owasp: "API8:2023"
+tags: ["firebase", "app-check"]

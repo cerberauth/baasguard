@@ -3,9 +3,9 @@ module github.com/cerberauth/baasguard
 go 1.27.0
 
 require (
-	github.com/cerberauth/harnessx v0.6.0
+	github.com/cerberauth/harnessx v0.6.1-0.20261214121353-870f2a41a275
 	github.com/cerberauth/reportx v0.5.0
-	github.com/cerberauth/x v0.0.0-20261115155959-c025fc3e303d
+	github.com/cerberauth/x v0.0.0-20261214121506-ab3f03cf8d5d
 	github.com/google/uuid v1.6.0
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
