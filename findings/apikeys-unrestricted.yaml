@@ -1,0 +1,10 @@
+id: "apikeys-unrestricted"
+name: "Unrestricted API Key"
+description: "The Firebase Web API key is accepted from an arbitrary HTTP Referer with no API_KEY_HTTP_REFERRER_BLOCKED / API_KEY_SERVICE_BLOCKED, so it carries no referrer/app/service restriction. A public web key is normal; the lack of restrictions is the finding."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/apikeys-unrestricted/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.9
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API8:2023"
+tags: ["firebase", "api-keys"]

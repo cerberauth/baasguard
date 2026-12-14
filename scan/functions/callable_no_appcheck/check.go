@@ -8,6 +8,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	callablenoauth "github.com/cerberauth/baasguard/scan/functions/callable_no_auth"
 	"github.com/cerberauth/harnessx"
@@ -17,7 +18,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("functions_callable_no_appcheck", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("functions_callable_no_appcheck", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipUnlessProjectID()))
 

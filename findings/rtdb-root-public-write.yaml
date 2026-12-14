@@ -1,0 +1,10 @@
+id: "rtdb-root-public-write"
+name: "RTDB Root Public Write"
+description: "Tests whether the Realtime Database accepts writes without authentication by writing a canary into an isolated node (never the root) and deleting it."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/rtdb-root-public-write/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N"
+cvss_score: 8.8
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"
+tags: ["firebase", "realtime-database", "public-access"]

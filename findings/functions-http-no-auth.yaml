@@ -1,0 +1,10 @@
+id: "functions-http-no-auth"
+name: "HTTP Function With No Auth"
+description: "An onRequest HTTP function executes application logic for an unauthenticated caller (200, not 401/403/404), so it is reachable by anyone."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-287-improper-authentication/functions-http-no-auth/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N"
+cvss_score: 6.9
+cwe_id: "CWE-306"
+capec_id: "CAPEC-12"
+owasp: "API5:2023"
+tags: ["firebase", "cloud-functions", "access-control"]

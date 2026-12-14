@@ -9,9 +9,7 @@ import (
 
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan"
-	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
-	"github.com/cerberauth/harnessx/checkdef"
 	"github.com/cerberauth/harnessx/reporters"
 	cobrareportx "github.com/cerberauth/x/cobrax/reportx"
 	"github.com/cerberauth/x/reportx/harnessreport"
@@ -35,6 +33,8 @@ type scanFlags struct {
 	regions           []string
 
 	aggressive           bool
+	shortCircuit         string
+	budget               int
 	noCleanup            bool
 	rateLimit            time.Duration
 	wordlistFile         string
@@ -99,6 +99,8 @@ Use only against projects you own or have explicit written permission to test.`,
 	fs.StringArrayVar(&f.regions, "region", nil, "Cloud Functions region (repeatable; default us-central1)")
 
 	fs.BoolVar(&f.aggressive, "aggressive", false, "enable aggressive checks (gated, capped, may write unusual data)")
+	fs.StringVar(&f.shortCircuit, "short-circuit", string(harnessx.ShortCircuitOff), "skip checks whose findings are already found: off, shadow (run everything and record what would be skipped) or on")
+	fs.IntVar(&f.budget, "budget", 0, "maximum number of requests the scan may send, cheapest and most useful checks first (0 = unlimited)")
 	fs.BoolVar(&f.noCleanup, "no-cleanup", false, "do not delete canary data BaaSGuard creates")
 	fs.DurationVar(&f.rateLimit, "rate-limit", 0, "minimum delay between probe requests")
 	fs.StringVar(&f.wordlistFile, "wordlist", "", "file of extra collection/object/function names (one per line)")
@@ -182,6 +184,12 @@ func runScan(cmd *cobra.Command, f *scanFlags) error {
 	sc.FunctionsHost = strings.TrimRight(f.functionsHost, "/")
 	sc.Identities = buildIdentities(ctx, sc, f)
 
+	switch harnessx.ShortCircuitMode(f.shortCircuit) {
+	case harnessx.ShortCircuitOff, harnessx.ShortCircuitShadow, harnessx.ShortCircuitOn:
+	default:
+		return fmt.Errorf("--short-circuit must be one of: off, shadow, on")
+	}
+
 	sinks, cleanup, err := cobrareportx.SinksFromFlags(cmd)
 	if err != nil {
 		return err
@@ -192,13 +200,13 @@ func runScan(cmd *cobra.Command, f *scanFlags) error {
 		return err
 	}
 
-	checkDefs := scan.CheckDefs()
+	reportChecks := scan.ReportChecks()
 	reportxReporter := harnessreport.New(ctx, harnessreport.Config{
 		ToolName:        name,
 		ToolVersion:     toolVersion,
 		Title:           "Firebase Security Scan",
 		Sinks:           sinks,
-		CheckDefs:       checkDefs,
+		Checks:          reportChecks,
 		ShowAllFindings: showAll,
 	})
 
@@ -210,13 +218,16 @@ func runScan(cmd *cobra.Command, f *scanFlags) error {
 		telemetryx.GetMeterProvider().Meter(scanOtelName),
 		reporters.WithPrefix("firebase.scan"),
 	)
-	metricsReporter := scanmetrics.New(ctx, scanmetrics.Config{CheckDefs: checkDefs})
+	metricsReporter := scanmetrics.New(ctx, scanmetrics.Config{Checks: reportChecks})
 
 	engine := harnessx.New(harnessx.WithReporters(otelReporter, reportxReporter, metricsReporter))
-	if err := engine.Register(scan.BuildChecks()...); err != nil {
+	if err := engine.Register(scan.Checks()...); err != nil {
 		return err
 	}
-	summary, err := engine.Run(ctx, harnessx.Target{URL: targetURL(target), Data: sc})
+	summary, err := engine.Run(ctx, harnessx.Target{URL: targetURL(target), Data: sc},
+		harnessx.WithShortCircuit(harnessx.ShortCircuitMode(f.shortCircuit)),
+		harnessx.WithBudget(f.budget),
+	)
 	if err != nil {
 		return telemetryx.Reason(fmt.Errorf("scanning: %w", err), "scan-error")
 	}
@@ -229,7 +240,7 @@ func runScan(cmd *cobra.Command, f *scanFlags) error {
 		return fmt.Errorf("reporting: %w", err)
 	}
 
-	if n, highest := findingsAtThreshold(summary, checkDefs, f.severityThreshold); n > 0 {
+	if n, highest := findingsAtThreshold(summary, reportChecks, f.severityThreshold); n > 0 {
 		cobrareportx.WriteStatus(cmd, fmt.Sprintf("[!] %d vulnerabilit%s at or above the severity threshold %.1f (highest CVSS %.1f)\n", n, plural(n, "y", "ies"), f.severityThreshold, highest))
 		cleanup()
 		telemetryx.Exit(cmd, 1)
@@ -301,23 +312,27 @@ func targetURL(t firebase.Target) string {
 	}
 }
 
-// findingsAtThreshold counts the vulnerable results whose check's CVSS score
-// is at least threshold, and returns the highest such score. Informational
-// checks (score 0) never count.
-func findingsAtThreshold(summary harnessx.ScanSummary, defs map[harnessx.CheckID]checkdef.CheckDef, threshold float64) (int, float64) {
+// findingsAtThreshold counts the findings found whose CVSS score is at
+// least threshold, and returns the highest such score. Informational
+// findings (score 0) never count.
+func findingsAtThreshold(summary harnessx.ScanSummary, checks []harnessx.Check, threshold float64) (int, float64) {
+	scores := map[harnessx.FindingID]float64{}
+	for _, c := range checks {
+		for _, f := range c.Findings {
+			scores[f.ID] = f.CVSSScore
+		}
+	}
 	n, highest := 0, 0.0
 	for _, r := range summary.Results {
-		pr, ok := harnessx.DataAs[checkbase.ProbeResult](r)
-		if !ok || !pr.Vulnerable {
-			continue
-		}
-		score := defs[r.CheckID].CVSSScore
-		if score <= 0 || score < threshold {
-			continue
-		}
-		n++
-		if score > highest {
-			highest = score
+		for _, fr := range r.Findings {
+			score := scores[fr.FindingID]
+			if fr.Status != harnessx.FindingFound || score <= 0 || score < threshold {
+				continue
+			}
+			n++
+			if score > highest {
+				highest = score
+			}
 		}
 	}
 	return n, highest

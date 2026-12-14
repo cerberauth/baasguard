@@ -1,0 +1,10 @@
+id: "storage-no-filesize-limit"
+name: "Cloud Storage No File-Size Limit"
+description: "A single capped-size upload (1 MB, not unbounded) is accepted where a small limit was expected, indicating Storage rules do not constrain object size — a storage/cost DoS vector. Aggressive-only; the object is deleted immediately."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-400-uncontrolled-resource-consumption/storage-no-filesize-limit/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+cvss_score: 6.9
+cwe_id: "CWE-770"
+capec_id: "CAPEC-125"
+owasp: "API4:2023"
+tags: ["firebase", "cloud-storage", "denial-of-service"]

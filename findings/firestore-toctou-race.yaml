@@ -1,0 +1,10 @@
+id: "firestore-toctou-race"
+name: "Firestore get()-based TOCTOU Race"
+description: "Rules that gate access on get() of another document can be raced, but genuine race exploitation is destructive and unreliable black-box. Reported as a manual-review item only."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-362-race-condition/firestore-toctou-race/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.3
+cwe_id: "CWE-367"
+capec_id: "CAPEC-29"
+owasp: "API8:2023"
+tags: ["firebase", "firestore", "race-condition"]

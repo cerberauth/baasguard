@@ -1,0 +1,10 @@
+id: "rtdb-wildcard-overbroad"
+name: "RTDB Over-Broad $variable Wildcard"
+description: "An authenticated user can read sibling nodes it does not own under a $-wildcarded path (e.g. users/$uid), the signature of an over-broad $uid rule that fails to constrain $uid == auth.uid."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/rtdb-wildcard-overbroad/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 5.3
+cwe_id: "CWE-639"
+capec_id: "CAPEC-122"
+owasp: "API1:2023"
+tags: ["firebase", "realtime-database", "access-control"]

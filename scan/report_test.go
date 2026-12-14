@@ -40,13 +40,13 @@ func TestFullScan_DeliversReport(t *testing.T) {
 	reporter := harnessreport.New(context.Background(), harnessreport.Config{
 		ToolName:        "baasguard",
 		Title:           "Firebase Security Scan",
-		CheckDefs:       scan.CheckDefs(),
+		Checks:          scan.ReportChecks(),
 		ShowAllFindings: true,
 		Sinks:           []reportx.Sink{{Formatter: format.NewJSONFormatter(), Writer: &buf}},
 	})
 
 	engine := harnessx.New(harnessx.WithReporters(reporter))
-	require.NoError(t, engine.Register(scan.BuildChecks()...))
+	require.NoError(t, engine.Register(scan.Checks()...))
 	_, err := engine.Run(context.Background(), harnessx.Target{URL: "firebase:p", Data: sc})
 	require.NoError(t, err)
 
@@ -55,9 +55,9 @@ func TestFullScan_DeliversReport(t *testing.T) {
 	require.NotEmpty(t, out, "a report must be delivered")
 	var report map[string]any
 	require.NoError(t, json.Unmarshal(out, &report), "report must be valid JSON")
-	// Findings key on the human-readable name and carry the spec code as a tag.
+	// Findings key on the human-readable name and carry the finding ID.
 	assert.Contains(t, string(out), "Firestore Global Public Read")
-	assert.Contains(t, string(out), "FS-001")
+	assert.Contains(t, string(out), "firestore-global-public-read")
 
 	// Each vulnerable check is reported exactly once.
 	var parsed struct {

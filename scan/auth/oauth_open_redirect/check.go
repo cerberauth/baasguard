@@ -8,6 +8,7 @@ import (
 	_ "embed"
 	"strings"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -18,7 +19,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("auth_oauth_open_redirect", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("auth_oauth_open_redirect", checkYAML)
 
 // offAllowlistHost is a host that is not a legitimate Firebase auth domain; a
 // correctly configured project rejects a continueUri pointing at it.

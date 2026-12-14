@@ -9,6 +9,7 @@ import (
 	_ "embed"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/baasguard/scan/functions/discover"
 	"github.com/cerberauth/harnessx"
@@ -18,7 +19,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("functions_ssrf", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("functions_ssrf", checkYAML)
 
 // urlParams are common parameter names that may drive a server-side fetch.
 var urlParams = []string{"url", "uri", "target", "endpoint", "callback", "image", "webhook"}

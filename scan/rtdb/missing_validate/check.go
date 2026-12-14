@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	rootpublicwrite "github.com/cerberauth/baasguard/scan/rtdb/root_public_write"
@@ -20,7 +21,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("rtdb_missing_validate", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("rtdb_missing_validate", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipAll(checkbase.SkipUnlessDatabaseURL(), checkbase.SkipUnlessAggressive())))
 

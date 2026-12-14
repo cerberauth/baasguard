@@ -1,0 +1,10 @@
+id: "hosting-rewrite-auth-bypass"
+name: "firebase.json Rewrite Bypassing Auth"
+description: "A route that should be auth-gated is served (200) unauthenticated, which a catch-all/SPA rewrite in firebase.json can cause. Config is not directly readable, so this is tentative."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/hosting-rewrite-auth-bypass/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.9
+cwe_id: "CWE-284"
+capec_id: "CAPEC-116"
+owasp: "API1:2023"
+tags: ["firebase", "hosting", "access-control"]

@@ -1,0 +1,10 @@
+id: "auth-google-signin-no-domain"
+name: "Google Sign-In Without Domain Restriction"
+description: "Google Sign-In is enabled; if a hosted-domain restriction was expected (--expected-domain), any Google account may be able to register. Tentative without the domain hint."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/auth-google-signin-no-domain/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.9
+cwe_id: "CWE-284"
+capec_id: "CAPEC-16"
+owasp: "API2:2023"
+tags: ["firebase", "authentication"]

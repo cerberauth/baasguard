@@ -1,0 +1,10 @@
+id: "auth-refresh-not-revoked"
+name: "Refresh Token Not Revoked on Credential Change"
+description: "The refresh-token facet of the session-lifecycle test: if a pre-change refresh token still works at the Secure Token service, refresh tokens are not revoked on credential change/logout."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-287-improper-authentication/auth-refresh-not-revoked/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.3
+cwe_id: "CWE-613"
+capec_id: "CAPEC-60"
+owasp: "API2:2023"
+tags: ["firebase", "authentication", "session-management"]

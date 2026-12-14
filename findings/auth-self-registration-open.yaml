@@ -1,0 +1,10 @@
+id: "auth-self-registration-open"
+name: "Open Self-Registration"
+description: "accounts:signUp with email+password succeeds, so anyone can self-register. On a surface meant to be invite/admin-only (marked --closed-signup) this is a finding; otherwise it is reported for confirmation."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/auth-self-registration-open/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.9
+cwe_id: "CWE-284"
+capec_id: "CAPEC-16"
+owasp: "API2:2023"
+tags: ["firebase", "authentication"]

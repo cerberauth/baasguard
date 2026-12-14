@@ -47,6 +47,8 @@ Au moins une option parmi `--project-id`, `--database-url`, `--storage-bucket`, 
 | `--no-cleanup` | Conserver les données canari écrites par BaaSGuard au lieu de les supprimer |
 | `--rate-limit` | Délai minimal entre deux requêtes, par exemple `200ms` |
 | `--severity-threshold` | Se terminer avec le code `1` lorsque le score CVSS d'une vulnérabilité atteint cette valeur (`1` par défaut) |
+| `--short-circuit` | Ignorer les contrôles dont les vulnérabilités sont déjà trouvées : `off` (par défaut), `shadow` (lance tous les contrôles et enregistre ceux qui auraient été ignorés) ou `on`. Les contrôles qui écrivent ou agressifs sont toujours ignorés lorsqu'un contrôle en lecture seule a déjà trouvé leurs vulnérabilités. |
+| `--budget` | Nombre maximal de requêtes que le scan peut envoyer, en commençant par les contrôles qui trouvent le plus par requête (`0`, la valeur par défaut, signifie sans limite). |
 | `--wordlist` | Fichier de noms supplémentaires de collections, objets et fonctions, un par ligne |
 | `--allow-account-creation` | Autoriser la création (puis la suppression) de comptes de test |
 | `--allow-sms` | Autoriser l'envoi d'un unique code de vérification SMS vers un numéro appartenant à l'opérateur |

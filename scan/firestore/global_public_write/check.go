@@ -6,6 +6,7 @@ import (
 	_ "embed"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -16,7 +17,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("firestore_global_public_write", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("firestore_global_public_write", checkYAML)
 
 // CanaryCollection is the isolated collection BaaSGuard writes its canary into.
 const CanaryCollection = "__baasguard_canary"

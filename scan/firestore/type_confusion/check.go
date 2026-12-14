@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	globalpublicwrite "github.com/cerberauth/baasguard/scan/firestore/global_public_write"
@@ -21,7 +22,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("firestore_type_confusion", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("firestore_type_confusion", checkYAML)
 
 // CanaryCollection isolates the odd-typed canary writes.
 const CanaryCollection = "__baasguard_canary"

@@ -1,0 +1,10 @@
+id: "auth-session-not-invalidated"
+name: "Session Not Invalidated After Password Change"
+description: "After an account's password is changed via accounts:update, a refresh token minted before the change still exchanges for new ID tokens at the Secure Token service, so existing sessions are not invalidated."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-287-improper-authentication/auth-session-not-invalidated/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.3
+cwe_id: "CWE-613"
+capec_id: "CAPEC-60"
+owasp: "API2:2023"
+tags: ["firebase", "authentication", "session-management", "input-validation"]

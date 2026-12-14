@@ -1,0 +1,8 @@
+id: "appcheck-debug-token-in-prod"
+name: "App Check Debug Token Left in Production"
+description: "An App Check debug token/provider left enabled in a production build bypasses App Check, but this is not observable black-box. Manual-review item."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-16-configuration/appcheck-debug-token-in-prod/"
+cwe_id: "CWE-489"
+capec_id: "CAPEC-115"
+owasp: "API8:2023"
+tags: ["firebase", "app-check"]

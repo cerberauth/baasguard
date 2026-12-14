@@ -24,7 +24,6 @@ import (
 	"github.com/cerberauth/baasguard/scan/rtdb"
 	"github.com/cerberauth/baasguard/scan/storage"
 	"github.com/cerberauth/harnessx"
-	"github.com/cerberauth/harnessx/checkdef"
 )
 
 // NewScanContext builds the pack context for target. See
@@ -68,28 +67,15 @@ func Checks() []harnessx.Check {
 	return checks
 }
 
-// CheckDefs returns the metadata (name, description, link, CVSS, CWE, OWASP,
-// tags) of every reportable check, keyed by CheckID, for reporters to enrich
-// findings. Internal plumbing checks are left out.
-func CheckDefs() map[harnessx.CheckID]checkdef.CheckDef {
-	checks := Checks()
-	defs := make(map[harnessx.CheckID]checkdef.CheckDef, len(checks))
-	for _, c := range checks {
-		if c.Internal {
-			continue
-		}
-		defs[c.ID] = checkdef.CheckDef{
-			ID:          string(c.ID),
-			Name:        c.Name,
-			Description: c.Description,
-			Link:        c.Link,
-			Tags:        c.Tags,
-			CVSSVector:  c.CVSSVector,
-			CVSSScore:   c.CVSSScore,
-			CWEID:       c.CWEID,
-			CAPECID:     c.CAPECID,
-			OWASP:       c.OWASP,
+// ReportChecks returns every reportable check, with the findings it reports,
+// for reporters to enrich and count findings. Internal plumbing checks are
+// left out.
+func ReportChecks() []harnessx.Check {
+	var out []harnessx.Check
+	for _, c := range Checks() {
+		if !c.Internal {
+			out = append(out, c)
 		}
 	}
-	return defs
+	return out
 }

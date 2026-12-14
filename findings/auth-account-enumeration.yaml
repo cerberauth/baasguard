@@ -1,0 +1,10 @@
+id: "auth-account-enumeration"
+name: "Account Enumeration via Distinct Errors"
+description: "Authentication endpoints distinguish registered from unregistered emails (EMAIL_NOT_FOUND vs INVALID_PASSWORD, or a createAuthUri 'registered' flag), letting an attacker enumerate accounts. Probed only with random/throwaway identifiers."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-200-exposure-of-sensitive-information/auth-account-enumeration/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+cvss_score: 6.9
+cwe_id: "CWE-204"
+capec_id: "CAPEC-580"
+owasp: "API2:2023"
+tags: ["firebase", "authentication", "enumeration"]

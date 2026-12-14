@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/baasguard/scan/functions/discover"
 	"github.com/cerberauth/harnessx"
@@ -19,7 +20,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("functions_query_injection", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("functions_query_injection", checkYAML)
 
 // markers are benign injection probes — enough to trip naive query building,
 // not to extract data.

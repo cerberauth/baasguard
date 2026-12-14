@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/appcheck/probe"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -18,7 +19,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("appcheck_not_enabled_any", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("appcheck_not_enabled_any", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run)
 

@@ -7,6 +7,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	globalpublicread "github.com/cerberauth/baasguard/scan/firestore/global_public_read"
 	globalpublicwrite "github.com/cerberauth/baasguard/scan/firestore/global_public_write"
@@ -17,7 +18,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("firestore_expired_test_mode", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("firestore_expired_test_mode", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipUnlessProjectID()))
 

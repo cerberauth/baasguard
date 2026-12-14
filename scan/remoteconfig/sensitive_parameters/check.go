@@ -10,6 +10,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/baasguard/scan/remoteconfig/fetch"
@@ -20,7 +21,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("remoteconfig_sensitive_parameters", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("remoteconfig_sensitive_parameters", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipUnlessAPIKey()))
 

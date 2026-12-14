@@ -7,6 +7,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	rootpublicread "github.com/cerberauth/baasguard/scan/rtdb/root_public_read"
 	"github.com/cerberauth/harnessx"
@@ -16,7 +17,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("rtdb_no_read_rate_limit", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("rtdb_no_read_rate_limit", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipUnlessDatabaseURL()))
 

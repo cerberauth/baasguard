@@ -1,0 +1,10 @@
+id: "auth-sms-pumping"
+name: "Phone-Auth SMS Pumping"
+description: "Phone authentication with no send rate limit enables SMS pumping (toll fraud). BaaSGuard never triggers real SMS; it reports phone-auth exposure for manual verification."
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-400-uncontrolled-resource-consumption/auth-sms-pumping/"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+cvss_score: 8.7
+cwe_id: "CWE-770"
+capec_id: "CAPEC-125"
+owasp: "API4:2023"
+tags: ["firebase", "authentication", "rate-limiting"]
