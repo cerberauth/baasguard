@@ -56,30 +56,30 @@ jobs:
           - firebase-remote-config-exposure
           - firebase-hosting-misconfiguration
         vulnerable: [true, false]
-        # expected: the spec codes the scan must report in vulnerable mode and
+        # expected: the finding IDs the scan must report in vulnerable mode and
         # must not report in fixed mode.
         include:
           - challenge: firebase-firestore-rules
             args: "--project-id demo-project"
-            expected: "FS-001 FS-002 FS-003 FS-005 FS-006 FS-012"
+            expected: "firestore-global-public-read firestore-global-public-write firestore-expired-test-mode firestore-field-exposure firestore-recursive-wildcard firestore-unrestricted-list"
           - challenge: firebase-rtdb-rules
             args: "--database-url http://localhost:8080 --aggressive"
-            expected: "RTDB-001 RTDB-002 RTDB-003 RTDB-006 RTDB-007 RTDB-008"
+            expected: "rtdb-root-public-read rtdb-root-public-write rtdb-unauth-rest-endpoint rtdb-missing-validate rtdb-no-read-rate-limit rtdb-shallow-enumeration"
           - challenge: firebase-storage-rules
             args: "--storage-bucket demo-project.appspot.com --aggressive"
-            expected: "STOR-001 STOR-002 STOR-004 STOR-005 STOR-006 STOR-008 STOR-009"
+            expected: "storage-public-read-write storage-test-mode-rules storage-no-filetype-validation storage-no-filesize-limit storage-contenttype-not-validated storage-insecure-download-urls storage-no-cors-restriction"
           - challenge: firebase-auth-config
             args: "--api-key AIzaChallenge --allow-account-creation --aggressive --account alice@example.com:Correct-Horse-Battery-9"
-            expected: "AUTH-001 AUTH-004 AUTH-005 AUTH-006 AUTH-008 AUTH-012 AUTH-013"
+            expected: "auth-anonymous-enabled auth-weak-password-policy auth-account-enumeration auth-no-bruteforce-ratelimit auth-oauth-open-redirect auth-session-not-invalidated auth-refresh-not-revoked"
           - challenge: firebase-functions-exposure
             args: "--project-id demo-project --aggressive"
-            expected: "FUNC-001 FUNC-002 FUNC-003 FUNC-006 FUNC-007 FUNC-011 FUNC-012"
+            expected: "functions-http-no-auth functions-callable-no-auth functions-callable-no-appcheck functions-query-injection functions-secrets-in-errors functions-prototype-pollution functions-cors-misconfig"
           - challenge: firebase-remote-config-exposure
             args: "--messaging-sender-id 123456789012 --api-key AIzaChallenge --app-id 1:123456789012:web:abc"
-            expected: "RC-001 RC-002 RC-003"
+            expected: "remoteconfig-fetch-no-appcheck remoteconfig-sensitive-parameters remoteconfig-conditional-values-exposed"
           - challenge: firebase-hosting-misconfiguration
             args: "--api-key AIzaSyChallengeChallengeChallenge0000000 --hosting-url http://localhost:8080"
-            expected: "APIK-001 APIK-003 APIK-005 HOST-001 HOST-002"
+            expected: "apikeys-unrestricted apikeys-web-config-in-js apikeys-service-account-key-exposed hosting-missing-security-headers hosting-rewrite-auth-bypass"
 
     steps:
       - name: Download binary
@@ -124,17 +124,17 @@ jobs:
 
       - name: Check scan result
         run: |
-          active=$(jq -r '.findings[] | select(.status == "active") | .tags[0]' report.json | sort -u)
+          active=$(jq -r '.findings[] | select(.status == "active") | .extra.finding_id' report.json | sort -u)
           echo "Reported: $(echo $active)"
           failed=0
-          for code in ${{ matrix.expected }}; do
-            if echo "$active" | grep -qx "$code"; then
+          for finding in ${{ matrix.expected }}; do
+            if echo "$active" | grep -qx "$finding"; then
               if [ "${{ matrix.vulnerable }}" = "false" ]; then
-                echo "::error::$code unexpectedly reported on ${{ matrix.challenge }} in fixed (non-vulnerable) mode"
+                echo "::error::$finding unexpectedly reported on ${{ matrix.challenge }} in fixed (non-vulnerable) mode"
                 failed=1
               fi
             elif [ "${{ matrix.vulnerable }}" = "true" ]; then
-              echo "::error::$code not reported on ${{ matrix.challenge }} in vulnerable mode"
+              echo "::error::$finding not reported on ${{ matrix.challenge }} in vulnerable mode"
               failed=1
             fi
           done

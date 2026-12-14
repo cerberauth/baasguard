@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/baasguard/scan/functions/discover"
 	"github.com/cerberauth/harnessx"
@@ -18,7 +19,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("functions_function_enumeration", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("functions_function_enumeration", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipUnlessProjectID()))
 

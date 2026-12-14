@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -18,7 +19,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("hosting_missing_security_headers", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("hosting_missing_security_headers", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipUnlessHosting()))
 

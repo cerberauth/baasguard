@@ -6,6 +6,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	rootpublicread "github.com/cerberauth/baasguard/scan/rtdb/root_public_read"
 	rootpublicwrite "github.com/cerberauth/baasguard/scan/rtdb/root_public_write"
@@ -16,7 +17,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("rtdb_unauth_rest_endpoint", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("rtdb_unauth_rest_endpoint", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipUnlessDatabaseURL()))
 

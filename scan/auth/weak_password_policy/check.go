@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -19,7 +20,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("auth_weak_password_policy", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("auth_weak_password_policy", checkYAML)
 
 // weakPasswords is the tiny fixed list probed, capped at three.
 var weakPasswords = []string{"123456", "password", "aaaaaa"}

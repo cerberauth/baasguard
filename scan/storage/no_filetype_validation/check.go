@@ -9,6 +9,7 @@ import (
 	_ "embed"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -19,7 +20,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("storage_no_filetype_validation", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("storage_no_filetype_validation", checkYAML)
 
 // dangerousCanaries are inert payloads with risky extensions. Nothing here is
 // executable or scriptable in a way that would run if served.

@@ -134,7 +134,9 @@ baasguard scan --project-id my-app-1234 --api-key AIza... \
 | `--aggressive` | Enable the aggressive checks (unusual structures, traversal/injection probes, larger uploads). All are hard-capped. |
 | `--no-cleanup` | Keep the canary data BaaSGuard creates (default: delete it). |
 | `--rate-limit` | Minimum delay between probe requests, e.g. `500ms`. |
-| `--severity-threshold` | Exit with code `1` when a vulnerability's CVSS score is at least this value (default `1`); use it to gate CI. |
+| `--severity-threshold` | Exit with code `1` when a finding's CVSS score is at least this value (default `1`); use it to gate CI. |
+| `--short-circuit` | Skip checks whose findings are already found: `off` (default), `shadow` (run every check and record which would have been skipped) or `on`. Write and aggressive checks are always skipped when a read-only check already found their findings. |
+| `--budget` | Maximum number of requests the scan may send, checks finding the most per request first (`0`, the default, means no limit). |
 | `--wordlist` | Extra collection / object / function names, one per line. |
 | `--allow-account-creation` | Permit creating (and deleting) test accounts. |
 | `--allow-sms` | Permit a single SMS verification code to an operator-owned number. |
@@ -244,7 +246,7 @@ for _, o := range summary.Observations {
 }
 ```
 
-Each service also exposes its own pack — `firestore.Checks()`, `rtdb.Checks()`, `auth.Checks()`, … — and each check package exports its `Def` and `Check`. `scan.CheckDefs()` provides the metadata (CVSS, CWE, OWASP, link) reporters need. The zero `firebase.Options` is the safe default: non-aggressive, canary cleanup on, no account creation.
+Each service also exposes its own pack — `firestore.Checks()`, `rtdb.Checks()`, `auth.Checks()`, … — and each check package exports its `Def` and `Check`. `scan.ReportChecks()` returns the reportable checks with their findings (CVSS, CWE, OWASP, link), as reporters need them. The zero `firebase.Options` is the safe default: non-aggressive, canary cleanup on, no account creation.
 
 #### Embedding the checks
 

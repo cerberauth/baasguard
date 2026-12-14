@@ -8,6 +8,7 @@ import (
 	_ "embed"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -17,7 +18,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("apikeys_service_account_key_exposed", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("apikeys_service_account_key_exposed", checkYAML)
 
 // wellKnownPaths are the sensitive files BaaSGuard checks for public serving.
 var wellKnownPaths = []string{

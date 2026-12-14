@@ -7,6 +7,7 @@ import (
 	_ "embed"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -16,7 +17,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("storage_predictable_path_enum", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("storage_predictable_path_enum", checkYAML)
 
 // predictablePaths is the small built-in guess list.
 var predictablePaths = []string{

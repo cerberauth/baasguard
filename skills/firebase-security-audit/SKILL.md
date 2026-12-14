@@ -1,6 +1,6 @@
 ---
 name: firebase-security-audit
-description: Run a Firebase security audit with the `baasguard scan` DAST scanner and turn its raw findings (spec codes, CVSS, CWE, OWASP) into a ranked, plain-language verdict with concrete fixes — security rules, Auth settings, API key restrictions, App Check, function code. Use whenever someone asks "is our Firebase secure", "audit our Firestore/RTDB/Storage rules", "pentest our Firebase app", "are our security rules open", "check our Firebase project before launch", or hands over a firebaseConfig wanting a security verdict rather than just a scan. This is the judgment layer on top of the `baasguard` skill, which covers the CLI mechanics; for locating a project's config first, use `firebase-config-recon`.
+description: Run a Firebase security audit with the `baasguard scan` DAST scanner and turn its raw findings (finding IDs, CVSS, CWE, OWASP) into a ranked, plain-language verdict with concrete fixes — security rules, Auth settings, API key restrictions, App Check, function code. Use whenever someone asks "is our Firebase secure", "audit our Firestore/RTDB/Storage rules", "pentest our Firebase app", "are our security rules open", "check our Firebase project before launch", or hands over a firebaseConfig wanting a security verdict rather than just a scan. This is the judgment layer on top of the `baasguard` skill, which covers the CLI mechanics; for locating a project's config first, use `firebase-config-recon`.
 ---
 
 # firebase-security-audit
@@ -40,19 +40,19 @@ Suite when the user has one.
    - `--aggressive` — injection, traversal, type confusion, upload probes.
 
 4. **Read the JSON report.** Vulnerable findings have `status: "active"`;
-   `tags[0]` is the spec code; `extra.extra` explains what was observed:
+   `extra.finding_id` is the finding ID; `extra.detail` explains what was observed:
 
    ```sh
-   jq -r '.findings[] | select(.status=="active") | "\(.severity)\t\(.tags[0])\t\(.id)\t\(.extra.extra)"' report.json
+   jq -r '.findings[] | select(.status=="active") | "\(.severity)\t\(.extra.finding_id)\t\(.id)\t\(.extra.detail)"' report.json
    ```
 
    Look at `coverage.skipped` too: a clean section is only clean if its
    checks ran. Say which sections were skipped and what would enable them.
 
-5. **Interpret, don't relay.** For each active finding, look the code up in
+5. **Interpret, don't relay.** For each active finding, look the finding ID up in
    `references/remediation.md` and explain it for *this* project: which
    collection/path/function, what an attacker gets, the exact rule or
-   setting that fixes it. "FS-001 Critical" is less useful than "the
+   setting that fixes it. "firestore-global-public-read High" is less useful than "the
    `users` collection, with emails and phone numbers, is readable by anyone;
    replace the test-mode rule with `allow read: if request.auth.uid ==
    userId`."

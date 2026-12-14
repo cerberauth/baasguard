@@ -7,6 +7,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
@@ -15,7 +16,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("auth_dynamic_links_deprecated", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("auth_dynamic_links_deprecated", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run)
 

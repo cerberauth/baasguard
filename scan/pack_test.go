@@ -2,6 +2,7 @@ package scan_test
 
 import (
 	"context"
+	"github.com/cerberauth/baasguard/findings"
 	"net/http"
 	"net/http/httptest"
 	"regexp"
@@ -47,19 +48,26 @@ func TestChecks_FollowPackContract(t *testing.T) {
 	require.NoError(t, harnessx.New().Register(checks...))
 }
 
-func TestCheckDefs_CoverEveryReportableCheck(t *testing.T) {
-	defs := scan.CheckDefs()
-	require.Len(t, defs, 74)
-	for _, c := range scan.Checks() {
-		def, ok := defs[c.ID]
-		if c.Internal {
-			assert.False(t, ok, "internal check %s must not be reported", c.ID)
-			continue
+func TestReportChecks_EveryCheckReportsAFinding(t *testing.T) {
+	checks := scan.ReportChecks()
+	require.Len(t, checks, 74)
+	reported := map[harnessx.FindingID]bool{}
+	for _, c := range checks {
+		require.NotEmpty(t, c.Findings, "%s", c.ID)
+		for _, f := range c.Findings {
+			reported[f.ID] = true
 		}
-		require.True(t, ok, "missing def for %s", c.ID)
-		assert.NotEmpty(t, def.Name, "%s", c.ID)
-		assert.NotEmpty(t, def.Link, "%s", c.ID)
-		assert.NoError(t, def.ValidateCVSS(), "%s", c.ID)
+	}
+	for _, def := range findings.Catalog.All() {
+		assert.True(t, reported[harnessx.FindingID(def.ID)], "finding %s is reported by no check", def.ID)
+	}
+}
+
+func TestFindings_CatalogIsValid(t *testing.T) {
+	require.NoError(t, findings.Catalog.Validate())
+	for _, def := range findings.Catalog.All() {
+		assert.NoError(t, def.ValidateCVSS(), def.ID)
+		assert.NotEmpty(t, def.Link, def.ID)
 	}
 }
 

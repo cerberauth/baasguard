@@ -8,6 +8,7 @@ import (
 	_ "embed"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	globalpublicread "github.com/cerberauth/baasguard/scan/firestore/global_public_read"
 	"github.com/cerberauth/harnessx"
@@ -17,7 +18,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("firestore_cross_project_token", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("firestore_cross_project_token", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipUnlessProjectID()))
 
