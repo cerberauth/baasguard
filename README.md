@@ -89,6 +89,7 @@ baasguard [command] [flags]
 
 Commands:
   scan      Scan a Firebase project for misconfigurations
+  catalog   Browse the checks and findings offline
 ```
 
 ### scan
@@ -164,6 +165,17 @@ baasguard scan --project-id my-app-1234 --report-url https://example.com/ingest
 ```
 
 Formats: `terminal` (default), `json`, `yaml`, `jsonl`, `sarif`, `markdown`, `html`, `junit`, `gitlab`.
+
+### catalog
+
+Browse the checks `scan` runs and the findings they report (severity, CVSS 4.0 vector, CWE, CAPEC, OWASP, implications, dependencies) without network access. On a terminal it opens an interactive browser (`tab` switches tabs, `/` filters, `1`-`9` follow links, `b` goes back).
+
+```sh
+baasguard catalog
+baasguard catalog findings --severity critical
+baasguard catalog checks --tag firestore --json
+baasguard catalog show apikeys-service-account-key-exposed
+```
 
 ---
 
