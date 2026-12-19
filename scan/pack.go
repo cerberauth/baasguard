@@ -67,6 +67,15 @@ func Checks() []harnessx.Check {
 	return checks
 }
 
+// NewEngine returns a harnessx engine with the Checks pack registered.
+func NewEngine(opts ...harnessx.Option) (*harnessx.Engine, error) {
+	engine := harnessx.New(opts...)
+	if err := engine.Register(Checks()...); err != nil {
+		return nil, err
+	}
+	return engine, nil
+}
+
 // ReportChecks returns every reportable check, with the findings it reports,
 // for reporters to enrich and count findings. Internal plumbing checks are
 // left out.
