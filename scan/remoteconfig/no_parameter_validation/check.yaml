@@ -1,7 +1,7 @@
 id: "firebase.remoteconfig.no_parameter_validation"
 name: "Remote Config Values Are Client-Overridable"
 description: "Remote Config values are client-overridable by design, so any security decision based on them is unsafe. A manual-review item recommending server-side enforcement; no active probe."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/remoteconfig-no-parameter-validation"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/firebase-remoteconfig-no-parameter-validation/"
 tags:
   - RC-004
   - remoteconfig

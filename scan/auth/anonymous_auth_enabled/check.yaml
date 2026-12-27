@@ -1,7 +1,7 @@
 id: "firebase.auth.anonymous_auth_enabled"
 name: "Anonymous Authentication Enabled"
 description: "accounts:signUp with no credentials returns an ID token, so anonymous authentication is enabled and ungated. This is low risk alone but escalates when the anonymous token unlocks protected data."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/auth-anonymous-enabled"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/firebase-auth-anonymous-enabled/"
 tags:
   - AUTH-001
   - auth

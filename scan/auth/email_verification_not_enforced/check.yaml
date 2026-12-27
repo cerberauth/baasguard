@@ -1,7 +1,7 @@
 id: "firebase.auth.email_verification_not_enforced"
 name: "Email Verification Not Enforced Before Data Access"
 description: "A freshly created, unverified account obtains an ID token that can write to a configured datastore, so email verification is not enforced before data access."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/auth-email-verification-not-enforced"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/firebase-auth-email-verification-not-enforced/"
 tags:
   - AUTH-002
   - auth

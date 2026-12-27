@@ -1,7 +1,7 @@
 id: "firebase.apikeys.web_config_in_js"
 name: "Web Config Embedded in Client JS"
 description: "A Firebase web config embedded in client JS is expected and used for recon. This flags only when the served config additionally leaks something unexpected, such as service-account fields."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/apikeys-web-config-in-js"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-200-exposure-of-sensitive-information/firebase-apikeys-web-config-in-js/"
 tags:
   - APIK-003
   - apikeys

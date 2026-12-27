@@ -1,7 +1,7 @@
 id: "firebase.storage.no_cors_restriction"
 name: "Cloud Storage No CORS Restriction"
 description: "A cross-origin preflight to a Storage object/list URL is answered with Access-Control-Allow-Origin: * (or the arbitrary origin reflected), so any site can read Storage responses from a victim's browser."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/storage-no-cors-restriction"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-693-protection-mechanism-failure/firebase-storage-no-cors-restriction/"
 tags:
   - STOR-009
   - storage

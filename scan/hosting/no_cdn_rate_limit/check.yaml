@@ -1,7 +1,7 @@
 id: "firebase.hosting.no_cdn_rate_limit"
 name: "No Rate Limiting on CDN"
 description: "CDN-fronted Hosting can be a DDoS-amplification target, but BaaSGuard never stress-tests. Manual-review item only."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/hosting-no-cdn-rate-limit"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-400-uncontrolled-resource-consumption/firebase-hosting-no-cdn-rate-limit/"
 tags:
   - HOST-004
   - hosting

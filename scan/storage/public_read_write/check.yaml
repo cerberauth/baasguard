@@ -1,7 +1,7 @@
 id: "firebase.storage.public_read_write"
 name: "Cloud Storage Public Read/Write"
 description: "Tests whether a Cloud Storage bucket is listable or writable without authentication (allow read, write: if true), exposing or accepting stored files from anyone."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/storage-public-read-write"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/firebase-storage-public-read-write/"
 tags:
   - STOR-001
   - storage

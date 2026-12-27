@@ -1,7 +1,7 @@
 id: "firebase.storage.predictable_path_enum"
 name: "Cloud Storage Predictable Path Enumeration"
 description: "Objects at predictable paths (profile.jpg, users/1/avatar.png) are directly fetchable unauthenticated, so private files can be enumerated by guessing paths. Aggressive-only; fetches metadata, not bytes, with a hard request cap."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/storage-predictable-path-enum"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/firebase-storage-predictable-path-enum/"
 tags:
   - STOR-007
   - storage
