@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://www.cerberauth.com/logos/baasguard.png" height="150" alt="baasguard logo">
+
 # BaaSGuard
 
 **A black-box DAST scanner for Firebase backends.**
