@@ -1,7 +1,7 @@
 id: "firebase.firestore.toctou_race"
 name: "Firestore get()-based TOCTOU Race"
 description: "Rules that gate access on get() of another document can be raced, but genuine race exploitation is destructive and unreliable black-box. Reported as a manual-review item only."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-toctou-race"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-362-race-condition/firebase-firestore-toctou-race/"
 tags:
   - FS-010
   - firestore

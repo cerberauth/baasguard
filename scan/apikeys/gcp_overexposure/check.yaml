@@ -1,7 +1,7 @@
 id: "firebase.apikeys.gcp_overexposure"
 name: "GCP Project Over-Exposure (Broad IAM)"
 description: "Broad project-level IAM is not black-box observable. Manual-review item unless another check demonstrated over-broad privilege in practice."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/apikeys-gcp-overexposure"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/firebase-apikeys-gcp-overexposure/"
 tags:
   - APIK-004
   - apikeys

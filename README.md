@@ -246,7 +246,7 @@ Each service also exposes its own pack — `firestore.Checks()`, `rtdb.Checks()`
 
 #### Embedding the checks
 
-`scan.Checks()` is BaaSGuard's [harnessx check pack](https://github.com/cerberauth/harnessx/blob/main/docs/guides/check-packs.mdx): `firebase.*` IDs, internal plumbing checks (`firebase.functions.discover`, `firebase.remoteconfig.fetch`, `firebase.appcheck.probe`) whose results are read through the `ResultStore`, findings reported as observations. Register it in another harnessx engine with `harnessx/embed`, building the pack context with `scan.NewScanContext` (pass your own `*probe.Probe` in `firebase.Options.Probe` to control transport, user agent and rate limit):
+`scan.Checks()` is BaaSGuard's [harnessx check pack](https://www.cerberauth.com/docs/harnessx/guides/check-packs/): `firebase.*` IDs, internal plumbing checks (`firebase.functions.discover`, `firebase.remoteconfig.fetch`, `firebase.appcheck.probe`) whose results are read through the `ResultStore`, findings reported as observations. Register it in another harnessx engine with `harnessx/embed`, building the pack context with `scan.NewScanContext` (pass your own `*probe.Probe` in `firebase.Options.Probe` to control transport, user agent and rate limit):
 
 ```go
 pack, err := embed.Select(scan.Checks(), "firebase.firestore.global_public_read", "firebase.storage.public_read_write")

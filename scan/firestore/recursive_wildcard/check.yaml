@@ -1,7 +1,7 @@
 id: "firebase.firestore.recursive_wildcard"
 name: "Firestore Recursive Wildcard Over-Grant"
 description: "Access to a parent collection cascades into nested sub-collections, the signature of an over-broad match /{document=**} recursive wildcard rule."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/firestore-recursive-wildcard"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-284-improper-access-control/firebase-firestore-recursive-wildcard/"
 tags:
   - FS-006
   - firestore

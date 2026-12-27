@@ -1,7 +1,7 @@
 id: "firebase.functions.prototype_pollution"
 name: "Prototype Pollution / Node Injection"
 description: "Sending __proto__/constructor.prototype keys in JSON bodies pollutes default properties that then surface in responses, indicating unsafe object merging in a Node function. Aggressive-only, benign markers, capped."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-prototype-pollution"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-20-improper-input-validation/firebase-functions-prototype-pollution/"
 tags:
   - FUNC-011
   - functions

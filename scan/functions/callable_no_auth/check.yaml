@@ -1,7 +1,7 @@
 id: "firebase.functions.callable_no_auth"
 name: "Callable Function Not Enforcing context.auth"
 description: "A callable function (POST {\"data\":{}} with no Authorization) returns a result instead of {\"error\":{\"status\":\"UNAUTHENTICATED\"}}, so it does not enforce context.auth."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-callable-no-auth"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-287-improper-authentication/firebase-functions-callable-no-auth/"
 tags:
   - FUNC-002
   - functions

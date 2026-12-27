@@ -1,7 +1,7 @@
 id: "firebase.functions.query_injection"
 name: "Injection into Firestore Queries from Unsanitised Input"
 description: "Injection markers in parameters that drive queries produce error leakage or behaviour changes, indicating unsanitised query construction. Aggressive-only, benign payloads, no data extraction."
-link: "https://www.cerberauth.com/docs/baasguard/vulnerabilities/functions-query-injection"
+link: "https://www.cerberauth.com/docs/security-testing/vulnerabilities/cwe-74-injection/firebase-functions-query-injection/"
 tags:
   - FUNC-006
   - functions
