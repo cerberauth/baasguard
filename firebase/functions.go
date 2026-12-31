@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/cerberauth/harnessx/probe"
+	"github.com/cerberauth/harnessx"
 )
 
 // FunctionKind classifies a discovered function by how it responded.
@@ -38,6 +38,9 @@ type DiscoveredFunction struct {
 	URL    string
 	Status int
 	Kind   FunctionKind
+
+	// Exchange proves it.
+	Exchange *harnessx.Exchange
 }
 
 // FunctionCandidate is one host/generation to try for a (region, name).
@@ -80,12 +83,12 @@ func (sc *ScanContext) FunctionCandidates(region, name string) []FunctionCandida
 }
 
 // FunctionGetURL sends an unauthenticated GET to an explicit function URL.
-func (sc *ScanContext) FunctionGetURL(ctx context.Context, url string) (probe.Response, error) {
+func (sc *ScanContext) FunctionGetURL(ctx context.Context, url string) (Response, error) {
 	return sc.Do(ctx, Request{Method: http.MethodGet, URL: url})
 }
 
 // FunctionPostURL sends a minimal POST to an explicit function URL.
-func (sc *ScanContext) FunctionPostURL(ctx context.Context, url string, body []byte, headers map[string]string) (probe.Response, error) {
+func (sc *ScanContext) FunctionPostURL(ctx context.Context, url string, body []byte, headers map[string]string) (Response, error) {
 	return sc.Do(ctx, Request{Method: http.MethodPost, URL: url, Body: body, Headers: headers})
 }
 
@@ -101,7 +104,7 @@ type CallableResult struct {
 // CallableInvokeURL calls an explicit function URL using the Firebase callable
 // protocol: POST application/json with {"data":...}, no Authorization and no
 // X-Firebase-AppCheck header.
-func (sc *ScanContext) CallableInvokeURL(ctx context.Context, url, data string) (probe.Response, CallableResult, error) {
+func (sc *ScanContext) CallableInvokeURL(ctx context.Context, url, data string) (Response, CallableResult, error) {
 	resp, err := sc.Do(ctx, Request{
 		Method:  http.MethodPost,
 		URL:     url,
@@ -117,7 +120,7 @@ func (sc *ScanContext) CallableInvokeURL(ctx context.Context, url, data string) 
 }
 
 // FunctionPreflightURL sends a CORS preflight to an explicit function URL.
-func (sc *ScanContext) FunctionPreflightURL(ctx context.Context, url, origin string) (probe.Response, error) {
+func (sc *ScanContext) FunctionPreflightURL(ctx context.Context, url, origin string) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method: http.MethodOptions,
 		URL:    url,
@@ -130,7 +133,7 @@ func (sc *ScanContext) FunctionPreflightURL(ctx context.Context, url, origin str
 
 // CallableSucceeded reports whether a callable response indicates an
 // authenticated-less success (a result and no UNAUTHENTICATED error).
-func CallableSucceeded(resp probe.Response, cr CallableResult) bool {
+func CallableSucceeded(resp Response, cr CallableResult) bool {
 	if !StatusOK(resp.StatusCode) {
 		return false
 	}

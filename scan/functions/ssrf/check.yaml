@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.functions.discover
 findings: ["functions-ssrf"]
+confidence: tentative
 cost:
   requests: 5
   weight: medium

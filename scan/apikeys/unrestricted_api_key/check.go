@@ -34,6 +34,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if res.Blocked {
 		return checkbase.NotVulnerable(res.Status, "key restriction enforced: "+res.Reason), nil
 	}
-	return checkbase.Vulnerable(res.Status, "unrestricted-key",
-		"the Web API key was accepted from an arbitrary Referer with no referrer/app/service restriction — restrict the key to your origins/apps in the Google Cloud console"), nil
+	return checkbase.Proven(checkbase.Vulnerable(res.Status, "unrestricted-key",
+		"the Web API key was accepted from an arbitrary Referer with no referrer/app/service restriction — restrict the key to your origins/apps in the Google Cloud console"), res.Exchange), nil
 }

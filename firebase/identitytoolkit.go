@@ -6,8 +6,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"strings"
-
-	"github.com/cerberauth/harnessx/probe"
 )
 
 // IdentityError extracts the Identity Toolkit error message/code from a
@@ -38,7 +36,7 @@ type CreateAuthURIResult struct {
 // CreateAuthURI calls accounts:createAuthUri. It is the main recon surface for
 // account enumeration (AUTH-005), provider discovery (AUTH-011) and redirect
 // handling (AUTH-008). Returns the parsed result and the raw response.
-func (sc *ScanContext) CreateAuthURI(ctx context.Context, identifier, continueURI string) (CreateAuthURIResult, probe.Response, error) {
+func (sc *ScanContext) CreateAuthURI(ctx context.Context, identifier, continueURI string) (CreateAuthURIResult, Response, error) {
 	raw, _ := json.Marshal(map[string]any{
 		"identifier":  identifier,
 		"continueUri": continueURI,
@@ -60,7 +58,7 @@ func (sc *ScanContext) CreateAuthURI(ctx context.Context, identifier, continueUR
 // SignInWithPasswordRaw attempts a password sign-in and returns the raw
 // response without converting a non-2xx into an error, so a check can inspect
 // the distinct error code (AUTH-005/006).
-func (sc *ScanContext) SignInWithPasswordRaw(ctx context.Context, email, password string) (probe.Response, error) {
+func (sc *ScanContext) SignInWithPasswordRaw(ctx context.Context, email, password string) (Response, error) {
 	raw, _ := json.Marshal(map[string]any{
 		fieldEmail: email, fieldPassword: password, fieldReturnSecureToken: true,
 	})
@@ -74,7 +72,7 @@ func (sc *ScanContext) SignInWithPasswordRaw(ctx context.Context, email, passwor
 
 // SignUpRaw attempts an email/password sign-up and returns the raw response
 // (used by the weak-password check, which must read WEAK_PASSWORD).
-func (sc *ScanContext) SignUpRaw(ctx context.Context, email, password string) (probe.Response, error) {
+func (sc *ScanContext) SignUpRaw(ctx context.Context, email, password string) (Response, error) {
 	raw, _ := json.Marshal(map[string]any{
 		fieldEmail: email, fieldPassword: password, fieldReturnSecureToken: true,
 	})
@@ -88,7 +86,7 @@ func (sc *ScanContext) SignUpRaw(ctx context.Context, email, password string) (p
 
 // SignInWithCustomToken exchanges a Firebase custom token for an ID token
 // (AUTH-007). Returns the parsed identity and raw response.
-func (sc *ScanContext) SignInWithCustomToken(ctx context.Context, customToken string) (Identity, probe.Response, error) {
+func (sc *ScanContext) SignInWithCustomToken(ctx context.Context, customToken string) (Identity, Response, error) {
 	raw, _ := json.Marshal(map[string]any{"token": customToken, fieldReturnSecureToken: true})
 	resp, err := sc.Do(ctx, Request{
 		Method: http.MethodPost,
@@ -105,7 +103,7 @@ func (sc *ScanContext) SignInWithCustomToken(ctx context.Context, customToken st
 }
 
 // UpdatePassword changes an account's password via accounts:update (AUTH-012/013).
-func (sc *ScanContext) UpdatePassword(ctx context.Context, idToken, newPassword string) (probe.Response, error) {
+func (sc *ScanContext) UpdatePassword(ctx context.Context, idToken, newPassword string) (Response, error) {
 	raw, _ := json.Marshal(map[string]any{
 		"idToken": idToken, fieldPassword: newPassword, fieldReturnSecureToken: true,
 	})
@@ -119,7 +117,7 @@ func (sc *ScanContext) UpdatePassword(ctx context.Context, idToken, newPassword 
 
 // RefreshIDToken exchanges a refresh token for a new ID token via the Secure
 // Token service (AUTH-012/013). A 2xx means the refresh token is still valid.
-func (sc *ScanContext) RefreshIDToken(ctx context.Context, refreshToken string) (probe.Response, error) {
+func (sc *ScanContext) RefreshIDToken(ctx context.Context, refreshToken string) (Response, error) {
 	raw, _ := json.Marshal(map[string]any{
 		"grant_type": "refresh_token", "refresh_token": refreshToken,
 	})

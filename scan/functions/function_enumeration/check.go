@@ -39,6 +39,6 @@ func run(_ context.Context, target harnessx.Target, store harnessx.ResultStore) 
 		}
 		sample = append(sample, d.Name)
 	}
-	return checkbase.Vulnerable(0, fmt.Sprintf("%d functions", len(discovered)),
-		fmt.Sprintf("function existence is distinguishable; discovered %d endpoint(s), e.g. %s", len(discovered), strings.Join(sample, ", "))), nil
+	return checkbase.Proven(checkbase.Vulnerable(0, fmt.Sprintf("%d functions", len(discovered)),
+		fmt.Sprintf("function existence is distinguishable; discovered %d endpoint(s), e.g. %s", len(discovered), strings.Join(sample, ", "))), discovered[0].Exchange), nil
 }

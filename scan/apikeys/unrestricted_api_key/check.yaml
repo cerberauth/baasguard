@@ -6,6 +6,7 @@ tags:
   - apikeys
 depends_on: []
 findings: ["apikeys-unrestricted"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

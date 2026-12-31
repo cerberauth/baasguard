@@ -47,6 +47,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if !sc.Opts.NoCleanup {
 		_, _ = sc.StorageDelete(ctx, name, token)
 	}
-	return checkbase.Vulnerable(resp.StatusCode, "image/png!=text",
-		"an object declaring Content-Type image/png with a text payload was accepted — no server-side content-type validation (MIME spoofing)"), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, "image/png!=text",
+		"an object declaring Content-Type image/png with a text payload was accepted — no server-side content-type validation (MIME spoofing)"), resp.Exchange), nil
 }

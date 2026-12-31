@@ -7,6 +7,7 @@ tags:
 depends_on:
   - firebase.remoteconfig.fetch
 findings: ["remoteconfig-conditional-values-exposed"]
+confidence: tentative
 cost:
   requests: 2
   weight: light

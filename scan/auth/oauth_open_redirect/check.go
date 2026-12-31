@@ -41,8 +41,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		return checkbase.NotVulnerable(resp.StatusCode, "off-allowlist continueUri rejected: "+code), nil
 	}
 	if firebase.StatusOK(resp.StatusCode) {
-		return checkbase.Vulnerable(resp.StatusCode, offAllowlistHost,
-			"TENTATIVE: createAuthUri accepted an off-allowlist continueUri without UNAUTHORIZED_DOMAIN — verify redirect-domain allowlisting"), nil
+		return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, offAllowlistHost,
+			"TENTATIVE: createAuthUri accepted an off-allowlist continueUri without UNAUTHORIZED_DOMAIN — verify redirect-domain allowlisting"), resp.Exchange), nil
 	}
 	return checkbase.NotVulnerable(resp.StatusCode, "createAuthUri did not accept the off-allowlist redirect"), nil
 }

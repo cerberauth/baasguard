@@ -39,5 +39,5 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if firebase.RTDBIsNull(resp.Body) {
 		extra = "root readable unauthenticated but empty (null) — rule still permits read"
 	}
-	return checkbase.Vulnerable(resp.StatusCode, "/", extra), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, "/", extra), resp.Exchange), nil
 }

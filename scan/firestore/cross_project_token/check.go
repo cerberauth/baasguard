@@ -41,8 +41,8 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 			return checkbase.Errored(err), nil
 		}
 		if found {
-			return checkbase.Vulnerable(open.Status, open.Collection,
-				fmt.Sprintf("a foreign-project token read collection %q — rules accept tokens not issued by this project", open.Collection)), nil
+			return checkbase.Proven(checkbase.Vulnerable(open.Status, open.Collection,
+				fmt.Sprintf("a foreign-project token read collection %q — rules accept tokens not issued by this project", open.Collection)), open.Exchange), nil
 		}
 		return checkbase.NotVulnerable(0, "foreign-project token rejected"), nil
 	}
@@ -69,6 +69,10 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 	if !found {
 		return checkbase.NotVulnerable(0, "authenticated read denied — access appears ownership-scoped"), nil
 	}
-	return checkbase.Vulnerable(open.Status, open.Collection,
-		fmt.Sprintf("any %s user read collection %q where unauthenticated was denied — tighten to ownership checks", who, open.Collection)), nil
+	// denied without credentials, allowed with them: the read is repeated
+	if _, stillOpen, err := sc.ProbeOpenRead(ctx, token, []string{open.Collection}); err == nil && !stillOpen {
+		return checkbase.NotVulnerable(0, "authenticated read denied on a second try"), nil
+	}
+	return checkbase.Proven(checkbase.VulnerableAs(harnessx.ConfidenceTentative, open.Status, open.Collection,
+		fmt.Sprintf("any %s user read collection %q where unauthenticated was denied — tighten to ownership checks", who, open.Collection)), open.Exchange), nil
 }

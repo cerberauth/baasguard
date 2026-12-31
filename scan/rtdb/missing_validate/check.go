@@ -51,8 +51,8 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 			return checkbase.Errored(err), nil
 		}
 		if firebase.StatusOK(resp.StatusCode) {
-			return checkbase.Vulnerable(resp.StatusCode, name,
-				fmt.Sprintf("structurally unexpected write (%s) accepted — no .validate constraint", name)), nil
+			return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, name,
+				fmt.Sprintf("structurally unexpected write (%s) accepted — no .validate constraint", name)), resp.Exchange), nil
 		}
 	}
 	return checkbase.NotVulnerable(0, "unexpected structures rejected — .validate appears present"), nil

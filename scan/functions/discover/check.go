@@ -70,7 +70,7 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 					continue
 				}
 				discovered = append(discovered, firebase.DiscoveredFunction{
-					Region: region, Name: name, Gen: cand.Gen, URL: cand.URL, Status: resp.StatusCode, Kind: kind,
+					Region: region, Name: name, Gen: cand.Gen, URL: cand.URL, Status: resp.StatusCode, Kind: kind, Exchange: resp.Exchange,
 				})
 				break // found this (region,name); don't probe its other generation
 			}

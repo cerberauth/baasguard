@@ -6,18 +6,18 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/cerberauth/harnessx/probe"
+	"github.com/cerberauth/harnessx"
 )
 
 // HostingGet fetches base + path from a Firebase Hosting origin. path may be
 // absolute ("/__/firebase/init.json"); base is any entry of Target.HostingURLs.
-func (sc *ScanContext) HostingGet(ctx context.Context, base, path string) (probe.Response, error) {
+func (sc *ScanContext) HostingGet(ctx context.Context, base, path string) (Response, error) {
 	return sc.Do(ctx, Request{Method: http.MethodGet, URL: joinURL(base, path)})
 }
 
 // HostingGetWithHeaders fetches with extra request headers (e.g. an Origin for
 // a CORS probe).
-func (sc *ScanContext) HostingGetWithHeaders(ctx context.Context, base, path string, headers map[string]string) (probe.Response, error) {
+func (sc *ScanContext) HostingGetWithHeaders(ctx context.Context, base, path string, headers map[string]string) (Response, error) {
 	return sc.Do(ctx, Request{Method: http.MethodGet, URL: joinURL(base, path), Headers: headers})
 }
 
@@ -49,6 +49,9 @@ type APIKeyRestrictionResult struct {
 	Blocked bool
 	Reason  string
 	Status  int
+
+	// Exchange proves it.
+	Exchange *harnessx.Exchange
 }
 
 // ProbeAPIKeyRestriction sends a request carrying a foreign Referer header to a
@@ -71,7 +74,7 @@ func (sc *ScanContext) ProbeAPIKeyRestriction(ctx context.Context, referer strin
 	if reason == "" {
 		reason = msg
 	}
-	return APIKeyRestrictionResult{Blocked: apiKeyBlocked(reason), Reason: reason, Status: resp.StatusCode}, nil
+	return APIKeyRestrictionResult{Blocked: apiKeyBlocked(reason), Reason: reason, Status: resp.StatusCode, Exchange: resp.Exchange}, nil
 }
 
 // apiKeyBlocked reports whether reason is one of the errors Google APIs return

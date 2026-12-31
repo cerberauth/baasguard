@@ -5,8 +5,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"strings"
-
-	"github.com/cerberauth/harnessx/probe"
 )
 
 // RTDBCanaryPath is the isolated node BaaSGuard writes RTDB canaries under.
@@ -41,7 +39,7 @@ func rtdbQuery(idToken string, shallow bool, extra map[string]string) map[string
 }
 
 // RTDBGet reads a node. shallow=true returns keys only (no bulk values).
-func (sc *ScanContext) RTDBGet(ctx context.Context, path, idToken string, shallow bool) (probe.Response, error) {
+func (sc *ScanContext) RTDBGet(ctx context.Context, path, idToken string, shallow bool) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method: http.MethodGet,
 		URL:    sc.rtdbURL(path),
@@ -50,7 +48,7 @@ func (sc *ScanContext) RTDBGet(ctx context.Context, path, idToken string, shallo
 }
 
 // RTDBOrderBy issues an orderBy query against a node (used to infer .indexOn).
-func (sc *ScanContext) RTDBOrderBy(ctx context.Context, path, idToken, field string) (probe.Response, error) {
+func (sc *ScanContext) RTDBOrderBy(ctx context.Context, path, idToken, field string) (Response, error) {
 	// orderBy values must be JSON-quoted strings.
 	q := rtdbQuery(idToken, false, map[string]string{
 		"orderBy":      `"` + field + `"`,
@@ -60,7 +58,7 @@ func (sc *ScanContext) RTDBOrderBy(ctx context.Context, path, idToken, field str
 }
 
 // RTDBPut writes (overwrites) a node with a JSON body.
-func (sc *ScanContext) RTDBPut(ctx context.Context, path, idToken string, body []byte) (probe.Response, error) {
+func (sc *ScanContext) RTDBPut(ctx context.Context, path, idToken string, body []byte) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method: http.MethodPut,
 		URL:    sc.rtdbURL(path),
@@ -70,7 +68,7 @@ func (sc *ScanContext) RTDBPut(ctx context.Context, path, idToken string, body [
 }
 
 // RTDBDelete removes a node.
-func (sc *ScanContext) RTDBDelete(ctx context.Context, path, idToken string) (probe.Response, error) {
+func (sc *ScanContext) RTDBDelete(ctx context.Context, path, idToken string) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method: http.MethodDelete,
 		URL:    sc.rtdbURL(path),

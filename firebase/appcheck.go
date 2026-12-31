@@ -3,6 +3,8 @@ package firebase
 import (
 	"context"
 	"strings"
+
+	"github.com/cerberauth/harnessx"
 )
 
 // AppCheckStatus is the App Check enforcement result for one service.
@@ -11,6 +13,9 @@ type AppCheckStatus struct {
 	Tested   bool
 	Enforced bool // the service rejected a non-app client demanding App Check
 	Status   int
+
+	// Exchange proves it.
+	Exchange *harnessx.Exchange
 }
 
 // ProbeAppCheck sends one non-app (no X-Firebase-AppCheck) request to each
@@ -26,22 +31,22 @@ func (sc *ScanContext) ProbeAppCheck(ctx context.Context) []AppCheckStatus {
 
 	if sc.Target.ProjectID != "" {
 		if resp, err := sc.FirestoreList(ctx, "users", ""); err == nil {
-			out = append(out, AppCheckStatus{Service: "Firestore", Tested: true, Enforced: enforced(resp.StatusCode, resp.Body), Status: resp.StatusCode})
+			out = append(out, AppCheckStatus{Service: "Firestore", Tested: true, Enforced: enforced(resp.StatusCode, resp.Body), Status: resp.StatusCode, Exchange: resp.Exchange})
 		}
 	}
 	if sc.Target.NormalizedDatabaseURL() != "" {
 		if resp, err := sc.RTDBGet(ctx, "", "", true); err == nil {
-			out = append(out, AppCheckStatus{Service: "RTDB", Tested: true, Enforced: enforced(resp.StatusCode, resp.Body), Status: resp.StatusCode})
+			out = append(out, AppCheckStatus{Service: "RTDB", Tested: true, Enforced: enforced(resp.StatusCode, resp.Body), Status: resp.StatusCode, Exchange: resp.Exchange})
 		}
 	}
 	if sc.Target.StorageBucket != "" {
 		if resp, err := sc.StorageList(ctx, ""); err == nil {
-			out = append(out, AppCheckStatus{Service: "Storage", Tested: true, Enforced: enforced(resp.StatusCode, resp.Body), Status: resp.StatusCode})
+			out = append(out, AppCheckStatus{Service: "Storage", Tested: true, Enforced: enforced(resp.StatusCode, resp.Body), Status: resp.StatusCode, Exchange: resp.Exchange})
 		}
 	}
 	if sc.Target.APIKey != "" && sc.Target.AppID != "" {
 		if _, resp, err := sc.RemoteConfigFetchNoAppCheck(ctx, "baasguard-appcheck"); err == nil {
-			out = append(out, AppCheckStatus{Service: "RemoteConfig", Tested: true, Enforced: enforced(resp.StatusCode, resp.Body), Status: resp.StatusCode})
+			out = append(out, AppCheckStatus{Service: "RemoteConfig", Tested: true, Enforced: enforced(resp.StatusCode, resp.Body), Status: resp.StatusCode, Exchange: resp.Exchange})
 		}
 	}
 	return out

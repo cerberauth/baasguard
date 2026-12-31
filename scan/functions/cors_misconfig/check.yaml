@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.functions.discover
 findings: ["functions-cors-misconfig"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

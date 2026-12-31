@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.functions.callable_no_auth
 findings: ["functions-callable-no-appcheck"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

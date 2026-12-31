@@ -7,6 +7,7 @@ tags:
 depends_on:
   - firebase.auth.session_not_invalidated
 findings: ["auth-refresh-not-revoked"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

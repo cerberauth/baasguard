@@ -11,6 +11,7 @@ import (
 	"github.com/cerberauth/baasguard/scan"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/reporters"
+	"github.com/cerberauth/reportx"
 	cobrareportx "github.com/cerberauth/x/cobrax/reportx"
 	"github.com/cerberauth/x/reportx/harnessreport"
 	"github.com/cerberauth/x/telemetryx"
@@ -127,6 +128,7 @@ Use only against projects you own or have explicit written permission to test.`,
 
 	cobrareportx.RegisterFormatFlags(cmd)
 	cobrareportx.RegisterTransportFlags(cmd)
+	cobrareportx.RegisterConfidenceFlag(cmd)
 	return cmd
 }
 
@@ -184,6 +186,11 @@ func runScan(cmd *cobra.Command, f *scanFlags) error {
 	sc.FunctionsHost = strings.TrimRight(f.functionsHost, "/")
 	sc.Identities = buildIdentities(ctx, sc, f)
 
+	minConfidence, err := cobrareportx.MinConfidenceFromFlags(cmd)
+	if err != nil {
+		return err
+	}
+
 	switch harnessx.ShortCircuitMode(f.shortCircuit) {
 	case harnessx.ShortCircuitOff, harnessx.ShortCircuitShadow, harnessx.ShortCircuitOn:
 	default:
@@ -208,6 +215,8 @@ func runScan(cmd *cobra.Command, f *scanFlags) error {
 		Sinks:           sinks,
 		Checks:          reportChecks,
 		ShowAllFindings: showAll,
+		MinConfidence:   minConfidence,
+		RedactOptions:   redactOptions(sc.Identities, f.customToken, f.foreignToken),
 	})
 
 	// OpenTelemetry keeps the scan and check spans and timings for
@@ -240,7 +249,7 @@ func runScan(cmd *cobra.Command, f *scanFlags) error {
 		return fmt.Errorf("reporting: %w", err)
 	}
 
-	if n, highest := findingsAtThreshold(summary, reportChecks, f.severityThreshold); n > 0 {
+	if n, highest := findingsAtThreshold(summary, reportChecks, f.severityThreshold, minConfidence); n > 0 {
 		cobrareportx.WriteStatus(cmd, fmt.Sprintf("[!] %d vulnerabilit%s at or above the severity threshold %.1f (highest CVSS %.1f)\n", n, plural(n, "y", "ies"), f.severityThreshold, highest))
 		cleanup()
 		telemetryx.Exit(cmd, 1)
@@ -313,9 +322,18 @@ func targetURL(t firebase.Target) string {
 }
 
 // findingsAtThreshold counts the findings found whose CVSS score is at
-// least threshold, and returns the highest such score. Informational
-// findings (score 0) never count.
-func findingsAtThreshold(summary harnessx.ScanSummary, checks []harnessx.Check, threshold float64) (int, float64) {
+// least threshold with at least the confidence minConfidence, and returns the
+// highest such score. Informational findings (score 0) never count.
+func findingsAtThreshold(summary harnessx.ScanSummary, checks []harnessx.Check, threshold float64, minConfidence reportx.Confidence) (int, float64) {
+	type observed struct {
+		check    harnessx.CheckID
+		resource string
+		finding  harnessx.FindingID
+	}
+	certain := map[observed]bool{}
+	for _, o := range cobrareportx.FailingObservations(summary.Observations, minConfidence) {
+		certain[observed{o.CheckID, o.ResourceID, o.FindingID}] = true
+	}
 	scores := map[harnessx.FindingID]float64{}
 	for _, c := range checks {
 		for _, f := range c.Findings {
@@ -326,7 +344,7 @@ func findingsAtThreshold(summary harnessx.ScanSummary, checks []harnessx.Check, 
 	for _, r := range summary.Results {
 		for _, fr := range r.Findings {
 			score := scores[fr.FindingID]
-			if fr.Status != harnessx.FindingFound || score <= 0 || score < threshold {
+			if fr.Status != harnessx.FindingFound || score <= 0 || score < threshold || !certain[observed{r.CheckID, r.ResourceID, fr.FindingID}] {
 				continue
 			}
 			n++

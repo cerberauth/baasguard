@@ -7,6 +7,7 @@ tags:
   - headers
 depends_on: []
 findings: ["hosting-missing-security-headers"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

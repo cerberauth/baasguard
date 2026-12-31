@@ -6,6 +6,7 @@ tags:
   - auth
 depends_on: []
 findings: ["auth-self-registration-open"]
+confidence: confirmed
 cost:
   requests: 5
   weight: medium

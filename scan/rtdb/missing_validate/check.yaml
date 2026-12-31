@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.rtdb.root_public_write
 findings: ["rtdb-missing-validate"]
+confidence: tentative
 cost:
   requests: 5
   weight: medium

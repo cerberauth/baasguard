@@ -9,6 +9,7 @@ depends_on:
   - firebase.firestore.global_public_read
   - firebase.firestore.global_public_write
 findings: ["firestore-expired-test-mode"]
+confidence: tentative
 cost:
   requests: 2
   weight: light

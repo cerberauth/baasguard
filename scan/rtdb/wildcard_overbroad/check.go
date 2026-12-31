@@ -59,8 +59,8 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 			return checkbase.Errored(err), nil
 		}
 		if firebase.StatusOK(resp.StatusCode) && !firebase.RTDBIsNull(resp.Body) {
-			return checkbase.Vulnerable(resp.StatusCode, path,
-				fmt.Sprintf("%s read sibling node %q it does not own — over-broad $uid wildcard", id.Name, path)), nil
+			return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, path,
+				fmt.Sprintf("%s read sibling node %q it does not own — over-broad $uid wildcard", id.Name, path)), resp.Exchange), nil
 		}
 	}
 	return checkbase.NotVulnerable(0, "sibling nodes under wildcard parents were not readable — scoping enforced"), nil

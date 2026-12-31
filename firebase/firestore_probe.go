@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"strings"
+
+	"github.com/cerberauth/harnessx"
 )
 
 // OpenCollection is a Firestore collection found readable/listable without the
@@ -15,6 +17,9 @@ type OpenCollection struct {
 	HasDocuments bool
 	// FirstDocName is the resource name of the first listed document, if any.
 	FirstDocName string
+
+	// Exchange proves it.
+	Exchange *harnessx.Exchange
 }
 
 // ProbeOpenRead walks collections (stopping at the first open one) listing a
@@ -35,7 +40,7 @@ func (sc *ScanContext) ProbeOpenRead(ctx context.Context, idToken string, collec
 		}
 		var list FirestoreListResponse
 		_ = json.Unmarshal(resp.Body, &list)
-		open := OpenCollection{Collection: coll, Status: resp.StatusCode, HasDocuments: len(list.Documents) > 0}
+		open := OpenCollection{Collection: coll, Status: resp.StatusCode, HasDocuments: len(list.Documents) > 0, Exchange: resp.Exchange}
 		if open.HasDocuments {
 			open.FirstDocName = list.Documents[0].Name
 		}
@@ -49,6 +54,9 @@ type SensitiveExposure struct {
 	Collection string
 	DocName    string
 	Keys       []string // sensitive-looking field names only
+
+	// Exchange proves it.
+	Exchange *harnessx.Exchange
 }
 
 // ProbeSensitiveFields lists one document from each collection with idToken and
@@ -73,7 +81,7 @@ func (sc *ScanContext) ProbeSensitiveFields(ctx context.Context, idToken string,
 			keys = append(keys, k)
 		}
 		if sensitive := SensitiveKeys(keys); len(sensitive) > 0 {
-			return SensitiveExposure{Collection: coll, DocName: doc.Name, Keys: sensitive}, true, nil
+			return SensitiveExposure{Collection: coll, DocName: doc.Name, Keys: sensitive, Exchange: resp.Exchange}, true, nil
 		}
 	}
 	return SensitiveExposure{}, false, nil

@@ -3,9 +3,12 @@ package firebase
 import (
 	"bytes"
 	"context"
+	"errors"
 	"io"
 	"net/http"
 	"net/url"
+
+	"github.com/cerberauth/harnessx"
 
 	"github.com/cerberauth/harnessx/probe"
 )
@@ -32,12 +35,36 @@ type Request struct {
 	Headers map[string]string
 }
 
+// Response is the answer to a Request, with the exchange proving it.
+type Response struct {
+	probe.Response
+
+	Exchange *harnessx.Exchange
+	again    func(context.Context) (Response, error)
+}
+
+// Confirm sends the request again and keeps a finding of confidence only when
+// holds says the verdict still does, see harnessx.Confirm. It is for requests
+// which only read.
+func (r Response) Confirm(ctx context.Context, confidence harnessx.Confidence, holds func(again Response) bool) (harnessx.Confidence, bool) {
+	return harnessx.Confirm(confidence, func() (int, bool, error) {
+		if r.again == nil {
+			return 0, false, errors.New("firebase: the request cannot be repeated")
+		}
+		again, err := r.again(ctx)
+		if err != nil {
+			return 0, false, err
+		}
+		return again.StatusCode, holds(again), nil
+	})
+}
+
 // Do sends r through the rate-limited probe client and returns the captured
 // response (status, headers, body, capped at MaxBodyBytes).
-func (sc *ScanContext) Do(ctx context.Context, r Request) (probe.Response, error) {
+func (sc *ScanContext) Do(ctx context.Context, r Request) (Response, error) {
 	u, err := url.Parse(r.URL)
 	if err != nil {
-		return probe.Response{}, err
+		return Response{}, err
 	}
 	if len(r.Query) > 0 {
 		q := u.Query()
@@ -53,7 +80,7 @@ func (sc *ScanContext) Do(ctx context.Context, r Request) (probe.Response, error
 	}
 	req, err := http.NewRequestWithContext(ctx, r.Method, u.String(), body)
 	if err != nil {
-		return probe.Response{}, err
+		return Response{}, err
 	}
 	if r.Body != nil {
 		req.Header.Set("Content-Type", "application/json")
@@ -64,7 +91,17 @@ func (sc *ScanContext) Do(ctx context.Context, r Request) (probe.Response, error
 	for k, v := range r.Headers {
 		req.Header.Set(k, v)
 	}
-	return probe.DoResponse(ctx, sc.Probe, req, probe.WithMaxBodySize(MaxBodyBytes))
+	response, err := probe.DoResponse(ctx, sc.Probe, req, probe.WithMaxBodySize(MaxBodyBytes))
+	if err != nil {
+		return Response{}, err
+	}
+	// what Firebase answers is the data or the secret the check is after, so
+	// the proof is the request and the status and headers of the answer
+	exchange := harnessx.NewExchange(req, response.StatusCode, response.Header, nil)
+	if exchange != nil && len(response.Body) > 0 {
+		exchange.ResponseBody = []byte("(response body withheld)")
+	}
+	return Response{Response: response, Exchange: exchange, again: func(ctx context.Context) (Response, error) { return sc.Do(ctx, r) }}, nil
 }
 
 // keyQuery returns the Firebase Web API key as a query map when the target has

@@ -55,8 +55,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if !firebase.StatusOK(resp.StatusCode) {
 		return checkbase.NotVulnerable(resp.StatusCode, "B's overwrite of A's document was denied — ownership enforced"), nil
 	}
-	return checkbase.Vulnerable(resp.StatusCode, firebase.RedactRef(path),
-		fmt.Sprintf("user B (%s) overwrote user A's document %s — no ownership check", userB.Name, firebase.RedactRef(path))), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, firebase.RedactRef(path),
+		fmt.Sprintf("user B (%s) overwrote user A's document %s — no ownership check", userB.Name, firebase.RedactRef(path))), resp.Exchange), nil
 }
 
 func cleanup(ctx context.Context, sc *firebase.ScanContext, path, idToken string, idx int) {

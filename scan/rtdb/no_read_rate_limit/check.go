@@ -26,6 +26,6 @@ func run(_ context.Context, _ harnessx.Target, store harnessx.ResultStore) (harn
 	if !ok || !read.Vulnerable {
 		return checkbase.NotVulnerable(0, "root is not readable unauthenticated — no unscoped dump risk"), nil
 	}
-	return checkbase.Vulnerable(read.Status, "/.json",
-		"root is readable unauthenticated and unscoped; a single GET /.json would return the whole tree. BaaSGuard did NOT fetch it — add rules/indexing/pagination constraints."), nil
+	return checkbase.Proven(checkbase.Vulnerable(read.Status, "/.json",
+		"root is readable unauthenticated and unscoped; a single GET /.json would return the whole tree. BaaSGuard did NOT fetch it — add rules/indexing/pagination constraints."), read.Exchange), nil
 }

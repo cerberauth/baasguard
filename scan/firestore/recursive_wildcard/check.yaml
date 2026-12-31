@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.firestore.global_public_read
 findings: ["firestore-recursive-wildcard"]
+confidence: firm
 cost:
   requests: 2
   weight: light

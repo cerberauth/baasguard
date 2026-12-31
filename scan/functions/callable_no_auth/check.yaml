@@ -6,6 +6,7 @@ tags:
   - functions
 depends_on: []
 findings: ["functions-callable-no-auth"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

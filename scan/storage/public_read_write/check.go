@@ -36,8 +36,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	}
 	if firebase.StatusOK(listResp.StatusCode) {
 		items := firebase.StorageListItems(listResp.Body)
-		return checkbase.Vulnerable(listResp.StatusCode, "list",
-			fmt.Sprintf("bucket is listable unauthenticated (%d object(s) in one-item page) — public read", len(items))), nil
+		return checkbase.Proven(checkbase.Vulnerable(listResp.StatusCode, "list",
+			fmt.Sprintf("bucket is listable unauthenticated (%d object(s) in one-item page) — public read", len(items))), listResp.Exchange), nil
 	}
 
 	// Write probe: upload a tiny canary unauthenticated.
@@ -59,6 +59,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 			extra += "; canary cleanup FAILED — manual removal required"
 		}
 	}
-	return checkbase.Vulnerable(upResp.StatusCode, firebase.RedactRef(name),
-		fmt.Sprintf("uploaded %s (%s) — public write", firebase.RedactRef(name), extra)), nil
+	return checkbase.Proven(checkbase.Vulnerable(upResp.StatusCode, firebase.RedactRef(name),
+		fmt.Sprintf("uploaded %s (%s) — public write", firebase.RedactRef(name), extra)), upResp.Exchange), nil
 }

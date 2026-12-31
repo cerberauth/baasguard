@@ -41,6 +41,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if len(broad) == 0 {
 		return checkbase.NotVulnerable(resp.StatusCode, "custom-token ID token carries no broad claims"), nil
 	}
-	return checkbase.Vulnerable(resp.StatusCode, firebase.JoinKeys(broad),
-		"custom-token flow yielded elevated claims ["+firebase.JoinKeys(broad)+"] to a low-trust caller"), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, firebase.JoinKeys(broad),
+		"custom-token flow yielded elevated claims ["+firebase.JoinKeys(broad)+"] to a low-trust caller"), resp.Exchange), nil
 }

@@ -35,11 +35,11 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	case "":
 		return checkbase.NotVulnerable(resp.StatusCode, "no Access-Control-Allow-Origin reflected — CORS restricted"), nil
 	case "*":
-		return checkbase.Vulnerable(resp.StatusCode, "*",
-			"Storage reflects Access-Control-Allow-Origin: * — any site can read Storage responses cross-origin"), nil
+		return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, "*",
+			"Storage reflects Access-Control-Allow-Origin: * — any site can read Storage responses cross-origin"), resp.Exchange), nil
 	case testOrigin:
-		return checkbase.Vulnerable(resp.StatusCode, testOrigin,
-			"Storage echoed an arbitrary Origin into Access-Control-Allow-Origin — effectively unrestricted CORS"), nil
+		return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, testOrigin,
+			"Storage echoed an arbitrary Origin into Access-Control-Allow-Origin — effectively unrestricted CORS"), resp.Exchange), nil
 	default:
 		return checkbase.NotVulnerable(resp.StatusCode, "Access-Control-Allow-Origin is restricted to "+acao), nil
 	}

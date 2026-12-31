@@ -9,6 +9,7 @@ depends_on:
   - firebase.rtdb.root_public_read
   - firebase.rtdb.root_public_write
 findings: ["rtdb-unauth-rest-endpoint"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

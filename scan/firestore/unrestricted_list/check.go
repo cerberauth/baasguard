@@ -32,6 +32,6 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 	if readResult.Payload == ":listCollectionIds" {
 		return checkbase.NotVulnerable(readResult.Status, "only root collection ids were listable"), nil
 	}
-	return checkbase.Vulnerable(readResult.Status, readResult.Payload,
-		"collection is bulk-listable; full harvest possible (not paginated by BaaSGuard)"), nil
+	return checkbase.Proven(checkbase.Vulnerable(readResult.Status, readResult.Payload,
+		"collection is bulk-listable; full harvest possible (not paginated by BaaSGuard)"), readResult.Exchange), nil
 }

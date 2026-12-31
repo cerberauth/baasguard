@@ -7,6 +7,7 @@ tags:
   - tentative
 depends_on: []
 findings: ["firestore-field-exposure"]
+confidence: tentative
 cost:
   requests: 2
   weight: light

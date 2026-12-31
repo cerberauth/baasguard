@@ -62,8 +62,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		return checkbase.Errored(err), nil
 	}
 	if firebase.StatusOK(refreshResp.StatusCode) {
-		return checkbase.Vulnerable(refreshResp.StatusCode, "stale-refresh-token",
-			"a refresh token minted before the password change still exchanged for a new ID token — sessions are not invalidated on password change"), nil
+		return checkbase.Proven(checkbase.Vulnerable(refreshResp.StatusCode, "stale-refresh-token",
+			"a refresh token minted before the password change still exchanged for a new ID token — sessions are not invalidated on password change"), refreshResp.Exchange), nil
 	}
 	return checkbase.NotVulnerable(refreshResp.StatusCode, "pre-change refresh token was rejected after password change — sessions invalidated"), nil
 }
