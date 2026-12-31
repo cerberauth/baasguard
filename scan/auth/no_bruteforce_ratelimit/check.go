@@ -46,17 +46,19 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		return checkbase.Skipped("no operator-provided account email to probe"), nil
 	}
 
+	var last *harnessx.Exchange
 	for i := 0; i < maxAttempts; i++ {
 		resp, err := sc.SignInWithPasswordRaw(ctx, email, "wrong-"+uuid.NewString())
 		if err != nil {
 			return checkbase.Errored(err), nil
 		}
+		last = resp.Exchange
 		code := firebase.IdentityError(resp.Body)
 		if strings.Contains(code, "TOO_MANY_ATTEMPTS") || strings.Contains(code, "CAPTCHA") || resp.StatusCode == 429 {
 			return checkbase.NotVulnerable(resp.StatusCode,
 				fmt.Sprintf("throttled after %d attempt(s): %s", i+1, code)), nil
 		}
 	}
-	return checkbase.Vulnerable(0, email,
-		fmt.Sprintf("%d wrong-password sign-ins produced no throttling/captcha — no brute-force protection", maxAttempts)), nil
+	return checkbase.Proven(checkbase.Vulnerable(0, email,
+		fmt.Sprintf("%d wrong-password sign-ins produced no throttling/captcha — no brute-force protection", maxAttempts)), last), nil
 }

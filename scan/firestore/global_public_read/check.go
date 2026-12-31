@@ -36,7 +36,7 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		if !open.HasDocuments {
 			extra = "collection readable unauthenticated (page empty; rule still permits read)"
 		}
-		return checkbase.Vulnerable(open.Status, open.Collection, extra), nil
+		return checkbase.Proven(checkbase.Vulnerable(open.Status, open.Collection, extra), open.Exchange), nil
 	}
 
 	// Fall back to the root collection listing.
@@ -50,8 +50,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		}
 		_ = json.Unmarshal(resp.Body, &ids)
 		if len(ids.CollectionIDs) > 0 {
-			return checkbase.Vulnerable(resp.StatusCode, ":listCollectionIds",
-				"root collection ids listable unauthenticated"), nil
+			return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, ":listCollectionIds",
+				"root collection ids listable unauthenticated"), resp.Exchange), nil
 		}
 	}
 	return checkbase.NotVulnerable(resp.StatusCode, "no public read detected"), nil

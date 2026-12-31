@@ -57,6 +57,6 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 			sc.MarkCanaryDeleted(idx)
 		}
 	}
-	return checkbase.Vulnerable(resp.StatusCode, firebase.RedactRef(docName),
-		fmt.Sprintf("unverified account wrote %s — rules do not enforce email_verified", firebase.RedactRef(docName))), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, firebase.RedactRef(docName),
+		fmt.Sprintf("unverified account wrote %s — rules do not enforce email_verified", firebase.RedactRef(docName))), resp.Exchange), nil
 }

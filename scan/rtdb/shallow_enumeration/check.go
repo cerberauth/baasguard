@@ -37,6 +37,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if len(keys) == 0 {
 		return checkbase.NotVulnerable(resp.StatusCode, "shallow read returned no key names (empty or scalar)"), nil
 	}
-	return checkbase.Vulnerable(resp.StatusCode, firebase.JoinKeys(keys),
-		fmt.Sprintf("%d top-level key name(s) disclosed to an unauthenticated shallow read", len(keys))), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, firebase.JoinKeys(keys),
+		fmt.Sprintf("%d top-level key name(s) disclosed to an unauthenticated shallow read", len(keys))), resp.Exchange), nil
 }

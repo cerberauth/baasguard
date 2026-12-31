@@ -27,6 +27,6 @@ func run(_ context.Context, _ harnessx.Target, store harnessx.ResultStore) (harn
 	if !ok || !pr.Vulnerable {
 		return checkbase.Info("MANUAL REVIEW: Firebase downloadTokens URLs do not expire. Audit whether any tokenised download URL has leaked (init.json, Firestore, Remote Config) and rotate tokens on sensitive objects."), nil
 	}
-	return checkbase.Vulnerable(pr.Status, "download-tokens",
-		"TENTATIVE: the bucket is publicly listable (STOR-001), so Firebase downloadTokens URLs are discoverable and grant durable, non-expiring access to those objects. Rotate tokens and lock down listing."), nil
+	return checkbase.Proven(checkbase.Vulnerable(pr.Status, "download-tokens",
+		"TENTATIVE: the bucket is publicly listable (STOR-001), so Firebase downloadTokens URLs are discoverable and grant durable, non-expiring access to those objects. Rotate tokens and lock down listing."), pr.Exchange), nil
 }

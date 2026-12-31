@@ -7,6 +7,7 @@ tags:
   - tentative
 depends_on: []
 findings: ["auth-google-signin-no-domain"]
+confidence: tentative
 cost:
   requests: 2
   weight: light

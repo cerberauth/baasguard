@@ -136,6 +136,7 @@ baasguard scan --project-id my-app-1234 --api-key AIza... \
 | `--no-cleanup` | Keep the canary data BaaSGuard creates (default: delete it). |
 | `--rate-limit` | Minimum delay between probe requests, e.g. `500ms`. |
 | `--severity-threshold` | Exit with code `1` when a finding's CVSS score is at least this value (default `1`); use it to gate CI. |
+| `--min-confidence` | Least confidence of the findings shown in the terminal and failing the command: `tentative`, `firm` (default) or `confirmed`. |
 | `--short-circuit` | Skip checks whose findings are already found: `off` (default), `shadow` (run every check and record which would have been skipped) or `on`. Write and aggressive checks are always skipped when a read-only check already found their findings. |
 | `--budget` | Maximum number of requests the scan may send, checks finding the most per request first (`0`, the default, means no limit). |
 | `--wordlist` | Extra collection / object / function names, one per line. |
@@ -148,6 +149,8 @@ baasguard scan --project-id my-app-1234 --api-key AIza... \
 | `--collaborator-url` | Out-of-band collaborator URL for the SSRF check. |
 | `--sqa-opt-out` | Opt out of anonymous usage statistics and crash reporting. |
 
+A finding resting on a comparison has its decisive read sent a second time, so a transient response is not reported; when it cannot be repeated, it is at most `firm`. Writes are not repeated. Findings carry the request proving them, and the one it was compared to, as evidence. Credentials are masked and response bodies are withheld, as they hold the data or the secret the check is after.
+
 #### Backend host overrides
 
 `--firestore-host`, `--auth-host`, `--securetoken-host`, `--storage-host`, `--remoteconfig-host` and `--functions-host` point a backend at another host — the Firebase Local Emulator Suite, or the [Firebase challenges](https://github.com/cerberauth/api-vulns-challenges) BaaSGuard's own [scans](.github/workflows/scans.yml) run against:
@@ -159,6 +162,8 @@ baasguard scan --project-id demo-project --firestore-host http://localhost:8080
 #### Output
 
 BaaSGuard reports through [reportx](https://github.com/cerberauth/reportx). The terminal shows vulnerable findings; other sinks get the full report:
+
+Each finding carries a `confidence`: `confirmed` (observed and verified, or a plain fact of the response), `firm` (strong signal, not verified) or `tentative` (heuristic, or a legitimate project could answer the same, to review by hand). `tentative` findings do not fail the command by default and are left out of the terminal view, which says how many.
 
 ```sh
 baasguard scan --project-id my-app-1234 --format json

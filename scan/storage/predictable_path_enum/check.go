@@ -50,8 +50,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 			return checkbase.Errored(err), nil
 		}
 		if firebase.StatusOK(resp.StatusCode) {
-			return checkbase.Vulnerable(resp.StatusCode, p,
-				fmt.Sprintf("object %q is fetchable unauthenticated at a predictable path — private files may be enumerable", p)), nil
+			return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, p,
+				fmt.Sprintf("object %q is fetchable unauthenticated at a predictable path — private files may be enumerable", p)), resp.Exchange), nil
 		}
 	}
 	return checkbase.NotVulnerable(0, "no predictable object path was unauthenticated-readable"), nil

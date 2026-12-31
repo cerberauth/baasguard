@@ -7,6 +7,7 @@ tags:
   - info
 depends_on: []
 findings: ["functions-trigger-loop"]
+confidence: tentative
 cost:
   requests: 2
   weight: light

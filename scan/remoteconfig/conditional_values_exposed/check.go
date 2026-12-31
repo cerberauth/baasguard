@@ -37,6 +37,6 @@ func run(_ context.Context, target harnessx.Target, store harnessx.ResultStore) 
 	if len(f.Entries) == 0 {
 		return checkbase.NotVulnerable(0, "no parameters returned to the unconditioned fetch"), nil
 	}
-	return checkbase.Vulnerable(0, fmt.Sprintf("%d parameters", len(f.Entries)),
-		fmt.Sprintf("%d parameter(s) were returned to a generic, audience-less fetch — any condition-gated values are reaching unconditioned clients; enforce server-side", len(f.Entries))), nil
+	return checkbase.Proven(checkbase.Vulnerable(0, fmt.Sprintf("%d parameters", len(f.Entries)),
+		fmt.Sprintf("%d parameter(s) were returned to a generic, audience-less fetch — any condition-gated values are reaching unconditioned clients; enforce server-side", len(f.Entries))), f.Exchange), nil
 }

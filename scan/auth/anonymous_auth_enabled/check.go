@@ -33,6 +33,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if id.IDToken != "" {
 		defer func() { _ = sc.DeleteAccount(ctx, id.IDToken) }()
 	}
-	return checkbase.Vulnerable(status, "anonymous-idToken",
-		"accounts:signUp returned an ID token with no credentials — anonymous auth is enabled; verify it cannot reach protected Firestore/RTDB/Storage"), nil
+	return checkbase.Proven(checkbase.Vulnerable(status, "anonymous-idToken",
+		"accounts:signUp returned an ID token with no credentials — anonymous auth is enabled; verify it cannot reach protected Firestore/RTDB/Storage"), id.Exchange), nil
 }

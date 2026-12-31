@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.firestore.global_public_read
 findings: ["firestore-unrestricted-list"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

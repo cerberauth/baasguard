@@ -27,6 +27,6 @@ func run(_ context.Context, _ harnessx.Target, store harnessx.ResultStore) (harn
 	if !ok || !pr.Vulnerable {
 		return checkbase.NotVulnerable(0, "no callable succeeded without auth/App Check (see FUNC-002)"), nil
 	}
-	return checkbase.Vulnerable(pr.Status, pr.Payload,
-		"callable "+pr.Payload+" succeeded with no X-Firebase-AppCheck token — App Check is not enforced; bots/scripts can invoke it"), nil
+	return checkbase.Proven(checkbase.Vulnerable(pr.Status, pr.Payload,
+		"callable "+pr.Payload+" succeeded with no X-Firebase-AppCheck token — App Check is not enforced; bots/scripts can invoke it"), pr.Exchange), nil
 }

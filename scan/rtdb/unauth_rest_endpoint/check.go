@@ -30,12 +30,16 @@ func run(_ context.Context, _ harnessx.Target, store harnessx.ResultStore) (harn
 	if !openRead && !openWrite {
 		return checkbase.NotVulnerable(0, "REST .json surface required authentication"), nil
 	}
+	proof := read.Exchange
+	if !openRead {
+		proof = write.Exchange
+	}
 	ops := "read"
 	if openRead && openWrite {
 		ops = "read and write"
 	} else if openWrite {
 		ops = "write"
 	}
-	return checkbase.Vulnerable(0, ".json",
-		"the firebaseio.com/.json REST surface answered "+ops+" without a token — REST mirrors SDK access; secure both"), nil
+	return checkbase.Proven(checkbase.Vulnerable(0, ".json",
+		"the firebaseio.com/.json REST surface answered "+ops+" without a token — REST mirrors SDK access; secure both"), proof), nil
 }

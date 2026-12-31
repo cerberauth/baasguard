@@ -25,6 +25,6 @@ func run(_ context.Context, _ harnessx.Target, store harnessx.ResultStore) (harn
 	if !ok || !pr.Vulnerable {
 		return checkbase.NotVulnerable(0, "no unauthenticated access; no test-mode signature"), nil
 	}
-	return checkbase.Vulnerable(pr.Status, "test-mode-signature",
-		"TENTATIVE: unauthenticated Storage access succeeds ("+pr.Extra+") — consistent with leftover test-mode rules (if request.time < ...). Review storage.rules; rule text is not visible black-box."), nil
+	return checkbase.Proven(checkbase.Vulnerable(pr.Status, "test-mode-signature",
+		"TENTATIVE: unauthenticated Storage access succeeds ("+pr.Extra+") — consistent with leftover test-mode rules (if request.time < ...). Review storage.rules; rule text is not visible black-box."), pr.Exchange), nil
 }

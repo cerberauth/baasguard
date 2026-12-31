@@ -36,6 +36,18 @@ func Vulnerable(status int, payload, extra string) harnessx.Result {
 	})
 }
 
+// VulnerableAs is Vulnerable with a confidence other than the check's default,
+// for an outcome more or less certain than usual.
+func VulnerableAs(confidence harnessx.Confidence, status int, payload, extra string) harnessx.Result {
+	return harnessx.DataResult(ProbeResult{
+		Vulnerable: true,
+		Status:     status,
+		Payload:    payload,
+		Extra:      extra,
+		Confidence: confidence,
+	})
+}
+
 // NotVulnerable builds a non-vulnerable (passed) result carrying status/extra
 // for dependent checks.
 func NotVulnerable(status int, extra string) harnessx.Result {
@@ -95,6 +107,9 @@ func observe(c harnessx.Check, r harnessx.Result) harnessx.Result {
 		Title:       title,
 		Description: c.Description,
 		Evidence:    pr.Payload,
+		Confidence:  pr.Confidence,
+		Exchange:    pr.Exchange,
+		Baseline:    pr.Baseline,
 	}
 	if pr.Status != 0 || pr.Extra != "" {
 		obs.Metadata = map[string]string{}

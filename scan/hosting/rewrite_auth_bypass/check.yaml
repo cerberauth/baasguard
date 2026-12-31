@@ -7,6 +7,7 @@ tags:
   - tentative
 depends_on: []
 findings: ["hosting-rewrite-auth-bypass"]
+confidence: tentative
 cost:
   requests: 2
   weight: light

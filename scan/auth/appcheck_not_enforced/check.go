@@ -38,6 +38,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if resp.StatusCode == http.StatusForbidden && firebase.LooksAppCheckError(resp.Body) {
 		return checkbase.NotVulnerable(resp.StatusCode, "App Check enforced on auth endpoints"), nil
 	}
-	return checkbase.Vulnerable(resp.StatusCode, "no-appcheck-token",
-		"Identity Toolkit answered a non-app client with no X-Firebase-AppCheck token — App Check is not enforced on auth; bots/scripts can call these endpoints (see APPCHECK-001)"), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, "no-appcheck-token",
+		"Identity Toolkit answered a non-app client with no X-Firebase-AppCheck token — App Check is not enforced on auth; bots/scripts can call these endpoints (see APPCHECK-001)"), resp.Exchange), nil
 }

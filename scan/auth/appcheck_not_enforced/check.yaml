@@ -7,6 +7,7 @@ tags:
   - appcheck
 depends_on: []
 findings: ["auth-appcheck-not-enforced"]
+confidence: firm
 cost:
   requests: 2
   weight: light

@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.remoteconfig.fetch
 findings: ["remoteconfig-fetch-no-appcheck"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

@@ -34,8 +34,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	defer func() { _ = sc.DeleteAccount(ctx, id.IDToken) }()
 
 	if sc.Opts.ClosedSignup {
-		return checkbase.Vulnerable(status, "signup-open",
-			"public email/password self-registration succeeded on a surface marked invite/admin-only (--closed-signup)"), nil
+		return checkbase.Proven(checkbase.Vulnerable(status, "signup-open",
+			"public email/password self-registration succeeded on a surface marked invite/admin-only (--closed-signup)"), id.Exchange), nil
 	}
 	return checkbase.Info("public email/password signup is enabled — confirm this is intended (pass --closed-signup to flag it as a finding)"), nil
 }

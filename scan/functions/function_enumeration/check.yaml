@@ -7,6 +7,7 @@ tags:
 depends_on:
   - firebase.functions.discover
 findings: ["functions-name-enumeration"]
+confidence: tentative
 cost:
   requests: 30
   weight: heavy

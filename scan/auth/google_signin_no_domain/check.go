@@ -37,8 +37,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		return checkbase.NotVulnerable(resp.StatusCode, "Google Sign-In not detected as an enabled provider"), nil
 	}
 	if sc.Opts.ExpectedDomain != "" {
-		return checkbase.Vulnerable(resp.StatusCode, "google.com",
-			"TENTATIVE: Google Sign-In is enabled and a hosted-domain restriction was expected ("+sc.Opts.ExpectedDomain+") — verify non-"+sc.Opts.ExpectedDomain+" accounts are rejected"), nil
+		return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, "google.com",
+			"TENTATIVE: Google Sign-In is enabled and a hosted-domain restriction was expected ("+sc.Opts.ExpectedDomain+") — verify non-"+sc.Opts.ExpectedDomain+" accounts are rejected"), resp.Exchange), nil
 	}
 	return checkbase.Info("Google Sign-In is enabled — if accounts must be limited to a hosted domain, set the hd restriction and re-scan with --expected-domain"), nil
 }

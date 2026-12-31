@@ -36,6 +36,6 @@ func run(_ context.Context, target harnessx.Target, store harnessx.ResultStore) 
 	if len(f.Entries) == 0 {
 		return checkbase.NotVulnerable(f.Status, "fetch succeeded without App Check but returned no parameters (state="+f.State+")"), nil
 	}
-	return checkbase.Vulnerable(f.Status, fmt.Sprintf("%d parameters", len(f.Entries)),
-		fmt.Sprintf("Remote Config returned %d parameter(s) to a non-app client with no App Check token", len(f.Entries))), nil
+	return checkbase.Proven(checkbase.Vulnerable(f.Status, fmt.Sprintf("%d parameters", len(f.Entries)),
+		fmt.Sprintf("Remote Config returned %d parameter(s) to a non-app client with no App Check token", len(f.Entries))), f.Exchange), nil
 }

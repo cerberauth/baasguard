@@ -40,17 +40,20 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 	}
 	collab := sc.Opts.CollaboratorURL
 	sent := 0
+	var last *harnessx.Exchange
 	for _, d := range fns {
 		for _, p := range urlParams {
 			body := []byte(fmt.Sprintf(`{%q:%q}`, p, collab))
-			if _, err := sc.FunctionPostURL(ctx, d.URL, body, map[string]string{"Content-Type": "application/json"}); err != nil {
+			resp, err := sc.FunctionPostURL(ctx, d.URL, body, map[string]string{"Content-Type": "application/json"})
+			if err != nil {
 				return checkbase.Errored(err), nil
 			}
+			last = resp.Exchange
 			sent++
 		}
 	}
 	// A real callback must be confirmed at the collaborator; BaaSGuard cannot
 	// see it from here, so this is reported tentatively.
-	return checkbase.Vulnerable(0, collab,
-		fmt.Sprintf("TENTATIVE: sent %d URL-parameter probes pointing at your collaborator %s across %d function(s). Check the collaborator for inbound requests to confirm SSRF.", sent, collab, len(fns))), nil
+	return checkbase.Proven(checkbase.Vulnerable(0, collab,
+		fmt.Sprintf("TENTATIVE: sent %d URL-parameter probes pointing at your collaborator %s across %d function(s). Check the collaborator for inbound requests to confirm SSRF.", sent, collab, len(fns))), last), nil
 }

@@ -37,8 +37,14 @@ func run(_ context.Context, target harnessx.Target, store harnessx.ResultStore) 
 		return checkbase.Skipped("Remote Config fetch was rejected"), nil
 	}
 	flagged := map[string]bool{}
+	// A value shaped like a secret is a stronger signal than the name alone.
+	confidence := harnessx.ConfidenceTentative
 	for key, val := range f.Entries {
-		if firebase.SensitiveKey(key) || firebase.LooksSecret(val) {
+		secret := firebase.LooksSecret(val)
+		if secret {
+			confidence = ""
+		}
+		if secret || firebase.SensitiveKey(key) {
 			flagged[key] = true
 		}
 	}
@@ -50,6 +56,6 @@ func run(_ context.Context, target harnessx.Target, store harnessx.ResultStore) 
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
-	return checkbase.Vulnerable(0, strings.Join(keys, ", "),
-		fmt.Sprintf("Remote Config exposes credential/kill-switch-shaped parameter(s) to clients: [%s] (values masked)", strings.Join(keys, ", "))), nil
+	return checkbase.Proven(checkbase.VulnerableAs(confidence, 0, strings.Join(keys, ", "),
+		fmt.Sprintf("Remote Config exposes credential/kill-switch-shaped parameter(s) to clients: [%s] (values masked)", strings.Join(keys, ", "))), f.Exchange), nil
 }

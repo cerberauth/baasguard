@@ -42,8 +42,8 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 			return checkbase.Errored(err), nil
 		}
 		if firebase.LooksSecret(string(resp.Body)) {
-			return checkbase.Vulnerable(resp.StatusCode, d.Name,
-				fmt.Sprintf("function %q error output contains secret-shaped data (masked): %s", d.Name, firebase.MaskSecret(snippet(resp.Body)))), nil
+			return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, d.Name,
+				fmt.Sprintf("function %q error output contains secret-shaped data (masked): %s", d.Name, firebase.MaskSecret(snippet(resp.Body)))), resp.Exchange), nil
 		}
 	}
 	return checkbase.NotVulnerable(0, "no secret-shaped data found in function error output"), nil

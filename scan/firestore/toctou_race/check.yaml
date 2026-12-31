@@ -8,6 +8,7 @@ tags:
   - manual-review
 depends_on: []
 findings: ["firestore-toctou-race"]
+confidence: tentative
 cost:
   requests: 2
   weight: light

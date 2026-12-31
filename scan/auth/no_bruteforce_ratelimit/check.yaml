@@ -7,6 +7,7 @@ tags:
   - aggressive
 depends_on: []
 findings: ["auth-no-bruteforce-ratelimit"]
+confidence: tentative
 cost:
   requests: 30
   weight: heavy

@@ -48,8 +48,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		}
 		queried = true
 		if firebase.StatusOK(resp.StatusCode) {
-			return checkbase.Vulnerable(resp.StatusCode, field,
-				fmt.Sprintf("TENTATIVE: orderBy %q returned 200 (not 400 'Index not defined') — field appears indexed/queryable", field)), nil
+			return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, field,
+				fmt.Sprintf("TENTATIVE: orderBy %q returned 200 (not 400 'Index not defined') — field appears indexed/queryable", field)), resp.Exchange), nil
 		}
 		// 400 with "Index not defined" is the healthy case for an un-indexed field.
 		if resp.StatusCode == 400 && strings.Contains(strings.ToLower(string(resp.Body)), "index") {

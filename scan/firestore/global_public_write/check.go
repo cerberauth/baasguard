@@ -50,6 +50,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 			extra += "; canary cleanup FAILED — manual removal required"
 		}
 	}
-	return checkbase.Vulnerable(resp.StatusCode, firebase.RedactRef(docName),
-		fmt.Sprintf("created doc %s (%s)", firebase.RedactRef(docName), extra)), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, firebase.RedactRef(docName),
+		fmt.Sprintf("created doc %s (%s)", firebase.RedactRef(docName), extra)), resp.Exchange), nil
 }

@@ -44,8 +44,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 				return checkbase.Errored(err), nil
 			}
 			if firebase.StatusOK(resp.StatusCode) && firebase.LooksServiceAccount(resp.Body) {
-				return checkbase.Vulnerable(resp.StatusCode, p,
-					fmt.Sprintf("a service-account key file is publicly served at %s — rotate the key immediately and remove the file (body withheld)", p)), nil
+				return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, p,
+					fmt.Sprintf("a service-account key file is publicly served at %s — rotate the key immediately and remove the file (body withheld)", p)), resp.Exchange), nil
 			}
 		}
 	}
