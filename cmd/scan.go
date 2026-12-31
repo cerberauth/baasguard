@@ -220,8 +220,8 @@ func runScan(cmd *cobra.Command, f *scanFlags) error {
 	)
 	metricsReporter := scanmetrics.New(ctx, scanmetrics.Config{Checks: reportChecks})
 
-	engine := harnessx.New(harnessx.WithReporters(otelReporter, reportxReporter, metricsReporter))
-	if err := engine.Register(scan.Checks()...); err != nil {
+	engine, err := scan.NewEngine(harnessx.WithReporters(otelReporter, reportxReporter, metricsReporter))
+	if err != nil {
 		return err
 	}
 	summary, err := engine.Run(ctx, harnessx.Target{URL: targetURL(target), Data: sc},

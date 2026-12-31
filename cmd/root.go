@@ -50,6 +50,7 @@ Only scan projects you own or are explicitly authorised to test.`,
 	}
 
 	rootCmd.AddCommand(newScanCommand())
+	rootCmd.AddCommand(newCatalogCommand())
 
 	rootCmd.PersistentFlags().BoolVarP(&sqaOptOut, "sqa-opt-out", "", false, "Opt out of sending anonymous usage statistics and crash reports to help improve the tool")
 
