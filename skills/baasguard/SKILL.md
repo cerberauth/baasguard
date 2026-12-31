@@ -75,12 +75,12 @@ for everything. For anything you need to parse or quote, write JSON:
 
 ```sh
 baasguard scan ... --output report.json --output-format json
-jq -r '.findings[] | select(.status == "active") | "\(.severity)\t\(.tags[0])\t\(.id)"' report.json
+jq -r '.findings[] | select(.status == "active") | "\(.severity)\t\(.extra.finding_id)\t\(.id)"' report.json
 ```
 
 Each finding has `id` (the check name), `severity`, `status` (`active` =
-vulnerable, `mitigated` = passed), `tags[0]` (the spec code such as
-`FS-001`), `evidence`, `extra.extra` (the explanation) and `references`
+vulnerable, `mitigated` = passed), `extra.finding_id` (such as
+`firestore-global-public-read`), `evidence`, `extra.detail` (the explanation) and `references`
 (the docs page). Secrets in evidence are masked by design.
 
 Other formats: `--format json|yaml|markdown|html|sarif|junit|gitlab` for
@@ -99,5 +99,5 @@ reaches Google.
 
 `scan.Checks()` is a harnessx check pack (`firebase.*` IDs, findings as
 Observations); `scan.NewScanContext(target, opts)` builds its context;
-`scan.CheckDefs()` gives the metadata. Embed it with `harnessx/embed`.
+`scan.ReportChecks()` gives the metadata. Embed it with `harnessx/embed`.
 See `references/flags.md` for every flag.

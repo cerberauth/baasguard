@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -19,7 +20,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("auth_no_bruteforce_ratelimit", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("auth_no_bruteforce_ratelimit", checkYAML)
 
 const maxAttempts = 5
 

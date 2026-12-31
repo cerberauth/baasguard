@@ -9,6 +9,7 @@ import (
 	_ "embed"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -18,7 +19,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("hosting_rewrite_auth_bypass", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("hosting_rewrite_auth_bypass", checkYAML)
 
 // protectedRoutes are paths that typically sit behind authentication.
 var protectedRoutes = []string{"/admin", "/dashboard", "/account", "/api/admin", "/internal"}

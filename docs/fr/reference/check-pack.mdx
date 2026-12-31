@@ -11,7 +11,7 @@ Les contrôles de BaaSGuard forment un pack de contrôles [harnessx](https://git
 - **Résultats** : rapportés sous forme de `Result.Observations` ; `Result.Data` ne sert qu'aux contrôles dépendants.
 - **Plomberie** : les contrôles internes (`firebase.functions.discover`, `firebase.remoteconfig.fetch`, `firebase.appcheck.probe`) sont lus via le `ResultStore` et ne sont jamais rapportés.
 - **Contexte** : `scan.NewScanContext` construit le `*firebase.ScanContext` que chaque contrôle lit dans `Target.Data`. Renseignez `firebase.Options.Probe` pour contrôler le transport, le délai, l'user agent et la limitation de débit.
-- **Métadonnées** : `scan.CheckDefs()` renvoie le nom, la description, le lien, le CVSS, le CWE, le CAPEC et la catégorie OWASP de chaque contrôle rapporté.
+- **Métadonnées** : `scan.ReportChecks()` renvoie le nom, la description, le lien, le CVSS, le CWE, le CAPEC et la catégorie OWASP de chaque contrôle rapporté.
 
 ## Exécuter le pack
 

@@ -6,6 +6,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
@@ -14,7 +15,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("storage_no_cors_restriction", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("storage_no_cors_restriction", checkYAML)
 
 const testOrigin = "https://baasguard-test.example"
 

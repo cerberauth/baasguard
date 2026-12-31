@@ -31,12 +31,7 @@ func TestChecks_FollowPackContract(t *testing.T) {
 		for _, dep := range c.DependsOn {
 			assert.True(t, ids[dep], "%s depends on unknown %s", c.ID, dep)
 		}
-		// Scores are mapped from the spec's severity labels rather than a
-		// full CVSS v4.0 vector, so the pack ships no vector to cross-check;
-		// only the score range is an invariant.
-		assert.Empty(t, c.CVSSVector, "pack ships no CVSS vector: %s", c.ID)
-		assert.GreaterOrEqual(t, c.CVSSScore, 0.0, "%s", c.ID)
-		assert.LessOrEqual(t, c.CVSSScore, 10.0, "%s", c.ID)
+		assert.NotEmpty(t, c.Findings, "%s", c.ID)
 	}
 	require.NoError(t, harnessx.New().Register(checks...))
 }

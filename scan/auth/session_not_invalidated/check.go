@@ -8,6 +8,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -18,7 +19,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("auth_session_not_invalidated", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("auth_session_not_invalidated", checkYAML)
 
 // ControlledIdentity returns the first operator identity carrying both an email
 // and a password (required to re-authenticate and change the password).

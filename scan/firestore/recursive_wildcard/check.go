@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	globalpublicread "github.com/cerberauth/baasguard/scan/firestore/global_public_read"
@@ -19,7 +20,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("firestore_recursive_wildcard", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("firestore_recursive_wildcard", checkYAML)
 
 // maxSubcollectionGuesses caps how many sub-collection names are probed under
 // the parent document.

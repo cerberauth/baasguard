@@ -8,6 +8,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	publicreadwrite "github.com/cerberauth/baasguard/scan/storage/public_read_write"
 	"github.com/cerberauth/harnessx"
@@ -17,7 +18,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("storage_insecure_download_urls", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("storage_insecure_download_urls", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipUnlessStorageBucket()))
 

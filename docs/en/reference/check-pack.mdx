@@ -11,7 +11,7 @@ BaaSGuard's checks are a [harnessx](https://github.com/cerberauth/harnessx) chec
 - **Findings** are reported as `Result.Observations`; `Result.Data` only feeds dependent checks.
 - **Plumbing** checks (`firebase.functions.discover`, `firebase.remoteconfig.fetch`, `firebase.appcheck.probe`) are internal: their results are read through the `ResultStore` and never reported.
 - **Context**: `scan.NewScanContext` builds the `*firebase.ScanContext` every check reads from `Target.Data`. Set `firebase.Options.Probe` to control transport, timeout, user agent and rate limit.
-- **Metadata**: `scan.CheckDefs()` returns each reportable check's name, description, link, CVSS, CWE, CAPEC and OWASP category.
+- **Metadata**: `scan.ReportChecks()` returns each reportable check's name, description, link, CVSS, CWE, CAPEC and OWASP category.
 
 ## Run the pack
 

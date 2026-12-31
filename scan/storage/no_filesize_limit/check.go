@@ -8,6 +8,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
@@ -18,7 +19,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("storage_no_filesize_limit", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("storage_no_filesize_limit", checkYAML)
 
 // probeSize is the single capped payload size: 1 MiB, deliberately bounded so
 // BaaSGuard never fills a bucket.

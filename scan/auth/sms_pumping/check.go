@@ -9,6 +9,7 @@ import (
 	"context"
 	_ "embed"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
@@ -17,7 +18,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("auth_sms_pumping", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("auth_sms_pumping", checkYAML)
 
 var Check = checkdef.NewCheck(Def, run)
 

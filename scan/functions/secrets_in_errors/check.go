@@ -9,6 +9,7 @@ import (
 	_ "embed"
 	"fmt"
 
+	"github.com/cerberauth/baasguard/findings"
 	"github.com/cerberauth/baasguard/firebase"
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/baasguard/scan/functions/discover"
@@ -19,7 +20,7 @@ import (
 //go:embed check.yaml
 var checkYAML []byte
 
-var Def = checkdef.MustParseCheckDefYAML("functions_secrets_in_errors", checkYAML)
+var Def = findings.Catalog.MustParseCheckDefYAML("functions_secrets_in_errors", checkYAML)
 
 // malformed is a body likely to drive an unhandled error path.
 var malformed = []byte(`{"__baasguard":`)
