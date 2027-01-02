@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -13,9 +14,11 @@ import (
 	"github.com/cerberauth/harnessx/reporters"
 	"github.com/cerberauth/reportx"
 	cobrareportx "github.com/cerberauth/x/cobrax/reportx"
+	"github.com/cerberauth/x/httpx"
 	"github.com/cerberauth/x/reportx/harnessreport"
 	"github.com/cerberauth/x/telemetryx"
 	"github.com/cerberauth/x/telemetryx/scanmetrics"
+	"github.com/getargvio/argvio-go"
 	"github.com/spf13/cobra"
 	"go.opentelemetry.io/otel"
 )
@@ -168,6 +171,8 @@ func runScan(cmd *cobra.Command, f *scanFlags) error {
 		CollaboratorURL:      f.collaboratorURL,
 	}
 
+	reachability := &httpx.Reachability{}
+	opts.Transport = reachability.Transport(nil)
 	sc := firebase.NewScanContext(target, opts)
 	if sc.Offline {
 		return telemetryx.Reason(fmt.Errorf("no backend to scan: provide at least one of --project-id, --database-url, --storage-bucket, --api-key or --hosting-url"), "no-target")
@@ -254,8 +259,14 @@ func runScan(cmd *cobra.Command, f *scanFlags) error {
 		cleanup()
 		telemetryx.Exit(cmd, 1)
 	}
+	// without any answer, finding nothing says nothing about the target
+	if reachability.Unreachable() {
+		return telemetryx.Classified(errUnreachable, argvio.ErrorCategoryNetwork, "unreachable")
+	}
 	return nil
 }
+
+var errUnreachable = errors.New("no backend could be reached: every request failed")
 
 // buildIdentities resolves the operator-supplied credentials (and optional
 // anonymous sign-up) into firebase.Identity values.

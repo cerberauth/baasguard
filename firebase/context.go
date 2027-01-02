@@ -73,6 +73,9 @@ func NewScanContext(target Target, opts Options) *ScanContext {
 		if opts.RateLimit > 0 {
 			probeOpts = append(probeOpts, probe.WithRateLimiter(rate.NewLimiter(rate.Every(opts.RateLimit), 1)))
 		}
+		if opts.Transport != nil {
+			probeOpts = append(probeOpts, probe.WithTransport(opts.Transport))
+		}
 		p = probe.New(probeOpts...)
 	}
 	return &ScanContext{

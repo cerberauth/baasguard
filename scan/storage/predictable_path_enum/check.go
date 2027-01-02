@@ -12,6 +12,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 )
 
 //go:embed check.yaml
@@ -36,7 +37,7 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		return checkbase.Skipped(checkbase.ReasonOffline), nil
 	}
 	if sc.Target.StorageBucket == "" {
-		return checkbase.Skipped("no Cloud Storage bucket configured"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.MissingInput, "no Cloud Storage bucket configured")), nil
 	}
 
 	paths := append([]string{}, predictablePaths...)

@@ -16,6 +16,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 	"github.com/google/uuid"
 )
 
@@ -34,7 +35,7 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	email, password := firebase.TestCredentials()
 	id, _, err := sc.SignUp(ctx, email, password)
 	if err != nil {
-		return checkbase.Skipped("could not create a test account: " + err.Error()), nil
+		return checkbase.Skipped(skipreason.New(skipreason.DependencyFailed, "could not create a test account: "+err.Error())), nil
 	}
 	defer func() { _ = sc.DeleteAccount(ctx, id.IDToken) }()
 

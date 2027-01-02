@@ -13,6 +13,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 )
 
 //go:embed check.yaml
@@ -29,7 +30,7 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	}
 	id, ok := sc.LowestPrivIdentity()
 	if !ok {
-		return checkbase.Skipped("no low-privilege identity available"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.MissingCredential, "no low-privilege identity available")), nil
 	}
 	token := id.IDToken
 

@@ -14,6 +14,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 	"github.com/google/uuid"
 )
 
@@ -43,7 +44,7 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	}
 	email := targetEmail(sc)
 	if email == "" {
-		return checkbase.Skipped("no operator-provided account email to probe"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.MissingCredential, "no operator-provided account email to probe")), nil
 	}
 
 	var last *harnessx.Exchange

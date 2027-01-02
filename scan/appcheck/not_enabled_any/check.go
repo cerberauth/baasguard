@@ -14,6 +14,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 )
 
 //go:embed check.yaml
@@ -30,7 +31,7 @@ func run(_ context.Context, target harnessx.Target, store harnessx.ResultStore) 
 	}
 	statuses, _ := probe.Statuses(store)
 	if len(statuses) == 0 {
-		return checkbase.Skipped("no service configured to test App Check enforcement"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.MissingInput, "no service configured to test App Check enforcement")), nil
 	}
 	var notEnforced, enforced []string
 	for _, s := range statuses {

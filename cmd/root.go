@@ -3,10 +3,12 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 
 	"github.com/cerberauth/x/telemetryx"
+	"github.com/getargvio/argvio-go/cobrasdk"
 	"github.com/spf13/cobra"
 )
 
@@ -49,7 +51,10 @@ Only scan projects you own or are explicitly authorised to test.`,
 		},
 	}
 
-	rootCmd.AddCommand(newScanCommand())
+	scanCmd := newScanCommand()
+	// a scan exits 1 to report findings, not a failure
+	cobrasdk.MarkVerdict(scanCmd, telemetryx.ExitFindings)
+	rootCmd.AddCommand(scanCmd)
 	rootCmd.AddCommand(newCatalogCommand())
 
 	rootCmd.PersistentFlags().BoolVarP(&sqaOptOut, "sqa-opt-out", "", false, "Opt out of sending anonymous usage statistics and crash reports to help improve the tool")
@@ -72,6 +77,10 @@ func Execute(projectVersion, commit, date string) {
 		shutdownOTel(context.Background())
 
 		fmt.Fprintln(os.Stderr, err)
+		if errors.Is(err, errUnreachable) {
+			// nolint: gocritic // false positive
+			os.Exit(telemetryx.ExitFailure)
+		}
 		// nolint: gocritic // false positive
 		os.Exit(1)
 	}

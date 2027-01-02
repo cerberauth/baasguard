@@ -12,6 +12,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 )
 
 //go:embed check.yaml
@@ -24,11 +25,11 @@ var Check = checkdef.NewCheck(Def, run)
 func run(_ context.Context, _ harnessx.Target, store harnessx.ResultStore) (harnessx.Result, error) {
 	res, ok := store.Get(sessionnotinvalidated.Check.ID)
 	if !ok || res.Skipped {
-		return checkbase.Skipped("session-lifecycle test (AUTH-012) did not run"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.DependencyFailed, "session-lifecycle test (AUTH-012) did not run")), nil
 	}
 	pr, ok := harnessx.DataAs[checkbase.ProbeResult](res)
 	if !ok {
-		return checkbase.Skipped("AUTH-012 produced no result to derive from"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.DependencyFailed, "AUTH-012 produced no result to derive from")), nil
 	}
 	if !pr.Vulnerable {
 		return checkbase.NotVulnerable(pr.Status, "refresh token was revoked on credential change (see AUTH-012)"), nil

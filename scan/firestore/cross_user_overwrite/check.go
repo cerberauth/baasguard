@@ -13,6 +13,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 	"github.com/google/uuid"
 )
 
@@ -26,7 +27,7 @@ var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipAll(chec
 func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (harnessx.Result, error) {
 	sc := checkbase.Ctx(target)
 	if sc == nil || len(sc.Identities) < 2 {
-		return checkbase.Skipped("requires at least two low-privilege identities"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.MissingCredential, "requires at least two low-privilege identities")), nil
 	}
 	userA, userB := sc.Identities[0], sc.Identities[1]
 	if userA.LocalID == "" {
@@ -41,7 +42,7 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if resp, err := sc.FirestorePatch(ctx, path, userA.IDToken, firebase.CanaryStringField(marker)); err != nil {
 		return checkbase.Errored(err), nil
 	} else if !firebase.StatusOK(resp.StatusCode) {
-		return checkbase.Skipped(fmt.Sprintf("identity A could not create its own canary doc (%d) — cannot test cross-user overwrite", resp.StatusCode)), nil
+		return checkbase.Skipped(skipreason.New(skipreason.DependencyFailed, fmt.Sprintf("identity A could not create its own canary doc (%d) — cannot test cross-user overwrite", resp.StatusCode))), nil
 	}
 	idxA := sc.RegisterCanary("firestore", path)
 	defer cleanup(ctx, sc, path, userA.IDToken, idxA)

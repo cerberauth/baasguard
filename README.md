@@ -135,7 +135,7 @@ baasguard scan --project-id my-app-1234 --api-key AIza... \
 | `--aggressive` | Enable the aggressive checks (unusual structures, traversal/injection probes, larger uploads). All are hard-capped. |
 | `--no-cleanup` | Keep the canary data BaaSGuard creates (default: delete it). |
 | `--rate-limit` | Minimum delay between probe requests, e.g. `500ms`. |
-| `--severity-threshold` | Exit with code `1` when a finding's CVSS score is at least this value (default `1`); use it to gate CI. |
+| `--severity-threshold` | Exit with code `1` when a finding's CVSS score is at least this value (default `1`); use it to gate CI. A scan that could not reach any backend exits with code `2`. |
 | `--min-confidence` | Least confidence of the findings shown in the terminal and failing the command: `tentative`, `firm` (default) or `confirmed`. |
 | `--short-circuit` | Skip checks whose findings are already found: `off` (default), `shadow` (run every check and record which would have been skipped) or `on`. Write and aggressive checks are always skipped when a read-only check already found their findings. |
 | `--budget` | Maximum number of requests the scan may send, checks finding the most per request first (`0`, the default, means no limit). |
@@ -199,6 +199,14 @@ baasguard catalog show apikeys-service-account-key-exposed
 ```
 
 See the [GitHub Actions guide](https://www.cerberauth.com/docs/baasguard/github-actions/) for SARIF upload and emulator scans.
+
+---
+
+## Telemetry
+
+The CLI collects anonymous usage data to help improve the tool: which command ran, the names (never the values) of the flags used and of those left at their default, how the command exited and how long it took, the kind of error it failed with, the CLI version, OS and architecture, and basic resource usage, how often a command was mistyped (never what you typed), whether it crashed (never the crash message), whether a scan was aggressive or used identities, plus the outcome of each check (passed, vulnerable, skipped or error, with the check's name and severity, how long it took, how many requests it sent, the kind of error when it is a timeout or a cancellation, and which findings it tested and found) and how many findings each scan reports by severity. Interactive runs also include a random install and session identifier, the shell and terminal emulator you run it in (from a fixed list) and whether its output is piped; runs in CI are fully anonymous. No targets, tokens, secrets or keys are collected. OpenTelemetry traces, metrics and crash reports of a run are sent too: they hold check and finding identifiers, statuses, counts, timings and the class of errors, never the target, keys, tokens or error messages.
+
+You can opt out of telemetry by passing the `--sqa-opt-out` flag, or by setting `DO_NOT_TRACK=1` (or `ARGVIO_DISABLED=1`).
 
 ---
 
