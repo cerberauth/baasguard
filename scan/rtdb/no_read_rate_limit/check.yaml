@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.rtdb.root_public_read
 findings: ["rtdb-no-read-rate-limit"]
+confidence: firm
 cost:
   requests: 2
   weight: light

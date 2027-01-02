@@ -38,6 +38,6 @@ func run(_ context.Context, target harnessx.Target, store harnessx.ResultStore) 
 		return checkbase.NotVulnerable(0, "no unauthenticated-reachable HTTP function discovered"), nil
 	}
 	first := open[0]
-	return checkbase.Vulnerable(first.Status, first.Name,
-		fmt.Sprintf("%d HTTP function(s) answered unauthenticated (e.g. %q in %s) — require auth/IAM or validate context", len(open), first.Name, first.Region)), nil
+	return checkbase.Proven(checkbase.Vulnerable(first.Status, first.Name,
+		fmt.Sprintf("%d HTTP function(s) answered unauthenticated (e.g. %q in %s) — require auth/IAM or validate context", len(open), first.Name, first.Region)), first.Exchange), nil
 }

@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.rtdb.root_public_read
 findings: ["rtdb-shallow-enumeration"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

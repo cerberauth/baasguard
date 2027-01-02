@@ -36,6 +36,8 @@ type Result struct {
 	Entries map[string]string
 	// State is the fetch state Remote Config reported.
 	State string
+	// Exchange proves the fetch.
+	Exchange *harnessx.Exchange
 }
 
 // Get returns the fetch result read from store, or a non-empty reason why no
@@ -74,5 +76,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		Accepted: firebase.StatusOK(resp.StatusCode),
 		Entries:  f.Entries,
 		State:    f.State,
+		Exchange: resp.Exchange,
 	}), nil
 }

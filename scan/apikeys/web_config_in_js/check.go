@@ -35,9 +35,15 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		if !firebase.StatusOK(resp.StatusCode) {
 			continue
 		}
-		if firebase.LooksServiceAccount(resp.Body) || strings.Contains(string(resp.Body), "private_key") {
-			return checkbase.Vulnerable(resp.StatusCode, base,
-				"the client page leaks service-account-shaped fields beyond the standard public web config — remove server credentials from client code"), nil
+		serviceAccount := firebase.LooksServiceAccount(resp.Body)
+		if serviceAccount || strings.Contains(string(resp.Body), "private_key") {
+			// The bare field name also appears in ordinary client code.
+			var confidence harnessx.Confidence
+			if !serviceAccount {
+				confidence = harnessx.ConfidenceTentative
+			}
+			return checkbase.Proven(checkbase.VulnerableAs(confidence, resp.StatusCode, base,
+				"the client page leaks service-account-shaped fields beyond the standard public web config — remove server credentials from client code"), resp.Exchange), nil
 		}
 	}
 	return checkbase.Info("the public firebaseConfig in client JS is expected (used for recon/auto-config); no unexpected secrets were found embedded"), nil

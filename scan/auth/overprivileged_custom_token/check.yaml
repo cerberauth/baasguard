@@ -6,6 +6,7 @@ tags:
   - auth
 depends_on: []
 findings: ["auth-overprivileged-custom-token"]
+confidence: firm
 cost:
   requests: 2
   weight: light

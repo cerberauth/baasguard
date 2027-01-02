@@ -35,8 +35,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 			continue
 		}
 		if firebase.LooksServiceAccount(resp.Body) {
-			return checkbase.Vulnerable(resp.StatusCode, "/__/firebase/init.json",
-				"init.json exposes service-account-shaped fields beyond the standard public web config"), nil
+			return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, "/__/firebase/init.json",
+				"init.json exposes service-account-shaped fields beyond the standard public web config"), resp.Exchange), nil
 		}
 		return checkbase.Info("/__/firebase/init.json is served with the standard public web config (expected; useful for recon/auto-config, no extra secrets found)"), nil
 	}

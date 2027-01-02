@@ -49,6 +49,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if len(missing) == 0 {
 		return checkbase.NotVulnerable(resp.StatusCode, "baseline security headers present"), nil
 	}
-	return checkbase.Vulnerable(resp.StatusCode, firebase.JoinKeys(missing),
-		fmt.Sprintf("missing security header(s): %s", strings.Join(missing, ", "))), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, firebase.JoinKeys(missing),
+		fmt.Sprintf("missing security header(s): %s", strings.Join(missing, ", "))), resp.Exchange), nil
 }

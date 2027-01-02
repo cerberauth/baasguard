@@ -54,7 +54,11 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		} else {
 			note += " — and a nonexistent control path was NOT served, so this route genuinely resolves; confirm it should require auth"
 		}
-		return checkbase.Vulnerable(resp.StatusCode, route, note), nil
+		confidence, ok := resp.Confirm(ctx, harnessx.Confidence(Def.Confidence), func(again firebase.Response) bool { return firebase.StatusOK(again.StatusCode) })
+		if !ok {
+			continue
+		}
+		return checkbase.Proven(checkbase.VulnerableAs(confidence, resp.StatusCode, route, note), resp.Exchange, control.Exchange), nil
 	}
 	return checkbase.NotVulnerable(0, "no protected-looking route was served unauthenticated"), nil
 }

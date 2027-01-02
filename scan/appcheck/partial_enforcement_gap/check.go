@@ -44,7 +44,14 @@ func run(_ context.Context, target harnessx.Target, store harnessx.ResultStore) 
 	if len(enforced) == 0 || len(notEnforced) == 0 {
 		return checkbase.NotVulnerable(0, "App Check enforcement is consistent across tested services"), nil
 	}
-	return checkbase.Vulnerable(0, strings.Join(notEnforced, ", "),
+	var gapProof *harnessx.Exchange
+	for _, s := range statuses {
+		if !s.Enforced {
+			gapProof = s.Exchange
+			break
+		}
+	}
+	return checkbase.Proven(checkbase.Vulnerable(0, strings.Join(notEnforced, ", "),
 		fmt.Sprintf("inconsistent App Check: enforced on [%s] but absent on [%s] — close the gap on the unenforced services",
-			strings.Join(enforced, ", "), strings.Join(notEnforced, ", "))), nil
+			strings.Join(enforced, ", "), strings.Join(notEnforced, ", "))), gapProof), nil
 }

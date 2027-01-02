@@ -50,8 +50,8 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 			return checkbase.Errored(err), nil
 		}
 		if strings.Contains(string(resp.Body), marker) {
-			return checkbase.Vulnerable(resp.StatusCode, d.Name,
-				fmt.Sprintf("TENTATIVE: injected __proto__ property surfaced in %q's response — prototype pollution likely", d.Name)), nil
+			return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, d.Name,
+				fmt.Sprintf("TENTATIVE: injected __proto__ property surfaced in %q's response — prototype pollution likely", d.Name)), resp.Exchange), nil
 		}
 	}
 	return checkbase.NotVulnerable(0, "no injected prototype property surfaced"), nil

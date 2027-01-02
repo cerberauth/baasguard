@@ -41,7 +41,7 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if !found {
 		return checkbase.NotVulnerable(0, "no readable document with sensitive-looking fields"), nil
 	}
-	return checkbase.Vulnerable(0, firebase.JoinKeys(exp.Keys),
+	return checkbase.Proven(checkbase.Vulnerable(0, firebase.JoinKeys(exp.Keys),
 		fmt.Sprintf("TENTATIVE: document in %q readable as %s exposes sensitive-looking fields [%s] — verify field-level access intent (key-name heuristic; values not inspected)",
-			exp.Collection, who, firebase.JoinKeys(exp.Keys))), nil
+			exp.Collection, who, firebase.JoinKeys(exp.Keys))), exp.Exchange), nil
 }

@@ -93,8 +93,8 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 				sc.MarkCanaryDeleted(idx)
 			}
 		}
-		return checkbase.Vulnerable(resp.StatusCode, name,
-			fmt.Sprintf("TENTATIVE: unexpected-type write (%s) accepted — rules may validate field existence but not type", name)), nil
+		return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, name,
+			fmt.Sprintf("TENTATIVE: unexpected-type write (%s) accepted — rules may validate field existence but not type", name)), resp.Exchange), nil
 	}
 	return checkbase.NotVulnerable(0, "unexpected-type writes rejected"), nil
 }

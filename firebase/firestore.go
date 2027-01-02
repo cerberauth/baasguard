@@ -4,8 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
-
-	"github.com/cerberauth/harnessx/probe"
 )
 
 // FirestoreDocument is the subset of a Firestore REST document BaaSGuard reads.
@@ -32,7 +30,7 @@ func (sc *ScanContext) firestoreDocumentsBase() string {
 
 // FirestoreGet fetches a single document at path (e.g. "users/abc").
 // idToken == "" sends the request unauthenticated.
-func (sc *ScanContext) FirestoreGet(ctx context.Context, path, idToken string) (probe.Response, error) {
+func (sc *ScanContext) FirestoreGet(ctx context.Context, path, idToken string) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method:  http.MethodGet,
 		URL:     sc.firestoreDocumentsBase() + "/" + path,
@@ -43,7 +41,7 @@ func (sc *ScanContext) FirestoreGet(ctx context.Context, path, idToken string) (
 
 // FirestoreList lists one page of one item from a collection — the minimal
 // read that proves a collection is listable without harvesting it.
-func (sc *ScanContext) FirestoreList(ctx context.Context, collection, idToken string) (probe.Response, error) {
+func (sc *ScanContext) FirestoreList(ctx context.Context, collection, idToken string) (Response, error) {
 	q := map[string]string{"pageSize": "1"}
 	if sc.Target.APIKey != "" {
 		q["key"] = sc.Target.APIKey
@@ -57,7 +55,7 @@ func (sc *ScanContext) FirestoreList(ctx context.Context, collection, idToken st
 }
 
 // FirestoreListCollectionIds lists the root collection ids.
-func (sc *ScanContext) FirestoreListCollectionIds(ctx context.Context, idToken string) (probe.Response, error) {
+func (sc *ScanContext) FirestoreListCollectionIds(ctx context.Context, idToken string) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method:  http.MethodPost,
 		URL:     sc.firestoreDocumentsBase() + ":listCollectionIds",
@@ -80,7 +78,7 @@ func CanaryStringField(value string) []byte {
 
 // FirestoreCreate POSTs a new document into collection and returns the created
 // document name (for cleanup) alongside the response.
-func (sc *ScanContext) FirestoreCreate(ctx context.Context, collection, idToken string, body []byte) (probe.Response, string, error) {
+func (sc *ScanContext) FirestoreCreate(ctx context.Context, collection, idToken string, body []byte) (Response, string, error) {
 	resp, err := sc.Do(ctx, Request{
 		Method:  http.MethodPost,
 		URL:     sc.firestoreDocumentsBase() + "/" + collection,
@@ -97,7 +95,7 @@ func (sc *ScanContext) FirestoreCreate(ctx context.Context, collection, idToken 
 }
 
 // FirestorePatch overwrites a document at path (used by cross-user overwrite).
-func (sc *ScanContext) FirestorePatch(ctx context.Context, path, idToken string, body []byte) (probe.Response, error) {
+func (sc *ScanContext) FirestorePatch(ctx context.Context, path, idToken string, body []byte) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method:  http.MethodPatch,
 		URL:     sc.firestoreDocumentsBase() + "/" + path,
@@ -109,7 +107,7 @@ func (sc *ScanContext) FirestorePatch(ctx context.Context, path, idToken string,
 
 // FirestoreDelete deletes a document. docName may be a full resource name
 // (projects/.../documents/foo/bar, as returned by create) or a relative path.
-func (sc *ScanContext) FirestoreDelete(ctx context.Context, docName, idToken string) (probe.Response, error) {
+func (sc *ScanContext) FirestoreDelete(ctx context.Context, docName, idToken string) (Response, error) {
 	url := sc.firestoreHost() + "/v1/" + docName
 	if !isFullResourceName(docName) {
 		url = sc.firestoreDocumentsBase() + "/" + docName

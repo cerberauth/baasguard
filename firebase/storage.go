@@ -5,8 +5,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/url"
-
-	"github.com/cerberauth/harnessx/probe"
 )
 
 // StorageCanaryPrefix is the isolated object-name prefix BaaSGuard writes
@@ -33,7 +31,7 @@ func (sc *ScanContext) storageObjectBase() string {
 
 // StorageList lists at most one object's metadata — the minimal read that
 // proves a bucket is listable without downloading user files.
-func (sc *ScanContext) StorageList(ctx context.Context, idToken string) (probe.Response, error) {
+func (sc *ScanContext) StorageList(ctx context.Context, idToken string) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method:  http.MethodGet,
 		URL:     sc.storageObjectBase(),
@@ -43,7 +41,7 @@ func (sc *ScanContext) StorageList(ctx context.Context, idToken string) (probe.R
 }
 
 // StorageObjectMetadata fetches a single object's metadata (not its bytes).
-func (sc *ScanContext) StorageObjectMetadata(ctx context.Context, object, idToken string) (probe.Response, error) {
+func (sc *ScanContext) StorageObjectMetadata(ctx context.Context, object, idToken string) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method:  http.MethodGet,
 		URL:     sc.storageObjectBase() + "/" + url.PathEscape(object),
@@ -53,7 +51,7 @@ func (sc *ScanContext) StorageObjectMetadata(ctx context.Context, object, idToke
 
 // StorageUpload writes a small canary object via the simple media upload. It
 // returns the created object's name (for cleanup) and the response.
-func (sc *ScanContext) StorageUpload(ctx context.Context, object, idToken, contentType string, body []byte) (probe.Response, string, error) {
+func (sc *ScanContext) StorageUpload(ctx context.Context, object, idToken, contentType string, body []byte) (Response, string, error) {
 	headers := map[string]string{}
 	if contentType != "" {
 		headers["Content-Type"] = contentType
@@ -79,7 +77,7 @@ func (sc *ScanContext) StorageUpload(ctx context.Context, object, idToken, conte
 }
 
 // StorageDelete removes a canary object.
-func (sc *ScanContext) StorageDelete(ctx context.Context, object, idToken string) (probe.Response, error) {
+func (sc *ScanContext) StorageDelete(ctx context.Context, object, idToken string) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method:  http.MethodDelete,
 		URL:     sc.storageObjectBase() + "/" + url.PathEscape(object),
@@ -89,7 +87,7 @@ func (sc *ScanContext) StorageDelete(ctx context.Context, object, idToken string
 
 // StoragePreflight sends a CORS preflight (OPTIONS) with the given Origin and
 // returns the response so a check can inspect Access-Control-* headers.
-func (sc *ScanContext) StoragePreflight(ctx context.Context, origin string) (probe.Response, error) {
+func (sc *ScanContext) StoragePreflight(ctx context.Context, origin string) (Response, error) {
 	return sc.Do(ctx, Request{
 		Method: http.MethodOptions,
 		URL:    sc.storageObjectBase(),

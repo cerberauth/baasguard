@@ -55,6 +55,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if !firebase.StatusOK(resp.StatusCode) {
 		return checkbase.NotVulnerable(resp.StatusCode, "B's overwrite of A's object was denied — ownership enforced"), nil
 	}
-	return checkbase.Vulnerable(resp.StatusCode, firebase.RedactRef(object),
-		fmt.Sprintf("user B (%s) overwrote user A's object %s — no ownership check", userB.Name, firebase.RedactRef(object))), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, firebase.RedactRef(object),
+		fmt.Sprintf("user B (%s) overwrote user A's object %s — no ownership check", userB.Name, firebase.RedactRef(object))), resp.Exchange), nil
 }

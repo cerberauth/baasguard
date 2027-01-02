@@ -7,6 +7,7 @@ tags:
 depends_on:
   - firebase.functions.discover
 findings: ["functions-http-no-auth"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

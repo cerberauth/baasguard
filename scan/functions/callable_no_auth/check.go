@@ -52,8 +52,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 					return checkbase.Errored(err), nil
 				}
 				if firebase.CallableSucceeded(resp, cr) {
-					return checkbase.Vulnerable(resp.StatusCode, name,
-						fmt.Sprintf("callable %q in %s (%s) returned a result with no Authorization — context.auth not enforced", name, region, cand.Gen)), nil
+					return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, name,
+						fmt.Sprintf("callable %q in %s (%s) returned a result with no Authorization — context.auth not enforced", name, region, cand.Gen)), resp.Exchange), nil
 				}
 			}
 		}

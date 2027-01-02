@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.firestore.global_public_write
 findings: ["firestore-email-verified"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light

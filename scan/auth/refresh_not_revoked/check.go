@@ -33,6 +33,6 @@ func run(_ context.Context, _ harnessx.Target, store harnessx.ResultStore) (harn
 	if !pr.Vulnerable {
 		return checkbase.NotVulnerable(pr.Status, "refresh token was revoked on credential change (see AUTH-012)"), nil
 	}
-	return checkbase.Vulnerable(pr.Status, "stale-refresh-token",
-		"the pre-change refresh token still worked at the Secure Token service — refresh tokens are not revoked on credential change/logout"), nil
+	return checkbase.Proven(checkbase.Vulnerable(pr.Status, "stale-refresh-token",
+		"the pre-change refresh token still worked at the Secure Token service — refresh tokens are not revoked on credential change/logout"), pr.Exchange), nil
 }

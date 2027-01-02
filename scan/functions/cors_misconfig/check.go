@@ -43,11 +43,11 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 		acac := strings.EqualFold(resp.Header.Get("Access-Control-Allow-Credentials"), "true")
 		switch {
 		case acao == "*" && acac:
-			return checkbase.Vulnerable(resp.StatusCode, d.Name,
-				fmt.Sprintf("function %q sets Access-Control-Allow-Origin: * WITH Allow-Credentials: true — unsafe credentialed wildcard CORS", d.Name)), nil
+			return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, d.Name,
+				fmt.Sprintf("function %q sets Access-Control-Allow-Origin: * WITH Allow-Credentials: true — unsafe credentialed wildcard CORS", d.Name)), resp.Exchange), nil
 		case acao == testOrigin:
-			return checkbase.Vulnerable(resp.StatusCode, d.Name,
-				fmt.Sprintf("function %q reflects an arbitrary Origin into Access-Control-Allow-Origin — effectively unrestricted CORS", d.Name)), nil
+			return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, d.Name,
+				fmt.Sprintf("function %q reflects an arbitrary Origin into Access-Control-Allow-Origin — effectively unrestricted CORS", d.Name)), resp.Exchange), nil
 		}
 	}
 	return checkbase.NotVulnerable(0, "no discovered function exposed an unsafe CORS combination"), nil

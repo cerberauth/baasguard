@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/cerberauth/harnessx"
+
 	"github.com/google/uuid"
 )
 
@@ -33,6 +35,9 @@ type Identity struct {
 	Password string
 	// Anonymous marks a token minted via anonymous sign-up.
 	Anonymous bool
+
+	// Exchange proves the sign-in which minted the token.
+	Exchange *harnessx.Exchange
 }
 
 // identityResponse is the shared shape of accounts:signUp /
@@ -80,6 +85,7 @@ func (sc *ScanContext) identityCall(ctx context.Context, method string, body any
 		LocalID:      parsed.LocalID,
 		Email:        parsed.Email,
 		Anonymous:    anon,
+		Exchange:     resp.Exchange,
 	}, resp.StatusCode, nil
 }
 

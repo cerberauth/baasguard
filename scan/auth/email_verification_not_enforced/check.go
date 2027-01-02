@@ -39,12 +39,14 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	defer func() { _ = sc.DeleteAccount(ctx, id.IDToken) }()
 
 	var accepted []string
+	var proof *harnessx.Exchange
 
 	// Firestore write with the unverified token.
 	if sc.Target.ProjectID != "" {
 		resp, docName, cerr := sc.FirestoreCreate(ctx, "__baasguard_canary", id.IDToken, firebase.CanaryStringField(uuid.NewString()+" do-not-use"))
 		if cerr == nil && firebase.StatusOK(resp.StatusCode) {
 			accepted = append(accepted, "Firestore")
+			proof = resp.Exchange
 			if !sc.Opts.NoCleanup && docName != "" {
 				_, _ = sc.FirestoreDelete(ctx, docName, id.IDToken)
 			}
@@ -57,6 +59,7 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		resp, rerr := sc.RTDBPut(ctx, path, id.IDToken, []byte(`{"marker":"do-not-use"}`))
 		if rerr == nil && firebase.StatusOK(resp.StatusCode) {
 			accepted = append(accepted, "RTDB")
+			proof = resp.Exchange
 			if !sc.Opts.NoCleanup {
 				_, _ = sc.RTDBDelete(ctx, path, id.IDToken)
 			}
@@ -66,6 +69,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if len(accepted) == 0 {
 		return checkbase.NotVulnerable(0, "unverified account's writes were denied — email verification appears enforced"), nil
 	}
-	return checkbase.Vulnerable(0, strings.Join(accepted, ","),
-		fmt.Sprintf("unverified account wrote to %s — email_verified is not enforced before data access", strings.Join(accepted, " and "))), nil
+	return checkbase.Proven(checkbase.Vulnerable(0, strings.Join(accepted, ","),
+		fmt.Sprintf("unverified account wrote to %s — email_verified is not enforced before data access", strings.Join(accepted, " and "))), proof), nil
 }

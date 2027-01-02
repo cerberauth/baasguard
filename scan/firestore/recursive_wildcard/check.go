@@ -62,8 +62,12 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 			return checkbase.Errored(nErr), nil
 		}
 		if firebase.StatusOK(nResp.StatusCode) {
-			return checkbase.Vulnerable(nResp.StatusCode, nested,
-				fmt.Sprintf("access cascades into sub-collection %q — consistent with a recursive {document=**} wildcard", nested)), nil
+			confidence, ok := nResp.Confirm(ctx, "", func(again firebase.Response) bool { return firebase.StatusOK(again.StatusCode) })
+			if !ok {
+				continue
+			}
+			return checkbase.Proven(checkbase.VulnerableAs(confidence, nResp.StatusCode, nested,
+				fmt.Sprintf("access cascades into sub-collection %q — consistent with a recursive {document=**} wildcard", nested)), nResp.Exchange, resp.Exchange), nil
 		}
 	}
 	return checkbase.NotVulnerable(0, "no nested sub-collection was readable beyond the parent"), nil

@@ -8,6 +8,7 @@ tags:
 depends_on:
   - firebase.storage.public_read_write
 findings: ["storage-insecure-download-urls"]
+confidence: tentative
 cost:
   requests: 2
   weight: light

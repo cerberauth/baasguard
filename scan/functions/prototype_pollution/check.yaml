@@ -9,6 +9,7 @@ tags:
 depends_on:
   - firebase.functions.discover
 findings: ["functions-prototype-pollution"]
+confidence: tentative
 cost:
   requests: 5
   weight: medium

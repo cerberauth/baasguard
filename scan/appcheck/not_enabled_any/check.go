@@ -44,6 +44,6 @@ func run(_ context.Context, target harnessx.Target, store harnessx.ResultStore) 
 		// Partial enforcement is APPCHECK-003's finding, not this rollup's.
 		return checkbase.NotVulnerable(0, fmt.Sprintf("App Check enforced on at least one service (%s) — see APPCHECK-003 for the inconsistency", strings.Join(enforced, ", "))), nil
 	}
-	return checkbase.Vulnerable(0, strings.Join(notEnforced, ", "),
-		fmt.Sprintf("App Check is enforced on none of the tested services (%s) — non-app clients can reach all of them", strings.Join(notEnforced, ", "))), nil
+	return checkbase.Proven(checkbase.Vulnerable(0, strings.Join(notEnforced, ", "),
+		fmt.Sprintf("App Check is enforced on none of the tested services (%s) — non-app clients can reach all of them", strings.Join(notEnforced, ", "))), statuses[0].Exchange), nil
 }

@@ -38,8 +38,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		return checkbase.Errored(err), nil
 	}
 	if code := firebase.IdentityError(resp.Body); code == "EMAIL_NOT_FOUND" {
-		return checkbase.Vulnerable(resp.StatusCode, code,
-			"signInWithPassword returns EMAIL_NOT_FOUND for unregistered emails (vs INVALID_PASSWORD for registered) — accounts are enumerable; enable email-enumeration protection"), nil
+		return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, code,
+			"signInWithPassword returns EMAIL_NOT_FOUND for unregistered emails (vs INVALID_PASSWORD for registered) — accounts are enumerable; enable email-enumeration protection"), resp.Exchange), nil
 	}
 
 	// Secondary: createAuthUri exposing a registered flag.
@@ -48,8 +48,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		// A healthy, enumeration-protected project does not meaningfully
 		// distinguish; legacy createAuthUri echoes registered true/false.
 		if len(res.AllProviders) > 0 || len(res.SigninMethods) > 0 {
-			return checkbase.Vulnerable(authResp.StatusCode, "createAuthUri",
-				"accounts:createAuthUri discloses provider/registration data per identifier — usable for enumeration"), nil
+			return checkbase.Proven(checkbase.VulnerableAs(harnessx.ConfidenceTentative, authResp.StatusCode, "createAuthUri",
+				"accounts:createAuthUri discloses provider/registration data per identifier — usable for enumeration"), authResp.Exchange), nil
 		}
 	}
 	return checkbase.NotVulnerable(resp.StatusCode, "auth endpoints return generic errors — enumeration protection appears enabled"), nil

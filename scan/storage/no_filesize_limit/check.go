@@ -52,6 +52,6 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if !sc.Opts.NoCleanup {
 		_, _ = sc.StorageDelete(ctx, name, token)
 	}
-	return checkbase.Vulnerable(resp.StatusCode, "1MB",
-		"a 1 MB object was accepted — no file-size limit (storage/cost DoS risk). BaaSGuard uploaded exactly one capped object and deleted it."), nil
+	return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, "1MB",
+		"a 1 MB object was accepted — no file-size limit (storage/cost DoS risk). BaaSGuard uploaded exactly one capped object and deleted it."), resp.Exchange), nil
 }

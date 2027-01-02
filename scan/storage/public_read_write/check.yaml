@@ -6,6 +6,7 @@ tags:
   - storage
 depends_on: []
 findings: ["storage-public-read-write"]
+confidence: confirmed
 cost:
   requests: 5
   weight: medium

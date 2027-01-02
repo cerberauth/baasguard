@@ -60,8 +60,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		if !sc.Opts.NoCleanup {
 			_, _ = sc.StorageDelete(ctx, name, token)
 		}
-		return checkbase.Vulnerable(resp.StatusCode, c.ext,
-			fmt.Sprintf("a %s object was accepted — no file-type validation", c.ext)), nil
+		return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, c.ext,
+			fmt.Sprintf("a %s object was accepted — no file-type validation", c.ext)), resp.Exchange), nil
 	}
 	return checkbase.NotVulnerable(0, "dangerous-extension uploads were rejected"), nil
 }

@@ -59,8 +59,12 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 			return checkbase.Errored(perr), nil
 		}
 		if firebase.StatusOK(resp.StatusCode) {
-			return checkbase.Vulnerable(resp.StatusCode, path,
-				fmt.Sprintf("traversal payload (%s) reached %q which was directly denied (%d)", name, dest, control.StatusCode)), nil
+			confidence, ok := resp.Confirm(ctx, "", func(again firebase.Response) bool { return firebase.StatusOK(again.StatusCode) })
+			if !ok {
+				continue
+			}
+			return checkbase.Proven(checkbase.VulnerableAs(confidence, resp.StatusCode, path,
+				fmt.Sprintf("traversal payload (%s) reached %q which was directly denied (%d)", name, dest, control.StatusCode)), resp.Exchange, control.Exchange), nil
 		}
 	}
 	return checkbase.NotVulnerable(control.StatusCode, "traversal payloads did not bypass the denied direct read"), nil

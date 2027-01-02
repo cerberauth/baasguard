@@ -32,6 +32,11 @@ func run(_ context.Context, _ harnessx.Target, store harnessx.ResultStore) (harn
 		return checkbase.NotVulnerable(0, "no unauthenticated access; no test-mode signature"), nil
 	}
 
+	proof := read.Exchange
+	if !openRead {
+		proof = write.Exchange
+	}
+
 	var signal string
 	switch {
 	case openRead && openWrite:
@@ -41,6 +46,6 @@ func run(_ context.Context, _ harnessx.Target, store harnessx.ResultStore) (harn
 	default:
 		signal = "unauthenticated read succeeds"
 	}
-	return checkbase.Vulnerable(0, "test-mode-signature",
-		"TENTATIVE: "+signal+" — consistent with leftover test-mode rules (if request.time < timestamp.date(...)). Review firestore.rules; rule text is not visible black-box."), nil
+	return checkbase.Proven(checkbase.Vulnerable(0, "test-mode-signature",
+		"TENTATIVE: "+signal+" — consistent with leftover test-mode rules (if request.time < timestamp.date(...)). Review firestore.rules; rule text is not visible black-box."), proof), nil
 }

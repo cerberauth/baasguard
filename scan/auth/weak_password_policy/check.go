@@ -49,8 +49,8 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 		if parsed.IDToken != "" {
 			_ = sc.DeleteAccount(ctx, parsed.IDToken)
 		}
-		return checkbase.Vulnerable(resp.StatusCode, pw,
-			fmt.Sprintf("sign-up accepted the weak password %q — no password-strength policy", pw)), nil
+		return checkbase.Proven(checkbase.Vulnerable(resp.StatusCode, pw,
+			fmt.Sprintf("sign-up accepted the weak password %q — no password-strength policy", pw)), resp.Exchange), nil
 	}
 	return checkbase.NotVulnerable(0, "all weak passwords were rejected — a strength policy is enforced"), nil
 }

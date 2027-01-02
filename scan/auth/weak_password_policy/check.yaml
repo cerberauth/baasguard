@@ -6,6 +6,7 @@ tags:
   - auth
 depends_on: []
 findings: ["auth-weak-password-policy"]
+confidence: confirmed
 cost:
   requests: 2
   weight: light
