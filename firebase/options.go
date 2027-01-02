@@ -1,6 +1,7 @@
 package firebase
 
 import (
+	"net/http"
 	"time"
 
 	"github.com/cerberauth/harnessx/probe"
@@ -10,6 +11,8 @@ import (
 // is deliberately conservative: non-aggressive, cleanup on, no account
 // creation, no SMS.
 type Options struct {
+	// Transport, if set, sends the requests of the default probe.
+	Transport http.RoundTripper
 	// Wordlist supplements the built-in guesses for collection / object /
 	// function names.
 	Wordlist []string

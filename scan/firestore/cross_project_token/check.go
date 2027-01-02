@@ -13,6 +13,7 @@ import (
 	globalpublicread "github.com/cerberauth/baasguard/scan/firestore/global_public_read"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 )
 
 //go:embed check.yaml
@@ -55,11 +56,11 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 	} else if sc.Target.APIKey != "" {
 		anon, _, err := sc.Anon(ctx)
 		if err != nil {
-			return checkbase.Skipped("no foreign token, no identity, and anonymous sign-up unavailable: " + err.Error()), nil
+			return checkbase.Skipped(skipreason.New(skipreason.MissingCredential, "no foreign token, no identity, and anonymous sign-up unavailable: "+err.Error())), nil
 		}
 		token, who = anon.IDToken, "anonymous"
 	} else {
-		return checkbase.Skipped("no foreign token and no way to obtain an authenticated identity"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.MissingCredential, "no foreign token and no way to obtain an authenticated identity")), nil
 	}
 
 	open, found, err := sc.ProbeOpenRead(ctx, token, collections)

@@ -12,6 +12,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 )
 
 //go:embed check.yaml
@@ -24,7 +25,7 @@ var Check = checkdef.NewCheck(Def, run, checkdef.WithSkip(checkbase.SkipAll(chec
 func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (harnessx.Result, error) {
 	sc := checkbase.Ctx(target)
 	if sc == nil || len(sc.Identities) < 2 {
-		return checkbase.Skipped("requires at least two identities"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.MissingCredential, "requires at least two identities")), nil
 	}
 	userA, userB := sc.Identities[0], sc.Identities[1]
 	if userA.LocalID == "" {
@@ -36,7 +37,7 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	if resp, _, err := sc.StorageUpload(ctx, object, userA.IDToken, "text/plain", []byte("owner-A do-not-use\n")); err != nil {
 		return checkbase.Errored(err), nil
 	} else if !firebase.StatusOK(resp.StatusCode) {
-		return checkbase.Skipped(fmt.Sprintf("identity A could not upload its own object (%d)", resp.StatusCode)), nil
+		return checkbase.Skipped(skipreason.New(skipreason.DependencyFailed, fmt.Sprintf("identity A could not upload its own object (%d)", resp.StatusCode))), nil
 	}
 	idx := sc.RegisterCanary("storage", object)
 	defer func() {

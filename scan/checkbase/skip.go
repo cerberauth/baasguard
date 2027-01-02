@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/cerberauth/harnessx"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 )
 
 // ReasonOffline is the skip reason used when a live check has no backend.
@@ -28,7 +29,7 @@ func SkipUnlessAggressive() harnessx.SkipDecision {
 			return ReasonOffline
 		}
 		if !sc.Opts.Aggressive {
-			return "aggressive checks disabled (pass --aggressive)"
+			return skipreason.New(skipreason.NeedsOptIn, "aggressive checks disabled (pass --aggressive)")
 		}
 		return ""
 	})
@@ -44,9 +45,9 @@ func SkipUnlessIdentities(n int) harnessx.SkipDecision {
 		}
 		if len(sc.Identities) < n {
 			if n == 1 {
-				return "no low-privilege identity available"
+				return skipreason.New(skipreason.MissingCredential, "no low-privilege identity available")
 			}
-			return "requires at least two low-privilege identities"
+			return skipreason.New(skipreason.MissingCredential, "requires at least two low-privilege identities")
 		}
 		return ""
 	})
@@ -60,7 +61,7 @@ func SkipUnlessHosting() harnessx.SkipDecision {
 			return ReasonOffline
 		}
 		if len(sc.Target.HostingURLs) == 0 {
-			return "no Hosting URL configured"
+			return skipreason.New(skipreason.MissingInput, "no Hosting URL configured")
 		}
 		return ""
 	})
@@ -74,7 +75,7 @@ func SkipUnlessStorageBucket() harnessx.SkipDecision {
 			return ReasonOffline
 		}
 		if sc.Target.StorageBucket == "" {
-			return "no Cloud Storage bucket configured"
+			return skipreason.New(skipreason.MissingInput, "no Cloud Storage bucket configured")
 		}
 		return ""
 	})
@@ -89,7 +90,7 @@ func SkipUnlessAPIKey() harnessx.SkipDecision {
 			return ReasonOffline
 		}
 		if sc.Target.APIKey == "" {
-			return "no Firebase Web API key configured"
+			return skipreason.New(skipreason.MissingInput, "no Firebase Web API key configured")
 		}
 		return ""
 	})
@@ -103,7 +104,7 @@ func SkipUnlessDatabaseURL() harnessx.SkipDecision {
 			return ReasonOffline
 		}
 		if sc.Target.NormalizedDatabaseURL() == "" {
-			return "no Realtime Database URL configured"
+			return skipreason.New(skipreason.MissingInput, "no Realtime Database URL configured")
 		}
 		return ""
 	})
@@ -118,10 +119,10 @@ func SkipUnlessAccountCreation() harnessx.SkipDecision {
 			return ReasonOffline
 		}
 		if !sc.Opts.AllowAccountCreation {
-			return "test-account creation not permitted (pass --allow-account-creation)"
+			return skipreason.New(skipreason.NeedsOptIn, "test-account creation not permitted (pass --allow-account-creation)")
 		}
 		if sc.Target.APIKey == "" {
-			return "no API key to mint a test account"
+			return skipreason.New(skipreason.MissingCredential, "no API key to mint a test account")
 		}
 		return ""
 	})
@@ -135,7 +136,7 @@ func SkipUnlessProjectID() harnessx.SkipDecision {
 			return ReasonOffline
 		}
 		if sc.Target.ProjectID == "" {
-			return "no project id configured"
+			return skipreason.New(skipreason.MissingInput, "no project id configured")
 		}
 		return ""
 	})

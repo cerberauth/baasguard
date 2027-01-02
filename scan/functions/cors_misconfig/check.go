@@ -14,6 +14,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/functions/discover"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 )
 
 //go:embed check.yaml
@@ -32,7 +33,7 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 	}
 	fns := discover.Functions(store)
 	if len(fns) == 0 {
-		return checkbase.Skipped("no discovered functions to probe (see FUNC-004)"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.DependencyFailed, "no discovered functions to probe (see FUNC-004)")), nil
 	}
 	for _, d := range fns {
 		resp, err := sc.FunctionPreflightURL(ctx, d.URL, testOrigin)

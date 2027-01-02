@@ -14,6 +14,7 @@ import (
 	rootpublicread "github.com/cerberauth/baasguard/scan/rtdb/root_public_read"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 	"github.com/google/uuid"
 )
 
@@ -37,7 +38,7 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 	}
 	id, ok := sc.LowestPrivIdentity()
 	if !ok {
-		return checkbase.Skipped("no low-privilege identity available"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.MissingCredential, "no low-privilege identity available")), nil
 	}
 
 	// A uid that is definitely not the caller's: a second identity's, else a

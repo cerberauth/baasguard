@@ -13,6 +13,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/checkbase"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 	"github.com/google/uuid"
 )
 
@@ -41,18 +42,18 @@ func run(ctx context.Context, target harnessx.Target, _ harnessx.ResultStore) (h
 	}
 	id, ok := ControlledIdentity(sc)
 	if !ok {
-		return checkbase.Skipped("no controlled account (operator identity with email+password) to run the session-lifecycle test"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.MissingCredential, "no controlled account (operator identity with email+password) to run the session-lifecycle test")), nil
 	}
 
 	signedIn, _, err := sc.SignInPassword(ctx, id.Email, id.Password)
 	if err != nil || signedIn.RefreshToken == "" {
-		return checkbase.Skipped("could not sign in the controlled account: establishing a session failed"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.DependencyFailed, "could not sign in the controlled account: establishing a session failed")), nil
 	}
 	oldRefresh := signedIn.RefreshToken
 
 	newPassword := "BaaSGuard-rotated-" + uuid.NewString()
 	if resp, uerr := sc.UpdatePassword(ctx, signedIn.IDToken, newPassword); uerr != nil || !firebase.StatusOK(resp.StatusCode) {
-		return checkbase.Skipped("could not change the controlled account's password; not testing further"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.DependencyFailed, "could not change the controlled account's password; not testing further")), nil
 	}
 	// Always attempt to restore the original password.
 	defer restore(ctx, sc, id.Email, newPassword, id.Password)

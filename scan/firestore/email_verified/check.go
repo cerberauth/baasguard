@@ -14,6 +14,7 @@ import (
 	globalpublicwrite "github.com/cerberauth/baasguard/scan/firestore/global_public_write"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 	"github.com/google/uuid"
 )
 
@@ -38,7 +39,7 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 	email, password := firebase.TestCredentials()
 	id, _, err := sc.SignUp(ctx, email, password)
 	if err != nil {
-		return checkbase.Skipped("could not create a test account: " + err.Error()), nil
+		return checkbase.Skipped(skipreason.New(skipreason.DependencyFailed, "could not create a test account: "+err.Error())), nil
 	}
 	// The account is unverified (we never confirm the email). Clean it up.
 	defer func() { _ = sc.DeleteAccount(ctx, id.IDToken) }()

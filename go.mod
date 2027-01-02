@@ -5,7 +5,8 @@ go 1.27.0
 require (
 	github.com/cerberauth/harnessx v0.7.2
 	github.com/cerberauth/reportx v0.6.0
-	github.com/cerberauth/x v0.0.0-20270102125721-274506b57374
+	github.com/cerberauth/x v0.0.0-20270102183004-9e78d2c0c8fa
+	github.com/getargvio/argvio-go v0.8.1
 	github.com/google/uuid v1.6.0
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
@@ -30,7 +31,6 @@ require (
 	github.com/charmbracelet/x/windows v0.2.2 // indirect
 	github.com/clipperhouse/displaywidth v0.11.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
-	github.com/getargvio/argvio-go v0.7.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect

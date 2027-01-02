@@ -14,6 +14,7 @@ import (
 	"github.com/cerberauth/baasguard/scan/functions/discover"
 	"github.com/cerberauth/harnessx"
 	"github.com/cerberauth/harnessx/checkdef"
+	"github.com/cerberauth/x/telemetryx/skipreason"
 )
 
 //go:embed check.yaml
@@ -32,11 +33,11 @@ func run(ctx context.Context, target harnessx.Target, store harnessx.ResultStore
 		return checkbase.Skipped(checkbase.ReasonOffline), nil
 	}
 	if sc.Opts.CollaboratorURL == "" {
-		return checkbase.Skipped("no out-of-band collaborator URL configured — cannot safely test SSRF without one"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.MissingInput, "no out-of-band collaborator URL configured — cannot safely test SSRF without one")), nil
 	}
 	fns := discover.Functions(store)
 	if len(fns) == 0 {
-		return checkbase.Skipped("no discovered functions to probe (see FUNC-004)"), nil
+		return checkbase.Skipped(skipreason.New(skipreason.DependencyFailed, "no discovered functions to probe (see FUNC-004)")), nil
 	}
 	collab := sc.Opts.CollaboratorURL
 	sent := 0
